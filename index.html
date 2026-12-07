@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRE Mafra | Gestão de Pessoas — Inscrição de Professores</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green-900: #042816;
+      --green-800: #073d22;
+      --green-700: #0b5730;
+      --green-600: #00853e;
+      --green-500: #10a04d;
+      --green-100: #d1fae5;
+      --green-50: #ecfdf5;
+      --red-600: #c8102e;
+      --red-700: #a30d25;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      color: var(--slate-800);
+      background: var(--slate-50);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ===== TOP BAR ===== */
+    .top-bar {
+      background: var(--green-900);
+      color: var(--green-100);
+      font-size: 0.75rem;
+      padding: 0.4rem 1rem;
+    }
+    .top-bar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .top-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .top-bar-left img {
+      height: 16px;
+      width: auto;
+    }
+    .top-bar-right {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .top-bar-right a {
+      color: var(--green-100);
+      transition: color 0.2s;
+    }
+    .top-bar-right a:hover {
+      color: var(--white);
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      background: var(--green-800);
+      padding: 1rem;
+      border-bottom: 3px solid var(--red-600);
+    }
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .header-logo {
+      width: 56px;
+      height: 56px;
+      background: var(--white);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: var(--green-700);
+      font-size: 0.65rem;
+      text-align: center;
+      line-height: 1.1;
+      flex-shrink: 0;
+      padding: 4px;
+    }
+    .header-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--white);
+      letter-spacing: -0.02em;
+    }
+    .header-text p {
+      font-size: 0.8rem;
+      color: var(--green-100);
+      opacity: 0.9;
+    }
+
+    /* ===== NAV ===== */
+    .nav {
+      background: var(--green-700);
+      padding: 0 1rem;
+      overflow-x: auto;
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      gap: 0;
+    }
+    .nav a {
+      color: var(--white);
+      padding: 0.75rem 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.2s;
+      border-bottom: 2px solid transparent;
+    }
+    .nav a:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    .nav a.active {
+      background: rgba(255,255,255,0.15);
+      border-bottom-color: var(--red-600);
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--green-800) 0%, var(--green-700) 50%, var(--green-600) 100%);
+      padding: 2.5rem 1rem 2rem;
+      color: var(--white);
+    }
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      opacity: 0.85;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .breadcrumb .sep { opacity: 0.5; }
+    .hero-badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.25);
+      margin-bottom: 0.75rem;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--green-100);
+      max-width: 700px;
+      line-height: 1.7;
+    }
+
+    /* ===== MAIN CONTENT ===== */
+    .main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 1rem 3rem;
+    }
+    .sections { display: flex; flex-direction: column; gap: 2.5rem; }
+
+    /* ===== ALERT BANNER ===== */
+    .alert-banner {
+      background: linear-gradient(135deg, var(--green-800), var(--green-700), var(--green-600));
+      border-radius: 1.25rem;
+      padding: 2rem;
+      color: var(--white);
+      border-bottom: 4px solid var(--red-600);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .alert-banner h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 0.4rem;
+    }
+    .alert-banner p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      max-width: 600px;
+    }
+    .alert-banner .buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    /* ===== BUTTONS ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 0.6rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s;
+    }
+    .btn-white {
+      background: var(--white);
+      color: var(--green-800);
+    }
+    .btn-white:hover {
+      background: var(--green-50);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    .btn-red {
+      background: var(--red-600);
+      color: var(--white);
+    }
+    .btn-red:hover {
+      background: var(--red-700);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(200,16,46,0.3);
+    }
+    .btn-green {
+      background: var(--green-600);
+      color: var(--white);
+    }
+    .btn-green:hover {
+      background: var(--green-700);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0,133,62,0.3);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--green-700);
+      border: 2px solid var(--green-600);
+    }
+    .btn-outline:hover {
+      background: var(--green-50);
+    }
+
+    /* ===== SECTION ===== */
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-title .icon {
+      width: 40px;
+      height: 40px;
+      background: var(--green-50);
+      border: 2px solid var(--green-100);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .section-title h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--slate-900);
+      letter-spacing: -0.01em;
+    }
+    .section-title h3 span {
+      color: var(--slate-400);
+      font-weight: 500;
+    }
+    .section-desc {
+      color: var(--slate-500);
+      font-size: 0.9rem;
+      margin-bottom: 1.25rem;
+      max-width: 700px;
+    }
+
+    /* ===== CARDS ===== */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      transform: translateY(-2px);
+    }
+    .card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.88rem;
+      color: var(--slate-500);
+      line-height: 1.6;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    /* ===== TAG ===== */
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .tag-green {
+      background: var(--green-50);
+      color: var(--green-700);
+      border: 1px solid var(--green-100);
+    }
+    .tag-red {
+      background: #fef2f2;
+      color: var(--red-600);
+      border: 1px solid #fecaca;
+    }
+    .tag-blue {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .tag-amber {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+
+    /* ===== TABLE ===== */
+    .table-wrapper {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: 1rem;
+      background: var(--white);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    thead {
+      background: var(--green-800);
+      color: var(--white);
+    }
+    thead th {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    tbody tr {
+      border-bottom: 1px solid var(--slate-100);
+      transition: background 0.15s;
+    }
+    tbody tr:hover { background: var(--slate-50); }
+    tbody td {
+      padding: 0.85rem 1rem;
+      vertical-align: top;
+    }
+    .month-header td {
+      background: var(--green-50);
+      font-weight: 800;
+      color: var(--green-800);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.6rem 1rem;
+    }
+
+    /* ===== TIMELINE ===== */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--green-100);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+      padding-left: 1rem;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -1.75rem;
+      top: 0.5rem;
+      width: 12px;
+      height: 12px;
+      background: var(--green-600);
+      border: 3px solid var(--green-100);
+      border-radius: 50%;
+    }
+    .timeline-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green-700);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .timeline-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-top: 0.15rem;
+    }
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+      margin-top: 0.25rem;
+    }
+
+    /* ===== INFO BOX ===== */
+    .info-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid #f59e0b;
+      border-radius: 0.75rem;
+      padding: 1rem 1.25rem;
+      font-size: 0.88rem;
+      color: #92400e;
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+    .info-box-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: -0.1rem;
+    }
+
+    /* ===== STAFF GRID ===== */
+    .staff-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .staff-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      transition: box-shadow 0.2s;
+    }
+    .staff-card:hover {
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .staff-role {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--green-700);
+      margin-bottom: 0.25rem;
+    }
+    .staff-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-800);
+    }
+    .staff-info {
+      font-size: 0.8rem;
+      color: var(--slate-500);
+      margin-top: 0.4rem;
+    }
+    .staff-info div { margin-bottom: 0.15rem; }
+
+    /* ===== CONTACT SECTION ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .contact-card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .contact-card .contact-icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+    .contact-card h4 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      margin-bottom: 0.25rem;
+    }
+    .contact-card p {
+      font-size: 0.85rem;
+      color: var(--slate-500);
+    }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 0.75rem;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-family: inherit;
+    }
+    .faq-question:hover { background: var(--slate-50); }
+    .faq-question .arrow {
+      transition: transform 0.2s;
+      font-size: 1.2rem;
+      color: var(--slate-400);
+    }
+    .faq-item.open .faq-question .arrow {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      display: none;
+      padding: 0 1.25rem 1rem;
+      font-size: 0.88rem;
+      color: var(--slate-600);
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: var(--green-900);
+      color: var(--green-100);
+      padding: 2.5rem 1rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer h4 {
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .footer p, .footer li {
+      font-size: 0.82rem;
+      line-height: 1.7;
+      opacity: 0.85;
+    }
+    .footer ul { list-style: none; }
+    .footer ul li { margin-bottom: 0.3rem; }
+    .footer a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      opacity: 0.7;
+    }
+
+    /* ===== DIVIDER ===== */
+    .divider {
+      border: none;
+      height: 1px;
+      background: var(--slate-200);
+      margin: 0.5rem 0;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .hero h2 { font-size: 1.5rem; }
+      .hero p { font-size: 0.92rem; }
+      .alert-banner { flex-direction: column; text-align: center; }
+      .alert-banner .buttons { justify-content: center; }
+      .card-grid { grid-template-columns: 1fr; }
+      .staff-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .nav a { padding: 0.6rem 0.8rem; font-size: 0.78rem; }
+      .header-inner { flex-direction: column; text-align: center; }
+      table { font-size: 0.8rem; }
+      thead th, tbody td { padding: 0.6rem 0.75rem; }
+    }
+
+    /* print */
+    @media print {
+      .nav, .top-bar, .footer { display: none; }
+      .hero { background: var(--green-700) !important; -webkit-print-color-adjust: exact; }
+      .card, .staff-card, .contact-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <span>&#127463;&#127479;</span>
+        <span><strong>ESTADO DE SANTA CATARINA</strong> &mdash; Secretaria de Estado da Educa&ccedil;&atilde;o (SED/SC)</span>
+      </div>
+      <div class="top-bar-right">
+        <span>&#128222; (47) 3642-5100</span>
+        <a href="mailto:cremafra@sed.sc.gov.br">&#9993; cremafra@sed.sc.gov.br</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <div>CRE<br>MAFRA</div>
+      </div>
+      <div class="header-text">
+        <h1>CRE MAFRA</h1>
+        <p>Coordenadoria Regional de Educa&ccedil;&atilde;o &mdash; Regi&atilde;o do Planalto Norte Catarinense</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#">In&iacute;cio</a>
+      <a href="#">Institucional</a>
+      <a href="#">Ensino</a>
+      <a href="#" class="active">Gest&atilde;o de Pessoas</a>
+      <a href="#">Escolas</a>
+      <a href="#">Not&iacute;cias</a>
+      <a href="#">Contato</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="breadcrumb">
+        <a href="#">&#127968; In&iacute;cio</a>
+        <span class="sep">&#8250;</span>
+        <strong>Gest&atilde;o de Pessoas</strong>
+      </div>
+      <span class="hero-badge">Desenvolvimento Humano &bull; DH</span>
+      <h2>Gest&atilde;o de Pessoas &mdash; Inscri&ccedil;&atilde;o de Professores</h2>
+      <p>Informa&ccedil;&otilde;es sobre o processo de inscri&ccedil;&atilde;o para professores ACTs, chamadas p&uacute;blicas, cronogramas, documenta&ccedil;&atilde;o necess&aacute;ria e orienta&ccedil;&otilde;es para o ano letivo 2027.</p>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="sections">
+
+      <!-- BANNER DESTAQUE -->
+      <section>
+        <div class="alert-banner">
+          <div>
+            <h3>&#128221; Inscri&ccedil;&otilde;es Abertas &mdash; Professores ACTs 2027</h3>
+            <p>As inscri&ccedil;&otilde;es para professores tempor&aacute;rios (ACTs) est&atilde;o abertas. Consulte o edital, os requisitos e realize sua inscri&ccedil;&atilde;o dentro do prazo.</p>
+          </div>
+          <div class="buttons">
+            <a href="#inscricao" class="btn btn-white">Acessar Inscri&ccedil;&atilde;o</a>
+            <a href="#edital" class="btn btn-red">Ver Edital Completo</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- AVISO IMPORTANTE -->
+      <section>
+        <div class="info-box">
+          <span class="info-box-icon">&#9888;&#65039;</span>
+          <div>
+            <strong>Aten&ccedil;&atilde;o:</strong> O prazo para inscri&ccedil;&atilde;o encerra em <strong>20 de dezembro de 2026</strong>. Ap&oacute;s esta data, n&atilde;o ser&atilde;o aceitas novas inscri&ccedil;&otilde;es. Certifique-se de que toda a documenta&ccedil;&atilde;o est&aacute; em ordem antes de enviar.
+          </div>
+        </div>
+      </section>
+
+      <!-- CRONOGRAMA -->
+      <section id="cronograma">
+        <div class="section-title">
+          <div class="icon">&#128197;</div>
+          <h3>Cronograma <span>&bull; Inscri&ccedil;&atilde;o ACTs 2027</span></h3>
+        </div>
+        <p class="section-desc">Datas e etapas do processo de inscri&ccedil;&atilde;o e contrata&ccedil;&atilde;o de professores tempor&aacute;rios para o ano letivo de 2027.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:140px">Data</th>
+                <th style="width:180px">Etapa</th>
+                <th>Descri&ccedil;&atilde;o e Orienta&ccedil;&otilde;es</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="month-header"><td colspan="3">&#128204; Dezembro 2026</td></tr>
+              <tr>
+                <td><strong>01/12/2026</strong></td>
+                <td><span class="tag tag-green">Inscri&ccedil;&atilde;o</span></td>
+                <td>Abertura do per&iacute;odo de inscri&ccedil;&otilde;es para professores ACTs no sistema SISGESC.</td>
+              </tr>
+              <tr>
+                <td><strong>01 a 20/12/2026</strong></td>
+                <td><span class="tag tag-blue">Documenta&ccedil;&atilde;o</span></td>
+                <td>Envio de documentos comprobat&oacute;rios (diplomas, certificados, tempo de servi&ccedil;o) via plataforma digital.</td>
+              </tr>
+              <tr>
+                <td><strong>20/12/2026</strong></td>
+                <td><span class="tag tag-red">Prazo Final</span></td>
+                <td>Encerramento das inscri&ccedil;&otilde;es &mdash; &uacute;ltimo dia para envio de documenta&ccedil;&atilde;o. N&atilde;o h&aacute; prorroga&ccedil;&atilde;o.</td>
+              </tr>
+              <tr class="month-header"><td colspan="3">&#128204; Janeiro 2027</td></tr>
+              <tr>
+                <td><strong>06/01/2027</strong></td>
+                <td><span class="tag tag-amber">Classifica&ccedil;&atilde;o</span></td>
+                <td>Publica&ccedil;&atilde;o da classifica&ccedil;&atilde;o provis&oacute;ria dos candidatos inscritos.</td>
+              </tr>
+              <tr>
+                <td><strong>06 a 10/01/2027</strong></td>
+                <td><span class="tag tag-blue">Recursos</span></td>
+                <td>Per&iacute;odo para interposi&ccedil;&atilde;o de recursos contra a classifica&ccedil;&atilde;o provis&oacute;ria.</td>
+              </tr>
+              <tr>
+                <td><strong>15/01/2027</strong></td>
+                <td><span class="tag tag-green">Resultado Final</span></td>
+                <td>Publica&ccedil;&atilde;o da classifica&ccedil;&atilde;o definitiva ap&oacute;s an&aacute;lise dos recursos.</td>
+              </tr>
+              <tr class="month-header"><td colspan="3">&#128204; Fevereiro 2027</td></tr>
+              <tr>
+                <td><strong>01 a 05/02/2027</strong></td>
+                <td><span class="tag tag-green">Escolha de Vagas</span></td>
+                <td>Sess&otilde;es de escolha de vagas conforme ordem de classifica&ccedil;&atilde;o. Local e hor&aacute;rio a definir.</td>
+              </tr>
+              <tr>
+                <td><strong>10/02/2027</strong></td>
+                <td><span class="tag tag-amber">Contrata&ccedil;&atilde;o</span></td>
+                <td>In&iacute;cio do processo de contrata&ccedil;&atilde;o e assinatura dos contratos dos ACTs classificados.</td>
+              </tr>
+              <tr>
+                <td><strong>17/02/2027</strong></td>
+                <td><span class="tag tag-green">In&iacute;cio Letivo</span></td>
+                <td>In&iacute;cio das atividades letivas &mdash; professores ACTs devem se apresentar nas unidades escolares.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- COMO SE INSCREVER -->
+      <section id="inscricao">
+        <div class="section-title">
+          <div class="icon">&#128221;</div>
+          <h3>Como se Inscrever <span>&bull; Passo a Passo</span></h3>
+        </div>
+        <p class="section-desc">Siga as etapas abaixo para realizar sua inscri&ccedil;&atilde;o no processo de contrata&ccedil;&atilde;o tempor&aacute;ria de professores.</p>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">Passo 1</div>
+            <div class="timeline-title">Acesse o sistema SISGESC</div>
+            <div class="timeline-desc">Entre no portal SISGESC da SED/SC com seu CPF e senha cadastrados. Caso n&atilde;o possua acesso, realize o cadastro prévio.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Passo 2</div>
+            <div class="timeline-title">Preencha o formul&aacute;rio de inscri&ccedil;&atilde;o</div>
+            <div class="timeline-desc">Informe seus dados pessoais, forma&ccedil;&atilde;o acad&ecirc;mica, habilita&ccedil;&otilde;es e &aacute;reas de atua&ccedil;&atilde;o pretendidas.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Passo 3</div>
+            <div class="timeline-title">Anexe a documenta&ccedil;&atilde;o</div>
+            <div class="timeline-desc">Envie c&oacute;pias digitalizadas dos documentos: diploma ou declara&ccedil;&atilde;o de conclus&atilde;o, hist&oacute;rico escolar, comprovante de tempo de servi&ccedil;o e certifica&ccedil;&otilde;es.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Passo 4</div>
+            <div class="timeline-title">Selecione a CRE de Mafra</div>
+            <div class="timeline-desc">Na etapa de escolha da regional, selecione <strong>CRE Mafra</strong> e indique as unidades escolares de prefer&ecirc;ncia.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Passo 5</div>
+            <div class="timeline-title">Confirme e acompanhe</div>
+            <div class="timeline-desc">Revise todos os dados, confirme a inscri&ccedil;&atilde;o e acompanhe o andamento pelo pr&oacute;prio sistema. Guarde o comprovante de inscri&ccedil;&atilde;o.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DOCUMENTOS NECESSÁRIOS -->
+      <section id="documentos">
+        <div class="section-title">
+          <div class="icon">&#128196;</div>
+          <h3>Documenta&ccedil;&atilde;o Necess&aacute;ria</h3>
+        </div>
+        <p class="section-desc">Lista de documentos obrigat&oacute;rios para a inscri&ccedil;&atilde;o e posterior contrata&ccedil;&atilde;o como professor ACT.</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>Documento de Identidade</h4>
+            <p>RG ou CNH v&aacute;lidos. C&oacute;pia digitalizada leg&iacute;vel, frente e verso.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>CPF</h4>
+            <p>Cadastro de Pessoa F&iacute;sica. Pode estar inclu&iacute;do no RG ou CNH.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>Diploma ou Declara&ccedil;&atilde;o</h4>
+            <p>Diploma de gradua&ccedil;&atilde;o (licenciatura) ou declara&ccedil;&atilde;o de conclus&atilde;o de curso emitida pela IES.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>Hist&oacute;rico Escolar</h4>
+            <p>Hist&oacute;rico do curso de gradua&ccedil;&atilde;o, comprovando as disciplinas cursadas e carga hor&aacute;ria.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue" style="margin-bottom:0.75rem">Se aplic&aacute;vel</span>
+            <h4>Tempo de Servi&ccedil;o</h4>
+            <p>Declara&ccedil;&atilde;o ou certid&atilde;o de tempo de servi&ccedil;o no magist&eacute;rio para fins de classifica&ccedil;&atilde;o.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-blue" style="margin-bottom:0.75rem">Se aplic&aacute;vel</span>
+            <h4>Certificados de P&oacute;s-Gradua&ccedil;&atilde;o</h4>
+            <p>Especializa&ccedil;&atilde;o, mestrado ou doutorado para pontua&ccedil;&atilde;o adicional na classifica&ccedil;&atilde;o.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>Comprovante de Resid&ecirc;ncia</h4>
+            <p>Conta de &aacute;gua, luz ou telefone recente (at&eacute; 90 dias) em nome do candidato ou declarante.</p>
+          </div>
+          <div class="card">
+            <span class="tag tag-green" style="margin-bottom:0.75rem">Obrigat&oacute;rio</span>
+            <h4>Certid&otilde;es Negativas</h4>
+            <p>Certid&otilde;es de antecedentes criminais (estadual e federal) atualizadas.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDITAIS -->
+      <section id="edital">
+        <div class="section-title">
+          <div class="icon">&#128220;</div>
+          <h3>Editais e Chamadas P&uacute;blicas</h3>
+        </div>
+        <p class="section-desc">Editais vigentes para contrata&ccedil;&atilde;o tempor&aacute;ria de professores na regi&atilde;o da CRE Mafra.</p>
+
+        <div class="card-grid">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-red">Novo</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">Publicado em 01/12/2026</span>
+            </div>
+            <h4>Edital n&ordm; 001/2026 &mdash; ACTs Ensino Regular</h4>
+            <p>Processo seletivo para contrata&ccedil;&atilde;o tempor&aacute;ria de professores para o Ensino Fundamental e M&eacute;dio &mdash; Ano Letivo 2027.</p>
+            <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="#" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Acessar Edital (PDF)</a>
+              <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128279; Resultado Provis&oacute;rio</a>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-red">Novo</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">Publicado em 01/12/2026</span>
+            </div>
+            <h4>Edital n&ordm; 002/2026 &mdash; ACTs Educa&ccedil;&atilde;o Especial</h4>
+            <p>Processo seletivo para contrata&ccedil;&atilde;o tempor&aacute;ria de professores para Educa&ccedil;&atilde;o Especial &mdash; segundo professor e AEE.</p>
+            <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <a href="#" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Acessar Edital (PDF)</a>
+              <a href="#" class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128279; Resultado Provis&oacute;rio</a>
+            </div>
+          </div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-amber">Em Breve</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">Previsto para 15/12/2026</span>
+            </div>
+            <h4>Edital n&ordm; 003/2026 &mdash; ACTs Educa&ccedil;&atilde;o Ind&iacute;gena</h4>
+            <p>Processo seletivo para contrata&ccedil;&atilde;o tempor&aacute;ria de professores para escolas ind&iacute;genas da regi&atilde;o.</p>
+            <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+              <span class="btn btn-outline" style="font-size:0.8rem;padding:0.5rem 1rem;opacity:0.5;cursor:default;">&#128338; Aguardando Publica&ccedil;&atilde;o</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PERGUNTAS FREQUENTES -->
+      <section id="duvidas">
+        <div class="section-title">
+          <div class="icon">&#10067;</div>
+          <h3>Perguntas Frequentes <span>&bull; D&uacute;vidas Comuns</span></h3>
+        </div>
+
+        <div>
+          <div class="faq-item open">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              Quem pode se inscrever como professor ACT?
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              Podem se inscrever profissionais com licenciatura plena na &aacute;rea pretendida ou estudantes de licenciatura a partir do 5&ordm; per&iacute;odo (conforme edital). &Eacute; necess&aacute;rio ter no m&iacute;nimo 18 anos e estar em dia com as obriga&ccedil;&otilde;es eleitorais e militares (quando aplic&aacute;vel).
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              Como funciona a classifica&ccedil;&atilde;o?
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              A classifica&ccedil;&atilde;o &eacute; feita por pontua&ccedil;&atilde;o, considerando: titula&ccedil;&atilde;o (gradua&ccedil;&atilde;o, p&oacute;s-gradua&ccedil;&atilde;o, mestrado, doutorado), tempo de servi&ccedil;o no magist&eacute;rio e cursos de forma&ccedil;&atilde;o continuada. Os crit&eacute;rios detalhados est&atilde;o descritos no edital.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              Posso me inscrever em mais de uma &aacute;rea?
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              Sim, desde que possua habilita&ccedil;&atilde;o para as &aacute;reas pretendidas. Cada inscri&ccedil;&atilde;o &eacute; independente e deve ser realizada separadamente no sistema, com a documenta&ccedil;&atilde;o espec&iacute;fica de cada &aacute;rea.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              Onde ser&aacute; a sess&atilde;o de escolha de vagas?
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              As sess&otilde;es de escolha de vagas ser&atilde;o realizadas na sede da CRE Mafra ou de forma online, conforme orienta&ccedil;&atilde;o a ser publicada ap&oacute;s a divulga&ccedil;&atilde;o da classifica&ccedil;&atilde;o definitiva. Fique atento ao cronograma e ao e-mail cadastrado.
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="this.parentElement.classList.toggle('open')">
+              O que acontece se eu perder o prazo de inscri&ccedil;&atilde;o?
+              <span class="arrow">&#9660;</span>
+            </button>
+            <div class="faq-answer">
+              Ap&oacute;s o encerramento do prazo (20/12/2026), n&atilde;o ser&atilde;o aceitas novas inscri&ccedil;&otilde;es. Eventuais chamadas complementares poder&atilde;o ocorrer ao longo do ano letivo, conforme necessidade das unidades escolares.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EQUIPE DH -->
+      <section id="equipe">
+        <div class="section-title">
+          <div class="icon">&#128101;</div>
+          <h3>Equipe de Gest&atilde;o de Pessoas <span>&bull; DH</span></h3>
+        </div>
+        <p class="section-desc">Entre em contato com a equipe do setor de Desenvolvimento Humano da CRE Mafra para d&uacute;vidas e orienta&ccedil;&otilde;es.</p>
+
+        <div class="staff-grid">
+          <div class="staff-card">
+            <div class="staff-role">Coordena&ccedil;&atilde;o DH</div>
+            <div class="staff-name">Setor de Gest&atilde;o de Pessoas</div>
+            <div class="staff-info">
+              <div>&#128231; dh.cremafra@sed.sc.gov.br</div>
+              <div>&#128222; (47) 3642-5100</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-role">ACTs &mdash; Inscri&ccedil;&otilde;es e Editais</div>
+            <div class="staff-name">Setor de Contrata&ccedil;&atilde;o Tempor&aacute;ria</div>
+            <div class="staff-info">
+              <div>&#128231; acts.cremafra@sed.sc.gov.br</div>
+              <div>&#128222; (47) 3642-5100</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-role">Protocolo e Documenta&ccedil;&atilde;o</div>
+            <div class="staff-name">Setor de Protocolo</div>
+            <div class="staff-info">
+              <div>&#128231; protocolo.cremafra@sed.sc.gov.br</div>
+              <div>&#128222; (47) 3642-5100</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CANAIS DE CONTATO -->
+      <section id="contato">
+        <div class="section-title">
+          <div class="icon">&#128222;</div>
+          <h3>Canais de Atendimento <span>&bull; CRE Mafra</span></h3>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="contact-icon">&#128222;</div>
+            <h4>Telefone</h4>
+            <p>(47) 3642-5100</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">&#128231;</div>
+            <h4>E-mail</h4>
+            <p>cremafra@sed.sc.gov.br</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">&#128197;</div>
+            <h4>Atendimento Presencial</h4>
+            <p>Segunda a sexta-feira<br>das 13h &agrave;s 19h</p>
+          </div>
+          <div class="contact-card">
+            <div class="contact-icon">&#128205;</div>
+            <h4>Endere&ccedil;o</h4>
+            <p>Mafra, SC<br>Planalto Norte Catarinense</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-grid">
+        <div>
+          <h4>CRE Mafra</h4>
+          <p>Coordenadoria Regional de Educa&ccedil;&atilde;o<br>Secretaria de Estado da Educa&ccedil;&atilde;o (SED/SC)<br>Mafra &mdash; Santa Catarina</p>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <p>&#128222; (47) 3642-5100<br>&#128231; cremafra@sed.sc.gov.br<br>&#128197; Segunda a sexta, 13h &agrave;s 19h</p>
+        </div>
+        <div>
+          <h4>Links &Uacute;teis</h4>
+          <ul>
+            <li><a href="#">Portal SED/SC</a></li>
+            <li><a href="#">SISGESC</a></li>
+            <li><a href="#">SIGRH</a></li>
+            <li><a href="#">Legisla&ccedil;&atilde;o Educacional</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Coordenadoria Regional de Educa&ccedil;&atilde;o &mdash; Mafra. SED/SC.</span>
+        <span>Ambiente Oficial &mdash; Portal Institucional (Tempor&aacute;rio)</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
