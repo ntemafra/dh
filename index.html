@@ -786,7 +786,7 @@
         </div>
         <p class="section-desc">Preencha seus dados abaixo para verificar sua elegibilidade e ver as vagas dispon&iacute;veis para aulas complementares.</p>
 
-        <div class="card" style="max-width:720px;" id="cardForm">
+        <div class="card" id="cardForm">
           <div style="display:flex;flex-direction:column;gap:1.1rem;">
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
@@ -875,7 +875,7 @@
         </div>
 
         <!-- RESULTADO -->
-        <div id="resultado" style="display:none;margin-top:1.5rem;max-width:720px;">
+        <div id="resultado" style="display:none;margin-top:1.5rem;">
           <div id="msgErro" class="info-box" style="display:none;margin-bottom:1rem;">
             <span class="info-box-icon">&#9888;&#65039;</span>
             <div id="msgErroTexto"></div>
@@ -939,7 +939,7 @@
         </div>
         <p class="section-desc">Orienta&ccedil;&otilde;es detalhadas com base na LC n&ordm; 668/2015, na Lei n&ordm; 6.844/1986 e no Of&iacute;cio Circular n&ordm; 14/2026/SED.</p>
 
-        <div style="display:flex;flex-direction:column;gap:1.25rem;max-width:820px;">
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
 
           <!-- 1 -->
           <div class="card">
@@ -1068,7 +1068,7 @@
         </div>
         <p class="section-desc">Of&iacute;cio Circular com as orienta&ccedil;&otilde;es sobre a distribui&ccedil;&atilde;o de aulas para professores efetivos &mdash; ano letivo 2027.</p>
 
-        <div class="card" style="max-width:720px;">
+        <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
             <span class="tag tag-red">Documento Oficial</span>
             <span style="font-size:0.75rem;color:var(--slate-400);">19/11/2026</span>
@@ -1087,7 +1087,7 @@
           </div>
         </div>
 
-        <div class="card" style="max-width:720px;margin-top:1.25rem;">
+        <div class="card" style="margin-top:1.25rem;">
           <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
             <span class="tag tag-blue">Legisla&ccedil;&atilde;o</span>
             <span style="font-size:0.75rem;color:var(--slate-400);">28/12/2015</span>
@@ -1099,7 +1099,7 @@
           </div>
         </div>
 
-        <div class="card" style="max-width:720px;margin-top:1.25rem;">
+        <div class="card" style="margin-top:1.25rem;">
           <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
             <span class="tag tag-blue">Legisla&ccedil;&atilde;o</span>
             <span style="font-size:0.75rem;color:var(--slate-400);">29/07/1986</span>
@@ -1581,7 +1581,7 @@
     var divBtn = document.createElement("div");
     divBtn.id = "btnEnviar";
     divBtn.style.cssText = "margin-top:1.5rem;text-align:center;";
-    divBtn.innerHTML = '<button onclick="enviarSolicitacao()" class="btn btn-red" style="width:100%;max-width:720px;justify-content:center;padding:1rem;font-size:1rem;">&#128232; Enviar Solicitação de Aulas Complementares</button>' +
+    divBtn.innerHTML = '<button onclick="enviarSolicitacao()" class="btn btn-red" style="width:100%;justify-content:center;padding:1rem;font-size:1rem;">&#128232; Enviar Solicitação de Aulas Complementares</button>' +
       '<p style="font-size:0.78rem;color:var(--slate-400);margin-top:0.5rem;">Marque as vagas desejadas acima e clique para enviar sua solicitação ao setor DH.</p>';
     listaDiv.parentNode.appendChild(divBtn);
   }
