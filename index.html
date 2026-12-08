@@ -686,6 +686,10 @@
       border-color: var(--green-600);
       box-shadow: 0 0 0 3px rgba(0,133,62,0.1);
     }
+    .form-input.campo-erro {
+      border-color: #c8102e;
+      box-shadow: 0 0 0 3px rgba(200,16,46,0.15);
+    }
     @media (max-width: 768px) {
       #cardForm div[style*="grid-template-columns: 1fr 1fr"] {
         grid-template-columns: 1fr !important;
@@ -797,11 +801,11 @@
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
               <div>
                 <label class="form-label">CPF *</label>
-                <input type="text" id="fCpf" class="form-input" placeholder="000.000.000-00">
+                <input type="text" id="fCpf" class="form-input" placeholder="00000000000" inputmode="numeric" pattern="\d*" oninput="this.value=this.value.replace(/\D/g,'')">
               </div>
               <div>
                 <label class="form-label">Matr&iacute;cula funcional *</label>
-                <input type="text" id="fMatricula" class="form-input" placeholder="N&uacute;mero da matr&iacute;cula">
+                <input type="text" id="fMatricula" class="form-input" placeholder="N&uacute;mero da matr&iacute;cula" inputmode="numeric" pattern="\d*" oninput="this.value=this.value.replace(/\D/g,'')">
               </div>
             </div>
 
@@ -2173,6 +2177,11 @@
     if (this.value !== "ampliar") document.getElementById("fChDesejada").value = "";
   });
 
+  document.querySelectorAll(".form-input").forEach(function(el) {
+    el.addEventListener("input", function() { this.classList.remove("campo-erro"); });
+    el.addEventListener("change", function() { this.classList.remove("campo-erro"); });
+  });
+
   function consultarVagas() {
     var nome = document.getElementById("fNome").value.trim();
     var cpf = document.getElementById("fCpf").value.trim();
@@ -2204,36 +2213,62 @@
     semVagas.style.display = "none";
     listaDiv.innerHTML = "";
 
+    // Limpar bordas vermelhas anteriores
+    document.querySelectorAll(".campo-erro").forEach(function(el) { el.classList.remove("campo-erro"); });
+
     // Validar campos obrigatórios
-    if (!nome || !cpf || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoRede || !telefone || !email || aulasManha === "" || aulasTarde === "" || aulasNoite === "") {
+    var campos = [
+      {id: "fNome", val: nome}, {id: "fCpf", val: cpf}, {id: "fMatricula", val: matricula},
+      {id: "fSituacao", val: situacao}, {id: "fJornada", val: jornada},
+      {id: "fAulasAtuais", val: document.getElementById("fAulasAtuais").value},
+      {id: "fAulasManha", val: aulasManha}, {id: "fAulasTarde", val: aulasTarde}, {id: "fAulasNoite", val: aulasNoite},
+      {id: "fDisciplina", val: disciplina}, {id: "fEscola", val: escola},
+      {id: "fTempoRede", val: tempoRede}, {id: "fTelefone", val: telefone}, {id: "fEmail", val: email}
+    ];
+    if (situacao === "ampliar") campos.push({id: "fChDesejada", val: chDesejada});
+
+    var faltando = [];
+    campos.forEach(function(c) {
+      if (c.val === "" || c.val === null || c.val === undefined) {
+        document.getElementById(c.id).classList.add("campo-erro");
+        faltando.push(c.id);
+      }
+    });
+    if (faltando.length > 0) {
       res.style.display = "block";
       erro.style.display = "flex";
-      erroTxt.innerHTML = "<strong>Preencha todos os campos obrigatórios</strong> antes de consultar.";
+      erroTxt.innerHTML = "<strong>Preencha todos os campos obrigatórios</strong> (destacados em vermelho).";
+      document.getElementById(faltando[0]).focus();
       return;
     }
 
-    // Validar carga horária desejada para Ampliar
-    if (situacao === "ampliar" && !chDesejada) {
+    // Validar CPF (apenas números, 11 dígitos)
+    if (!/^\d{11}$/.test(cpf)) {
       res.style.display = "block";
       erro.style.display = "flex";
-      erroTxt.innerHTML = "<strong>Selecione a carga hor&aacute;ria desejada</strong> para ampliar.";
-      document.getElementById("fChDesejada").focus();
-      return;
-    }
-    if (situacao === "ampliar" && parseInt(chDesejada) <= parseInt(jornada)) {
-      res.style.display = "block";
-      erro.style.display = "flex";
-      erroTxt.innerHTML = "<strong>A carga hor&aacute;ria desejada deve ser maior</strong> que a carga hor&aacute;ria atual (" + jornada + "h).";
-      document.getElementById("fChDesejada").focus();
+      document.getElementById("fCpf").classList.add("campo-erro");
+      erroTxt.innerHTML = "<strong>CPF inv&aacute;lido.</strong> Informe apenas n&uacute;meros (11 d&iacute;gitos).";
+      document.getElementById("fCpf").focus();
       return;
     }
 
-    // Validar matrícula
+    // Validar matrícula (apenas números, 5 a 10 dígitos)
     if (!/^\d{5,10}$/.test(matricula)) {
       res.style.display = "block";
       erro.style.display = "flex";
-      erroTxt.innerHTML = "<strong>Matrícula inválida.</strong> Informe apenas números (5 a 10 dígitos).";
+      document.getElementById("fMatricula").classList.add("campo-erro");
+      erroTxt.innerHTML = "<strong>Matr&iacute;cula inv&aacute;lida.</strong> Informe apenas n&uacute;meros (5 a 10 d&iacute;gitos).";
       document.getElementById("fMatricula").focus();
+      return;
+    }
+
+    // Validar CH desejada para Ampliar
+    if (situacao === "ampliar" && parseInt(chDesejada) <= parseInt(jornada)) {
+      res.style.display = "block";
+      erro.style.display = "flex";
+      document.getElementById("fChDesejada").classList.add("campo-erro");
+      erroTxt.innerHTML = "<strong>A carga hor&aacute;ria desejada deve ser maior</strong> que a carga hor&aacute;ria atual (" + jornada + "h).";
+      document.getElementById("fChDesejada").focus();
       return;
     }
 
