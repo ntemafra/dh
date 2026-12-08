@@ -789,10 +789,15 @@
         <div class="card" id="cardForm">
           <div style="display:flex;flex-direction:column;gap:1.1rem;">
 
+            <div>
+              <label class="form-label">Nome completo *</label>
+              <input type="text" id="fNome" class="form-input" placeholder="Seu nome completo">
+            </div>
+
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
               <div>
-                <label class="form-label">Nome completo *</label>
-                <input type="text" id="fNome" class="form-input" placeholder="Seu nome completo">
+                <label class="form-label">CPF *</label>
+                <input type="text" id="fCpf" class="form-input" placeholder="000.000.000-00">
               </div>
               <div>
                 <label class="form-label">Matr&iacute;cula funcional *</label>
@@ -822,8 +827,23 @@
                 </select>
               </div>
               <div>
-                <label class="form-label">Aulas que j&aacute; ministra na lota&ccedil;&atilde;o *</label>
+                <label class="form-label">N&uacute;mero de aulas na lota&ccedil;&atilde;o *</label>
                 <input type="number" id="fAulasAtuais" class="form-input" placeholder="Ex.: 16" min="0" max="40">
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
+              <div>
+                <label class="form-label">Aulas &mdash; Manh&atilde; *</label>
+                <input type="number" id="fAulasManha" class="form-input" placeholder="0" min="0" max="32">
+              </div>
+              <div>
+                <label class="form-label">Aulas &mdash; Tarde *</label>
+                <input type="number" id="fAulasTarde" class="form-input" placeholder="0" min="0" max="32">
+              </div>
+              <div>
+                <label class="form-label">Aulas &mdash; Noite *</label>
+                <input type="number" id="fAulasNoite" class="form-input" placeholder="0" min="0" max="32">
               </div>
             </div>
 
@@ -908,24 +928,23 @@
 
         <div class="card-grid">
           <div class="card">
-            <span class="tag tag-green" style="margin-bottom:0.75rem">Quem pode solicitar</span>
-            <h4>Professores Efetivos</h4>
-            <p>Somente professores efetivos das Unidades Escolares vinculadas &agrave; CRE Mafra que desejam complementar sua carga hor&aacute;ria em outra unidade escolar.</p>
+            <h4>&#128218; Quem pode solicitar?</h4>
+            <p>Professores <strong>efetivos</strong> (Quadro Permanente, Quadro Suplementar ou Quadro Complementar) com lota&ccedil;&atilde;o em unidade escolar da CRE Mafra.</p>
           </div>
           <div class="card">
-            <span class="tag tag-amber" style="margin-bottom:0.75rem">Crit&eacute;rio de Prioridade</span>
-            <h4>Tempo de Servi&ccedil;o</h4>
-            <p>Quando mais de um professor solicitar, ter&aacute; prioridade aquele com <strong>mais tempo de servi&ccedil;o no Magist&eacute;rio P&uacute;blico Estadual</strong>.</p>
+            <h4>&#128203; Requisitos</h4>
+            <p>Estar em exerc&iacute;cio na escola de lota&ccedil;&atilde;o. Ministrar o n&uacute;mero m&iacute;nimo de aulas na disciplina de concurso conforme sua jornada (LC 668/2015, Art. 22).</p>
           </div>
           <div class="card">
-            <span class="tag tag-blue" style="margin-bottom:0.75rem">Base Legal</span>
-            <h4>Legisla&ccedil;&atilde;o</h4>
-            <p>Em conformidade com a <strong>Lei Complementar n&ordm; 668/2015</strong> e o <strong>Of&iacute;cio Circular N&ordm; 14/2026/SED</strong>.</p>
+            <h4>&#127919; Onde posso escolher?</h4>
+            <ul style="margin-top:0.5rem;padding-left:1.2rem;">
+              <li>Na <strong>pr&oacute;pria escola</strong> de lota&ccedil;&atilde;o</li>
+              <li>Em outra unidade escolar da CRE Mafra com vagas na sua disciplina</li>
+            </ul>
           </div>
           <div class="card">
-            <span class="tag tag-red" style="margin-bottom:0.75rem">Importante</span>
-            <h4>Ano Letivo 2027</h4>
-            <p>A solicita&ccedil;&atilde;o &eacute; v&aacute;lida exclusivamente para o ano letivo de 2027. Preencha o formul&aacute;rio com aten&ccedil;&atilde;o e dentro do prazo.</p>
+            <h4>&#128197; Procedimento</h4>
+            <p>Preencha o formul&aacute;rio de consulta abaixo. O sistema verificar&aacute; sua elegibilidade e mostrar&aacute; as vagas dispon&iacute;veis. Selecione as vagas desejadas e envie a solicita&ccedil;&atilde;o.</p>
           </div>
         </div>
       </section>
@@ -1105,12 +1124,71 @@
         <div class="card-grid">
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">14 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 40932</span>
+            </div>
+            <h4>EEB Alinor Vieira Corte</h4>
+            <p>Munic&iacute;pio de Papanduva.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-alinor.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">10 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39969</span>
+            </div>
+            <h4>EEB Amandus Bauer</h4>
+            <p>Munic&iacute;pio de Itaiópolis.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-amandus.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">7 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39985</span>
+            </div>
+            <h4>EEB Antônio Blaskowski</h4>
+            <p>Munic&iacute;pio de Itaiópolis.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-antonio-blaskowski.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">2 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39454</span>
+            </div>
+            <h4>EEB Barão de Antonina</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-barao.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">38 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 138738</span>
+            </div>
+            <h4>CEDUP Licurgo Aleixo Nora</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-cedup.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
               <span class="tag tag-green">38 vagas</span>
               <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 701521</span>
             </div>
             <h4>CEJA de Mafra</h4>
-            <p>Centro de Educa&ccedil;&atilde;o de Jovens e Adultos. Vagas na sede (Mafra), UD Itai&oacute;polis, UD Papanduva e UD Pres&iacute;dio Regional.</p>
-            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--slate-500);"><strong>Disciplinas:</strong> Linguagens, Matem&aacute;tica, Ci&ecirc;ncias da Natureza, Ci&ecirc;ncias Humanas, Ci&ecirc;ncias, Nivelamento EJA, Qualifica&ccedil;&atilde;o Profissional</p>
+            <p>Munic&iacute;pio de Mafra.</p>
             <div style="margin-top:1rem;">
               <a href="docs/vagas-ceja.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
             </div>
@@ -1122,8 +1200,7 @@
               <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39179</span>
             </div>
             <h4>EEF Cristo Rei</h4>
-            <p>Escola de Ensino Fundamental Cristo Rei &mdash; Mafra. Per&iacute;odo matutino e vespertino.</p>
-            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--slate-500);"><strong>Disciplinas:</strong> L&iacute;ngua Portuguesa, Matem&aacute;tica, Hist&oacute;ria, Geografia, Educa&ccedil;&atilde;o F&iacute;sica, Ingl&ecirc;s, Ensino Religioso, Ci&ecirc;ncias, Arte</p>
+            <p>Munic&iacute;pio de Mafra.</p>
             <div style="margin-top:1rem;">
               <a href="docs/vagas-cristo-rei.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
             </div>
@@ -1135,8 +1212,7 @@
               <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39462</span>
             </div>
             <h4>EEB Dr. Francisco Izabel</h4>
-            <p>Escola de Educa&ccedil;&atilde;o B&aacute;sica Dr. Francisco Izabel &mdash; Mafra. Ensino Fundamental e M&eacute;dio.</p>
-            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--slate-500);"><strong>Disciplinas:</strong> Ci&ecirc;ncias, Biologia, Espanhol, F&iacute;sica, Qu&iacute;mica, Filosofia, Matem&aacute;tica, Hist&oacute;ria, Ingl&ecirc;s, L&iacute;ngua Portuguesa, Arte</p>
+            <p>Munic&iacute;pio de Mafra.</p>
             <div style="margin-top:1rem;">
               <a href="docs/vagas-francisco-izabel.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
             </div>
@@ -1144,14 +1220,193 @@
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
-              <span class="tag tag-green">22 vagas</span>
+              <span class="tag tag-green">12 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 41084</span>
+            </div>
+            <h4>EEB Francisco Nicolau Fuck</h4>
+            <p>Munic&iacute;pio de Monte Castelo.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-fuck.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">2 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38920</span>
+            </div>
+            <h4>EEB Prof. Gustavo Friedrich</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-gustavo.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">5 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38571</span>
+            </div>
+            <h4>EEB Hercílio Buch</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-hercilio-buch.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">6 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 40592</span>
+            </div>
+            <h4>EEB Irene Reva Zadorosny</h4>
+            <p>Munic&iacute;pio de Papanduva.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-irene.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">20 vagas</span>
               <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39470</span>
             </div>
             <h4>EEB Jovino Lima</h4>
-            <p>Escola de Educa&ccedil;&atilde;o B&aacute;sica Jovino Lima &mdash; Mafra. Ensino Regular e T&eacute;cnico Profissionalizante.</p>
-            <p style="margin-top:0.5rem;font-size:0.8rem;color:var(--slate-500);"><strong>Disciplinas:</strong> Ci&ecirc;ncias, Filosofia, Espanhol, Qu&iacute;mica, Log&iacute;stica, Administra&ccedil;&atilde;o, Qualidade e outras</p>
+            <p>Munic&iacute;pio de Mafra.</p>
             <div style="margin-top:1rem;">
-              <a href="docs/vagas-jovino.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+              <a href="docs/vagas-jovino-lima.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">15 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 40940</span>
+            </div>
+            <h4>EEB Manoel Estevão Furtado</h4>
+            <p>Munic&iacute;pio de Papanduva.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-manoel-estevao.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">7 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39497</span>
+            </div>
+            <h4>EEB Manoel Ribeiro</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-manoel-ribeiro.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">7 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38911</span>
+            </div>
+            <h4>EEB Monteiro Lobato</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-monteiro.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">24 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38890</span>
+            </div>
+            <h4>EEB Prof. Maria Paula Feres</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-paula-feres.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">8 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 39977</span>
+            </div>
+            <h4>EEB Paulo Cristiano Heyse</h4>
+            <p>Munic&iacute;pio de Itaiópolis.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-paulo-cristiano.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">6 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 41092</span>
+            </div>
+            <h4>EEB Pedro Gonçalves Ribeiro</h4>
+            <p>Munic&iacute;pio de Monte Castelo.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-pedro.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">12 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38938</span>
+            </div>
+            <h4>EEB Santo Antônio</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-santo.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">4 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 40495</span>
+            </div>
+            <h4>EEB São João Batista</h4>
+            <p>Munic&iacute;pio de Itaiópolis.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-sao-joao.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">11 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 38946</span>
+            </div>
+            <h4>EEB Tenente Ary Rauen</h4>
+            <p>Munic&iacute;pio de Mafra.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-tenente-ary-rauen.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">12 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 41351</span>
+            </div>
+            <h4>EEB Valentin Gonçalves Ribeiro</h4>
+            <p>Munic&iacute;pio de Monte Castelo.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-valentin.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">
+              <span class="tag tag-green">19 vagas</span>
+              <span style="font-size:0.75rem;color:var(--slate-400);">SISGESC 40479</span>
+            </div>
+            <h4>EEB Virgílio Várzea</h4>
+            <p>Munic&iacute;pio de Itaiópolis.</p>
+            <div style="margin-top:1rem;">
+              <a href="docs/vagas-virgilio.pdf" target="_blank" class="btn btn-green" style="font-size:0.8rem;padding:0.5rem 1rem;">&#128196; Ver Quadro de Vagas (PDF)</a>
             </div>
           </div>
         </div>
@@ -1325,49 +1580,160 @@
   // ============================================================
   var ESCOLAS = [
     {
+      nome: "EEB Alinor Vieira Corte",
+      codigo: "40932",
+      pesquisa: "40932-EEB ALINOR VIEIRA CORTE",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144644", disciplina: "301-MAT-Matemática", aulas: 9, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - 4 AULAS VESPERTINO E 5 AULAS NOTURNO." },
+        { cod: "144647", disciplina: "536-FIL-Filosofia", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - 1 AULA MATUTINO E 2 AULAS VESPERTINO." },
+        { cod: "144650", disciplina: "437-SOC-Sociologia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - 10 AULAS MATUTINO E 6 AULAS VESPERTINO." },
+        { cod: "144659", disciplina: "302-GEO-Geografia", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - 6 AULAS NOTURNO." },
+        { cod: "144669", disciplina: "513-QUI-Química", aulas: 32, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A READAPTAÇÃO ATÉ 04/04/2027 (16 AULAS MATUTINO, 14 AULAS VESPERTINO E 2 AULAS NOTURNO)" },
+        { cod: "144674", disciplina: "513-QUI-Química", aulas: 2, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - 2 AULAS NOTURNO." },
+        { cod: "144678", disciplina: "475-FIS-Física", aulas: 2, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - 2 AULAS NOTURNO." },
+        { cod: "144682", disciplina: "612-CIE-Ciências", aulas: 15, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A LICENÇA ESPECIAL ATÉ 01/04/2027 (15 AULAS VESPERTINO)." },
+        { cod: "144691", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 32, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A FUNÇÃO GRATIFICADA (16 AULAS MATUTINO E 16 AULAS VESPERTINO)." },
+        { cod: "144693", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 6, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A FUNÇÃO GRATIFICADA - 4 AULAS MATUTINO E 2 AULAS VESPERTINO." },
+        { cod: "144704", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 32, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A FUNÇÃO GRATIFICADA (15 AULAS MATUTINO, 10 AULAS VESPERTINO E 7 AULAS NOTURNO)." },
+        { cod: "144709", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 8, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A FUNÇÃO GRATIFICADA (8 AULAS MATUTINO)" },
+        { cod: "144711", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 8, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - 8 AULAS VESPERTINO." },
+        { cod: "144722", disciplina: "475-FIS-Física", aulas: 3, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA - VINCULADA A READAPTAÇÃO ATÉ 28/04/2027 (3 AULAS NOTURNO)." }
+      ]
+    },
+    {
+      nome: "EEB Amandus Bauer",
+      codigo: "39969",
+      pesquisa: "39969-EEB AMANDUS BAUER",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144500", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 23, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA (319) LÍNGUA ESTRANGEIRA - INGLÊS. ( T otal 23 aulas:Matutino:11 Vespertino: 12)" },
+        { cod: "144502", disciplina: "255-BIL-Biologia", aulas: 9, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA (255) BIOLOGIA.(T otal:9 aulas - Matutino)" },
+        { cod: "144504", disciplina: "475-FIS-Física", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA (475) FÍSICA.(T otal:6 aulas Matutino)" },
+        { cod: "144506", disciplina: "513-QUI-Química", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA (513) QUÍMICA.(T otal:6 aulas - Matutino)" },
+        { cod: "144601", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA ESPANHOL(320) (T otal:3 aulas- Matutino)" },
+        { cod: "144603", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA FILOSOFIA (536).(T otal:5 aula- Matutino)." },
+        { cod: "144605", disciplina: "437-SOC-Sociologia", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA SOCIOLOGIA (437).(T otal:5 aulas-Matutino)" },
+        { cod: "144607", disciplina: "628-ATE-Arte", aulas: 20, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA ARTES (628).(T otal:20 aulas - Matutino:5 Vespertino:15)." },
+        { cod: "144609", disciplina: "611-ERE-Ensino Religioso", aulas: 9, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA ENSINO RELIGIOSO (611).(T otal: 9 aulas - Matutino:3 ,Vespertino:6)." },
+        { cod: "144610", disciplina: "612-CIE-Ciências", aulas: 3, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB AMANDUS BAUER. AULAS NA DISCIPLINA CIÊNCIAS (612).(T otal:3 aulas - Vespertino)" }
+      ]
+    },
+    {
+      nome: "EEB Antônio Blaskowski",
+      codigo: "39985",
+      pesquisa: "39985-EEB ANTONIO BLASKOWSKI",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144362", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 3, obs: "vaga alteração CH 2027 3 AULAS MATUTINO" },
+        { cod: "144363", disciplina: "611-ERE-Ensino Religioso", aulas: 9, obs: "vaga para alteração 2027. 3 AULAS MATUTINO E 6 VESPERTINO" },
+        { cod: "144364", disciplina: "437-SOC-Sociologia", aulas: 5, obs: "vaga alteração CH 2027. 5 AULAS MATUTINO" },
+        { cod: "144365", disciplina: "475-FIS-Física", aulas: 6, obs: "vaga alteração CH 2027. 6 AULAS MATUTINO" },
+        { cod: "144366", disciplina: "513-QUI-Química", aulas: 6, obs: "vaga alteração CH 2027. 6 AULAS MATUTINO" },
+        { cod: "144367", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "vaga alteração CH 2027. 5 AULAS MATUTINO" },
+        { cod: "144368", disciplina: "5520-DMB-Pedagogia", aulas: 20, obs: "vaga alteração CH 2027. 16 AULAS VESPERTINO" }
+      ]
+    },
+    {
+      nome: "EEB Barão de Antonina",
+      codigo: "39454",
+      pesquisa: "39454-EEB BARAO DE ANTONINA",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144723", disciplina: "628-ATE-Arte", aulas: 13, obs: "Aulas para 2027 alteração e CNA" },
+        { cod: "144724", disciplina: "513-QUI-Química", aulas: 17, obs: "Aula para alteração 2027 e CNA" }
+      ]
+    },
+    {
+      nome: "CEDUP Licurgo Aleixo Nora",
+      codigo: "138738",
+      pesquisa: "138738-CEDUP PROFESSOR LYCURGO ALEIXO NORA",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144476", disciplina: "628-ATE-Arte", aulas: 7, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144478", disciplina: "255-BIL-Biologia", aulas: 6, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144479", disciplina: "475-FIS-Física", aulas: 8, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144481", disciplina: "536-FIL-Filosofia", aulas: 8, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144483", disciplina: "475-FIS-Física", aulas: 12, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144485", disciplina: "302-GEO-Geografia", aulas: 12, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144489", disciplina: "304-HIS-História", aulas: 11, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144493", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 18, obs: "As aulas são destinadas às turmas do Ensino Médio Integrado à Educação Profissional, nos cursos técnicos de Agronegócio, Administração e Informática. Ressaltamos que a matriz curricular contempla aulas de Inglês T écnico, sendo necessário que o profissional possua bom domínio da língua inglesa a fim de atender adequadamente às necessidades pedagógicas dos cursos; principalmente do T écnico em Informática. Aulas no período matutino." },
+        { cod: "144503", disciplina: "255-BIL-Biologia", aulas: 6, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144505", disciplina: "301-MAT-Matemática", aulas: 17, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144507", disciplina: "513-QUI-Química", aulas: 13, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144508", disciplina: "437-SOC-Sociologia", aulas: 14, obs: "As aulas são das turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Há aulas de Sociologia do Trabalho. Aulas no período matutino." },
+        { cod: "144548", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144549", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 3, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144550", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144551", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 3, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144552", disciplina: "147-DIR-Direito", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144553", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144554", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144556", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 5, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144557", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144558", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144559", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144560", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144562", disciplina: "147-DIR-Direito", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144563", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 3, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144565", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144566", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144567", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144568", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 3, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144569", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144570", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 3, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144571", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144572", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144573", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144574", disciplina: "4554-IEC-Informação e Comunicação A", aulas: 2, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144613", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 6, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." },
+        { cod: "144615", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 8, obs: "As aulas são nas turmas do Ensino Médio Integrado à Educação Profissional, nos cursos T écnicos de: Agronegócio; Administração; e Informática. Aulas no período matutino." }
+      ]
+    },
+    {
       nome: "CEJA de Mafra",
       codigo: "701521",
       pesquisa: "701521-CEJA DE MAFRA",
       municipio: "Mafra",
       vagas: [
-        { cod: "144725", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144727", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144729", disciplina: "4057-CNT-Ciências da Natureza", aulas: 6, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144730", disciplina: "2854-F54-Ciências Humanas", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144731", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144734", disciplina: "4057-CNT-Ciências da Natureza", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144735", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144740", disciplina: "5915-QP-Qualificação Profissional", aulas: 12, turno: "Segunda e Quinta", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS NA SEGUNDA E QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144748", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144749", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144750", disciplina: "2854-F54-Ciências Humanas", aulas: 6, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144752", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144755", disciplina: "2907-G07-Nivelamento do EJA", aulas: 16, turno: "Segunda e Terça", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS SEGUNDA E TERÇA. PLANEJAMENTO 5 AULAS NA QUINTA-FEIRA E 01 AULA NA SEXTA-FEIRA" },
-        { cod: "144757", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144758", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144759", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144761", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144762", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144766", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144770", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144771", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA QUARTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144772", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144773", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144774", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144775", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA UD DE ITAIÓPOLIS - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144781", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144785", disciplina: "2854-F54-Ciências Humanas", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144787", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144788", disciplina: "255-BIL-Ciências", aulas: 6, turno: "Segunda-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144790", disciplina: "301-MAT-Matemática", aulas: 6, turno: "Terça-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144795", disciplina: "2854-F54-Ciências Humanas", aulas: 6, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUARTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144797", disciplina: "41-LGG-Linguagens", aulas: 14, turno: "Segunda e Quarta", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUARTA-FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144800", disciplina: "255-BIL-Ciências", aulas: 12, turno: "Terça e Quinta", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144802", disciplina: "41-LGG-Linguagens", aulas: 14, turno: "Terça e Quarta", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUARTA-FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144805", disciplina: "255-BIL-Ciências", aulas: 12, turno: "Segunda e Quinta", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO FUNDAMENTAL)" },
-        { cod: "144807", disciplina: "4057-CNT-Ciências da Natureza", aulas: 6, turno: "Quinta-feira", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 5 AULAS NA QUINTA-FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144810", disciplina: "41-LGG-Linguagens", aulas: 14, turno: "Segunda e Terça", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E TERÇA-FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" },
-        { cod: "144812", disciplina: "41-LGG-Linguagens", aulas: 7, turno: "Quarta-feira", obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 05 AULAS NA QUARTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA (ENSINO MÉDIO)" }
+        { cod: "144725", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144727", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144729", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144730", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144731", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144734", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144735", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144740", disciplina: "5915-QP-Qualificação Profissional", aulas: 12, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS NA SEGUNDA E QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144748", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144749", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144750", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144752", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144755", disciplina: "2907-G07-Nivelamento do EJA", aulas: 16, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS SEGUNDA E TERÇA. PLANEJAMENTO 5 AULAS NA QUINTA-FEIRA E 01 AULA NA SEXTA- FEIRA." },
+        { cod: "144757", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144758", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144759", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144761", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144762", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144766", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144770", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144771", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA QUARTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144772", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144773", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144774", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144775", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144781", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144785", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144787", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144788", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144790", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144795", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144797", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUARTA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144800", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUINTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144802", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUARTA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144805", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUINTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144807", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 5 AULAS NA QUINTA- FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." },
+        { cod: "144810", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E TERÇA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." },
+        { cod: "144812", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 05 AULAS NA QUARTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." }
       ]
     },
     {
@@ -1376,16 +1742,16 @@
       pesquisa: "39179-EEF CRISTO REI",
       municipio: "Mafra",
       vagas: [
-        { cod: "144329", disciplina: "401-LPL-Língua Portuguesa", aulas: 16, turno: "Matutino", obs: "CRE MAFRA - MAFRA - 16 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144378", disciplina: "301-MAT-Matemática", aulas: 16, turno: "Matutino", obs: "CRE MAFRA - MAFRA - MATEMÁTICA, 16 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144382", disciplina: "304-HIS-História", aulas: 3, turno: "Matutino", obs: "CRE MAFRA - MAFRA - HISTÓRIA, 3 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144383", disciplina: "304-HIS-História", aulas: 9, turno: "Matutino", obs: "CRE MAFRA - MAFRA - HISTÓRIA 9 AULAS VINCULADAS (READAPTAÇÃO) ATÉ 05/08/2027, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144384", disciplina: "302-GEO-Geografia", aulas: 12, turno: "Matutino", obs: "CRE MAFRA - MAFRA - GEOGRAFIA 12 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144385", disciplina: "307-EFI-Educação Física", aulas: 24, turno: "Matutino/Vespertino", obs: "CRE MAFRA - MAFRA - EDUCAÇÃO FÍSICA 24 AULAS VINCULADAS (READAPTAÇÃO), PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
-        { cod: "144387", disciplina: "319-LEI-Inglês", aulas: 16, turno: "Matutino/Vespertino", obs: "CRE MAFRA - MAFRA - LINGUA ESTRANGEIRA - INGLÊS, 16 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
-        { cod: "144388", disciplina: "611-ERE-Ensino Religioso", aulas: 8, turno: "Matutino/Vespertino", obs: "CRE MAFRA - MAFRA - ENSINO RELIGIOSO, 08 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
-        { cod: "144390", disciplina: "255-BIL-Ciências", aulas: 12, turno: "Matutino", obs: "CRE MAFRA - MAFRA - CIÊNCIAS, 12 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
-        { cod: "144392", disciplina: "628-ATE-Arte", aulas: 20, turno: "Matutino/Vespertino", obs: "CRE MAFRA - MAFRA - ARTE, 20 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" }
+        { cod: "144329", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 16, obs: "CRE MAFRA - MAFRA - 16 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144378", disciplina: "301-MAT-Matemática", aulas: 16, obs: "CRE MAFRA - MAFRA - MATEMÁTICA, 16 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144382", disciplina: "304-HIS-História", aulas: 3, obs: "CRE MAFRA - MAFRA - HISTÓRIA, 3 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144383", disciplina: "304-HIS-História", aulas: 9, obs: "CRE MAFRA - MAFRA - HISTÓRIA 9 AULAS VINCULADAS (READAPTAÇÃO) ATÉ 05/08/2027, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144384", disciplina: "302-GEO-Geografia", aulas: 12, obs: "CRE MAFRA - MAFRA - GEOGRAFIA 12 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144385", disciplina: "475-FIS-Física", aulas: 24, obs: "CRE MAFRA - MAFRA - EDUCAÇÃO FÍSICA 24 AULAS VINCULADAS (READAPTAÇÃO), PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
+        { cod: "144387", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 16, obs: "CRE MAFRA - MAFRA - LINGUA ESTRANGEIRA - INGLÊS, 16 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
+        { cod: "144388", disciplina: "611-ERE-Ensino Religioso", aulas: 8, obs: "CRE MAFRA - MAFRA - ENSINO RELIGIOSO, 08 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" },
+        { cod: "144390", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - MAFRA - CIENCIAS, 12 AULAS EXCEDENTES, PERÍODO MATUTINO - EEF CRISTO REI" },
+        { cod: "144392", disciplina: "628-ATE-Arte", aulas: 20, obs: "CRE MAFRA - MAFRA - ARTE, 20 AULAS EXCEDENTES, PERÍODO MATUTINO E VESPERTINO - EEF CRISTO REI" }
       ]
     },
     {
@@ -1394,18 +1760,75 @@
       pesquisa: "39462-EEB DR FRANCISCO IZABEL",
       municipio: "Mafra",
       vagas: [
-        { cod: "144380", disciplina: "612-CIE-Ciências", aulas: 12, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - CIÊNCIAS 6 aulas matutino/6 aulas vespertino" },
-        { cod: "144381", disciplina: "255-BIL-Biologia", aulas: 9, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - BIOLOGIA 9 aulas matutino" },
-        { cod: "144386", disciplina: "320-LEE-Espanhol", aulas: 3, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - ESPANHOL 3 aulas matutino" },
-        { cod: "144389", disciplina: "475-FIS-Física", aulas: 6, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - FÍSICA 6 aulas matutino" },
-        { cod: "144391", disciplina: "513-QUI-Química", aulas: 6, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - QUÍMICA 6 aulas matutino" },
-        { cod: "144393", disciplina: "536-FIL-Filosofia", aulas: 5, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - FILOSOFIA 5 aulas matutino" },
-        { cod: "144394", disciplina: "301-MAT-Matemática", aulas: 12, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - MATEMÁTICA 4 aulas matutino/8 aulas vespertino" },
-        { cod: "144397", disciplina: "304-HIS-História", aulas: 18, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - HISTÓRIA 10 aulas matutino excedentes. 2 aulas matutino vinculadas/6 aulas vespertino vinculadas Licença Prêmio" },
-        { cod: "144405", disciplina: "319-LEI-Inglês", aulas: 8, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - INGLÊS 2 aulas matutino vinculadas Direção/6 aulas vespertino excedente" },
-        { cod: "144409", disciplina: "401-LPL-Língua Portuguesa", aulas: 14, turno: "Matutino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - LPL 14 aulas Ensino Médio, aulas vinculadas a Função Gratificada (diretor), matutino" },
-        { cod: "144414", disciplina: "401-LPL-Língua Portuguesa", aulas: 16, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - 16 aulas LP, Ensino Fundamental, aulas vinculadas a Função Gratificada (diretor), 8 matutino e 8 vespertino" },
-        { cod: "144419", disciplina: "628-ATE-Arte", aulas: 29, turno: "Matutino/Vespertino", obs: "CRE MAFRA - EEB DR FRANCISCO IZABEL - ARTE 16 aulas matutino/13 vespertino - Vinculadas a Função Gratificada (diretor)" }
+        { cod: "144380", disciplina: "612-CIE-Ciências", aulas: 12, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- CIÊNCIAS 6 aulas matutino/6 aulas vespertino." },
+        { cod: "144381", disciplina: "255-BIL-Biologia", aulas: 9, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- BIOLOGIA 9 aulas matutino" },
+        { cod: "144386", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- ESPANHOL 3 aulas matutino." },
+        { cod: "144389", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- FÍSICA 6 aulas matutino." },
+        { cod: "144391", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- QUÍMICA 6 aulas matutino." },
+        { cod: "144393", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- FILOSOFIA 5 aulas matutino." },
+        { cod: "144394", disciplina: "301-MAT-Matemática", aulas: 12, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- MATEMÁTICA 4 aulas matutino/8 aulas vespertino." },
+        { cod: "144397", disciplina: "304-HIS-História", aulas: 18, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- HISTÓRIA 10 aulas matutino excedentes. 2 aulas matutino vinculadas/ 6 aulas vespertino vinculadas Licença Prêmio até 12/02/2027- Simoneli Sauer CPF 023.281.999-84." },
+        { cod: "144405", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 8, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- INGLÊS 2 aulas matutino vinculadas Direção/6 aulas vespertino excedente ." },
+        { cod: "144409", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 14, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL, LPL 14 aulas Ensino Médio, aulas vinculadas a Função Gratificada (diretor), matutino." },
+        { cod: "144414", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 16, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL 16 aulas LP , Ensino Fundamental, aulas vinculadas a Função Gratificada (diretor), 8 matutino e 8 vespertino." },
+        { cod: "144419", disciplina: "628-ATE-Arte", aulas: 29, obs: "CRE MAFRA- EEB DR FRANCISCO IZABEL- ARTE- 16 aulas matutino/ 13 vespertino (9 aulas EF iniciais matutino/9 aulas EF iniciais vespertino- 4 aulas EF finais matutino/4 aulas EF finais vespertino - 3 aulas EM matutino) Vinculadas a Função Gratificada (diretor)" }
+      ]
+    },
+    {
+      nome: "EEB Francisco Nicolau Fuck",
+      codigo: "41084",
+      pesquisa: "41084-EEB FRANCISCO NICOLAU FUCK",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144967", disciplina: "5520-DMB-Pedagogia", aulas: 20, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 20 AULAS NA DISCIPLINA (5520) PEDAGOGIA. SENDO NO PERÍODO VESPERTINO." },
+        { cod: "144969", disciplina: "5520-DMB-Pedagogia", aulas: 40, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 40 AULAS NA DISCIPLINA (5520) PEDAGOGIA. SENDO NO PERÍODO MATUTINO E VESPERTINO." },
+        { cod: "144971", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 05 AULAS NA DISCIPLINA (536) FILOSOFIA. SENDO NO PERÍODO MATUTINO." },
+        { cod: "144972", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 06 AULAS NA DISCIPLINA (513) QUÍMICA. SENDO NO PERÍODO MATUTINO." },
+        { cod: "144973", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 06 AULAS NA DISCIPLINA (475) FÍSICA. SENDO NO PERÍODO MATUTINO." },
+        { cod: "144974", disciplina: "437-SOC-Sociologia", aulas: 5, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 05 AULAS NA DISCIPLINA (437) SOCIOLOGIA. SENDO NO PERÍODO MATUTINO." },
+        { cod: "144975", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 03 AULAS NA DISCIPLINA (320) ESPANHOL. SENDO NO PERÍODO MATUTINO." },
+        { cod: "144976", disciplina: "475-FIS-Física", aulas: 23, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 23 AULAS NA DISCIPLINA (307) EDUC. FÍSICA. SENDO NO PERÍODO MATUTINO E VESPERTINO." },
+        { cod: "144977", disciplina: "611-ERE-Ensino Religioso", aulas: 9, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 09 AULAS NA DISCIPLINA (611) ENSINO RELIGIOSO. SENDO NO PERÍODO MATUTINO E VESPERTINO." },
+        { cod: "144978", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 7, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 07 AULAS NA DISCIPLINA (319) INGLÊS. SENDO NO PERÍODO MATUTINO E VESPERTINO." },
+        { cod: "144979", disciplina: "612-CIE-Ciências", aulas: 12, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 12 AULAS NA DISCIPLINA (612) CIÊNCIAS. SENDO NO PERÍODO MATUTINO E VESPERTINO." },
+        { cod: "144980", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 10, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO / RESIDÊNCIA FUCK - EEB FRANCISCO NICOLAU FUCK. 10 AULAS NA DISCIPLINA (401) LINGUA PORTUGUESA. SENDO NO PERÍODO MATUTINO E VESPERTINO." }
+      ]
+    },
+    {
+      nome: "EEB Prof. Gustavo Friedrich",
+      codigo: "38920",
+      pesquisa: "38920-EEB PROF GUSTAVO FRIEDRICH",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144475", disciplina: "5520-DMB-Pedagogia", aulas: 20, obs: "MUNICIPIO DE MAFRA - EEB PROF . GUSTAVO FRIEDRICH 20HORAS ANOS INICIAIS PERÍODO VESPERTINO." },
+        { cod: "144482", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 8, obs: "MUNICIPIO DE MAFRA - EEB PROF . GUSTAVO FRIEDRICH 8 AULAS VESPERTINO, LINGUA PORTUGUESA ANOS FINAIS." }
+      ]
+    },
+    {
+      nome: "EEB Hercílio Buch",
+      codigo: "38571",
+      pesquisa: "38571-EEB HERCILIO BUCH",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144342", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 17, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA – EEB HERCÍLIO BUCH. 17 AULAS DE INGLÊS (ENSINO FUNDAMENTAL E MÉDIO)." },
+        { cod: "144343", disciplina: "611-ERE-Ensino Religioso", aulas: 5, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA – EEB HERCÍLIO BUCH. 5 AULAS DE ENSINO RELIGIOSO, FUNDAMENTAL - ANOS FINAIS." },
+        { cod: "144344", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA – EEB HERCÍLIO BUCH. 4 AULAS DE ESPANHOL." },
+        { cod: "144345", disciplina: "437-SOC-Sociologia", aulas: 7, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA – EEB HERCÍLIO BUCH. 7 AULAS DE SOCIOLOGIA." },
+        { cod: "144346", disciplina: "536-FIL-Filosofia", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA – EEB HERCÍLIO BUCH. 6 AULAS DE FILOSOFIA." }
+      ]
+    },
+    {
+      nome: "EEB Irene Reva Zadorosny",
+      codigo: "40592",
+      pesquisa: "40592-EEB IRENE REVA ZADOROSNY",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144454", disciplina: "611-ERE-Ensino Religioso", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - ZONA RURAL 4 AULAS DE ENSINO RELIGIOSO 1 AULA MATUTINO 3 AULAS VESPERTINO" },
+        { cod: "144456", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA ZONA RURAL 3 AULAS DE ESPANHOL 3 AULAS MATUTINO" },
+        { cod: "144459", disciplina: "437-SOC-Sociologia", aulas: 5, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - ZONA RURAL 5 AULAS MATUTINO" },
+        { cod: "144460", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - ZONA RURAL 6 AULAS MATUTINO" },
+        { cod: "144462", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - ZONA RURAL 6 AULAS MATUTINO" },
+        { cod: "144465", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "CRE MAFRA - MUNICÍPIO DE PAPANDUVA - ZONA RURAL 05 AULAS MATUTINO" }
       ]
     },
     {
@@ -1414,44 +1837,271 @@
       pesquisa: "39470-EEB JOVINO LIMA",
       municipio: "Mafra",
       vagas: [
-        { cod: "144577", disciplina: "255-BIL-Ciências", aulas: 15, turno: "Matutino/Vespertino", obs: "CIÊNCIAS: 09 aulas matutino Ensino Fundamental e 06 aulas vespertino Ensino Fundamental" },
-        { cod: "144581", disciplina: "536-FIL-Filosofia", aulas: 9, turno: "Matutino", obs: "FILOSOFIA: 9 aulas matutino (Ensino Médio Técnico e Regular)" },
-        { cod: "144584", disciplina: "320-LEE-Espanhol", aulas: 2, turno: "Matutino", obs: "ESPANHOL: 02 aulas matutino, Ensino Médio Regular" },
-        { cod: "144586", disciplina: "513-QUI-Química", aulas: 8, turno: "Matutino", obs: "QUÍMICA: 08 aulas Matutino, Ensino Médio Técnico e Regular" },
-        { cod: "144627", disciplina: "4553-GEN-Logística", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 1º - 02 aulas LOGÍSTICA, turno Matutino" },
-        { cod: "144630", disciplina: "4553-GEN-Administração", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 1º - 02 aulas ADMINISTRAÇÃO, turno Matutino" },
-        { cod: "144632", disciplina: "4553-GEN-Gestão de Estoques", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 1º - 02 aulas GESTÃO DE ESTOQUES, ARMAZENAMENTO E MOVIMENTAÇÃO, turno Matutino" },
-        { cod: "144635", disciplina: "4553-GEN-Segurança do Trabalho", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 1º - 02 aulas SEGURANÇA E HIGIENE DO TRABALHO, turno Matutino" },
-        { cod: "144636", disciplina: "4553-GEN-Direito e Legislação", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 2º - 02 aulas DIREITO E LEGISLAÇÃO, turno Matutino" },
-        { cod: "144638", disciplina: "4553-GEN-Sistemas de Informação", aulas: 3, turno: "Matutino", obs: "Técnico em Logística, Turma 2º - 03 aulas SISTEMAS DE INFORMAÇÃO, turno Matutino" },
-        { cod: "144640", disciplina: "4553-GEN-Gestão de Custos Logísticos", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 2º - 02 aulas GESTÃO DE CUSTOS LOGÍSTICOS, turno Matutino" },
-        { cod: "144642", disciplina: "4553-GEN-Gestão de Transportes", aulas: 2, turno: "Matutino", obs: "Técnico em Logística, Turma 2º - 02 aulas GESTÃO DE TRANSPORTES E INFRAESTRUTURA, turno Matutino" },
-        { cod: "144645", disciplina: "4553-GEN-Administração da Produção", aulas: 3, turno: "Matutino", obs: "Técnico em Qualidade, Turma 2º - 03 aulas ADMINISTRAÇÃO DA PRODUÇÃO, turno Matutino" },
-        { cod: "144648", disciplina: "4553-GEN-Metrologia", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 2º - 02 aulas METROLOGIA, turno Matutino" },
-        { cod: "144649", disciplina: "4553-GEN-Normatização e Legislação da Qualidade", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 2º - 02 aulas NORMATIZAÇÃO E LEGISLAÇÃO DA QUALIDADE, turno Matutino" },
-        { cod: "144651", disciplina: "4553-GEN-Processos de Fabricação", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 2º - 02 aulas PROCESSOS DE FABRICAÇÃO, turno Matutino" },
-        { cod: "144653", disciplina: "4553-GEN-Metodologia Científica", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 3º - 02 aulas METODOLOGIA CIENTÍFICA, turno Matutino" },
-        { cod: "144656", disciplina: "4553-GEN-Custos da Qualidade", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 3º - 02 aulas CUSTOS DA QUALIDADE, turno Matutino" },
-        { cod: "144658", disciplina: "4553-GEN-Auditoria da Qualidade", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade, Turma 3º - 02 aulas AUDITORIA DA QUALIDADE, turno Matutino" }
+        { cod: "144577", disciplina: "255-BIL-Biologia", aulas: 15, obs: "CIÊNCIAS: 09 aulas matutino Ensino Fundamental e 06 aulas vespertino Ensino Fundamental" },
+        { cod: "144581", disciplina: "536-FIL-Filosofia", aulas: 9, obs: "FILOSOFIA: 9 aulas matutino. (Ensino Médio T écnico e Regular)." },
+        { cod: "144584", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 2, obs: "ESPANHOL: 02 aulas matutino, Ensino Médio Regular." },
+        { cod: "144586", disciplina: "513-QUI-Química", aulas: 8, obs: "QUÍMICA: 08 aulas Matutino, Ensino Médio T écnico e Regular." },
+        { cod: "144627", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 1º02 turno Matutino; 02 aulas LOGÍSTICA." },
+        { cod: "144630", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 1º02 turno Matutino; 02 aulas ADMINISTRAÇÃO." },
+        { cod: "144632", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 1º02 turno Matutino; 02 aulas GESTÃO DE ESTOQUES, ARMAZENAMENTO E MOVIMENTAÇÃO." },
+        { cod: "144635", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 1º02 turno Matutino; 02 aulas SEGURANÇA E HIGIENE DO TRABALHO." },
+        { cod: "144636", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 2º02 turno Matutino; 02 aulas DIREITO E LEGISLAÇÃO." },
+        { cod: "144638", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 3, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 2º02 turno Matutino; 03 aulas SISTEMAS DE INFORMAÇÃO." },
+        { cod: "144640", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 2º02 turno Matutino; 02 aulas GESTÃO DE CUSTOS LOGÍSTICOS." },
+        { cod: "144642", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Logística Ens. Médio Profissionalizante, Turma 2º02 turno Matutino; 02 aulas GESTÃO DE TRANSPORTES E INFRAESTRUTURA." },
+        { cod: "144645", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 3, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 2º01 turno Matutino; 03 aulas ADMINISTRAÇÃO DA PRODUÇÃO." },
+        { cod: "144648", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 2º01 turno Matutino; 02 aulas METROLOGIA." },
+        { cod: "144649", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 2º01 turno Matutino; 02 aulas NORMATIZAÇÃO E LEGISLAÇÃO DA QUALIDADE." },
+        { cod: "144651", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 2º01 turno Matutino; 02 aulas PROCESSOS DE FABRICAÇÃO." },
+        { cod: "144653", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 3º 01 turno Matutino; 02 aulas METODOLOGIA CIENTÍFICA." },
+        { cod: "144656", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 3º 01 turno Matutino; 02 aulas CUSTOS DA QUALIDADE." },
+        { cod: "144658", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 3º 01 turno Matutino; 02 aulas AUDITORIA DA QUALIDADE." },
+        { cod: "144661", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "T écnico em Qualidade Ens. Médio Profissionalizante, Turma 3º 01 turno Matutino; 02 aulas CONTROLE ESTATÍSTICO DE PROCESSOS." }
+      ]
+    },
+    {
+      nome: "EEB Manoel Estevão Furtado",
+      codigo: "40940",
+      pesquisa: "40940-EEB MANOEL ESTEVAO FURTADO",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144283", disciplina: "301-MAT-Matemática", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 04 aulas- matutino" },
+        { cod: "144284", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 06 aulas- 03 aulas matutino e 03 aulas vespertino" },
+        { cod: "144285", disciplina: "628-ATE-Arte", aulas: 2, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas vespertino" },
+        { cod: "144286", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 6, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA- 06 aulas matutino" },
+        { cod: "144287", disciplina: "475-FIS-Física", aulas: 10, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA- 06 aulas matutino e 04 aulas vespertino" },
+        { cod: "144289", disciplina: "437-SOC-Sociologia", aulas: 7, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA- 05 aulas matutino e 03 aulas vespertino" },
+        { cod: "144290", disciplina: "536-FIL-Filosofia", aulas: 8, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA- 05 aulas matutino e 03 vespertino" },
+        { cod: "144292", disciplina: "475-FIS-Física", aulas: 14, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 08 aulas matutino e 06 aulas vespertino- aulas vinculadas" },
+        { cod: "144293", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas matutino e 02 aulas vespertino" },
+        { cod: "144294", disciplina: "147-DIR-Direito", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas matutino e 02 aulas vespertino" },
+        { cod: "144295", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas matutino e 02 aulas vespertino" },
+        { cod: "144296", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas matutino e 02 aulas vespertino" },
+        { cod: "144297", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 6, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 03 aulas matutino e 03 aulas vespertino" },
+        { cod: "144299", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA- 02 aulas matutino e 02 aulas vespertino" },
+        { cod: "144300", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 4, obs: "CRE MAFRA -MUNICÍPIO DE PAPANDUVA 02 aulas matutino e 02 aulas vespertino" }
+      ]
+    },
+    {
+      nome: "EEB Manoel Ribeiro",
+      codigo: "39497",
+      pesquisa: "39497-EEB MARIA AUGUSTA",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144413", disciplina: "304-HIS-História", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 02 AULAS HISTÓRIA - VESPERTINO - E.M. REGULAR." },
+        { cod: "144414", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 06 AULAS QUÍMICA - VESPERTINO - E.M. REGULAR." },
+        { cod: "144415", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 06 AULAS FÍSICA - VESPERTINO - E.M. REGULAR." },
+        { cod: "144417", disciplina: "302-GEO-Geografia", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 04 AULAS GEOGRAFIA - VESPERTINO - E.M. REGULAR." },
+        { cod: "144419", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 16 AULAS PEDAGOGIA - VESPERTINO - 3º ANO ANOS INICIAIS - VAGA VINCULADA READAPTAÇÃO ATÉ 10/11/2026." },
+        { cod: "144420", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 16 AULAS PEDAGOGIA - MATUTINO - 5º ANO ANOS INICIAIS - VAGA VINCULADA READAPTAÇÃO ATÉ 15/11/2026." },
+        { cod: "144423", disciplina: "437-SOC-Sociologia", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO DE MAFRA - EEB MARIA AUGUSTA - 02 AULAS SOCIOLOGIA - VESPERTINO - E.M. REGULAR." }
+      ]
+    },
+    {
+      nome: "EEB Monteiro Lobato",
+      codigo: "38911",
+      pesquisa: "38911-EEB MONTEIRO LOBATO",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144547", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNIC. DE MAFRA - EEB MONTEIRO LOBATO 16 AULAS MATUTINO. VAGA VINCULADA READAPTAÇÃO ATÉ 21/05/27 COM POSSIBILIDADE DE RENOVAÇÃO DA READAPTAÇÃO. TURMA 2º ANO." },
+        { cod: "144555", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNIC.DE MAFRA - EEB MONTEIRO LOBATO 16 AULAS VESPERTINO. VAGA VINCULADA READAPTAÇÃO ATÉ 21/05/27 COM POSSIBILIDADE DE RENOVAÇÃO DA READAPTAÇÃO. TURMA 2º ANO" },
+        { cod: "144561", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNIC.DE MAFRA - EEB MONTEIRO LOBATO 16 AULAS MATUTINO. VAGA VINCULADA READAPTAÇÃO ATÉ 13/08/27 COM POSSIBILIDADE DE RENOVAÇÃO DA READAPTAÇÃO. TURMA 4º ANO" },
+        { cod: "144564", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNC. DE MAFRA - EEB MONTEIRO LOBATO 16 AULAS VESPERTINO. VAGA VINCULADA READAPTAÇÃO ATÉ 13/08/27 COM POSSIBILIDADE DE RENOVAÇÃO DA READAPTAÇÃO. TURMA 4º ANO" },
+        { cod: "144580", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 8, obs: "CRE MAFRA - MUN. DE MAFRA - EEB MONTEIRO LOBATO 8 AULAS- 4 matutino e 4 vespertino turmas anos iniciais. VAGA excedente." },
+        { cod: "144594", disciplina: "628-ATE-Arte", aulas: 14, obs: "CRE MAFRA - MUN. DE MAFRA - EEB MONTEIRO LOBATO 14 AULAS - 06 matutino e 08 vespertino - excedentes" },
+        { cod: "144617", disciplina: "611-ERE-Ensino Religioso", aulas: 18, obs: "CRE MAFRA - MUN. DE MAFRA - EEB MONTEIRO LOBATO 18 AULAS - 09 matutino e 09 vespertino - excedentes" }
+      ]
+    },
+    {
+      nome: "EEB Prof. Maria Paula Feres",
+      codigo: "38890",
+      pesquisa: "38890-EEB PROF MARIA PAULA FERES",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144591", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - FUNÇÃO GRATIFICADA - 5º ANO MATUTINO." },
+        { cod: "144592", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - FUNÇÃO GRATIFICADA - 5º ANO VESPERTINO" },
+        { cod: "144595", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - READAPTAÇÃO - ATÉ 04/03/2027 - 2º ANO MATUTINO." },
+        { cod: "144596", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - READAPTAÇÃO - ATÉ 04/03/2027 - 2º ANO VESPERTINO." },
+        { cod: "144597", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 18, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - READAPTAÇÃO ATÉ 11/06/2027." },
+        { cod: "144598", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 11, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144600", disciplina: "301-MAT-Matemática", aulas: 20, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - READAPTAÇÃO ATÉ 22/11/2027." },
+        { cod: "144602", disciplina: "301-MAT-Matemática", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - AFASTAMENTO PARA CRE." },
+        { cod: "144604", disciplina: "301-MAT-Matemática", aulas: 10, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144612", disciplina: "255-BIL-Biologia", aulas: 27, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - FUNÇÃO GRATIFICADA - ATÉ 31/12/2027." },
+        { cod: "144616", disciplina: "304-HIS-História", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - FUNÇÃO GRATIFICADA - ATÉ 31/12/2027." },
+        { cod: "144618", disciplina: "513-QUI-Química", aulas: 12, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144621", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - AFASTAMENTO CRE." },
+        { cod: "144624", disciplina: "475-FIS-Física", aulas: 18, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - AFASTAMENTO PARA CRE." },
+        { cod: "144625", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - READAPTAÇÃO ATÉ 22/11/2027." },
+        { cod: "144629", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA VINCULADA - FUNÇÃO GRATIFICADA - ATÉ 31/12/2027." },
+        { cod: "144631", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 7, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144684", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144686", disciplina: "147-DIR-Direito", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144687", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144688", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144689", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144690", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE." },
+        { cod: "144702", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB PROFª MARIA PAULA FERES. VAGA EXCEDENTE. 4º ANO VESPERTINO." }
+      ]
+    },
+    {
+      nome: "EEB Paulo Cristiano Heyse",
+      codigo: "39977",
+      pesquisa: "39977-EEB PAULO CRISTIANO HEYSE",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144334", disciplina: "255-BIL-Biologia", aulas: 9, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (612) CIÊNCIAS. TOTALIZANDO: 09 AULAS, NO PERÍODO VESPERTINO." },
+        { cod: "144335", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 10, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (319) LÍNGUA ESTRANGEIRA - INGLÊS. TOTALIZANDO: 10 AULAS, SENDO: 02 AULAS NO MATUTINO E 08 AULAS NO VESPERTINO." },
+        { cod: "144336", disciplina: "255-BIL-Biologia", aulas: 9, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (255) BIOLOGIA. TOTALIZANDO: 09 AULAS, NO PERÍODO MATUTINO." },
+        { cod: "144337", disciplina: "437-SOC-Sociologia", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (437) SOCIOLOGIA. TOTALIZANDO: 05 AULAS, NO PERÍODO MATUTINO." },
+        { cod: "144338", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (320) LÍNGUA ESTRANGEIRA - ESPANHOL. TOTALIZANDO: 03 AULAS, NO PERÍODO MATUTINO." },
+        { cod: "144339", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (475) FÍSICA. TOTALIZANDO: 06 AULAS, NO PERÍODO MATUTINO." },
+        { cod: "144340", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (513) QUÍMICA. TOTALIZANDO: 06 AULAS, NO PERÍODO MATUTINO." },
+        { cod: "144341", disciplina: "536-FIL-Filosofia", aulas: 5, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB PAULO CRISTIANO HEYSE. AULAS NA DISCIPLINA (536) FILOSOFIA. TOTALIZANDO: 05 AULAS, NO PERÍODO MATUTINO." }
+      ]
+    },
+    {
+      nome: "EEB Pedro Gonçalves Ribeiro",
+      codigo: "41092",
+      pesquisa: "41092-EEB PEDRO GONCALVES RIBEIRO",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144488", disciplina: "304-HIS-História", aulas: 12, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO - EEB PEDRO GONÇALVES RIBEIRO. 12 AULAS NA DISCIPLINA (304) HISTÓRIA. SENDO 06 AULAS NO PERÍODO MATUTINO E 06 AULAS NO PERÍODO VESPERTINO." },
+        { cod: "144491", disciplina: "302-GEO-Geografia", aulas: 12, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO - EEB PEDRO GONÇALVES RIBEIRO. 12 AULAS NA DISCIPLINA (302) GEOGRAFIA. SENDO 06 AULAS NO PERÍODO MATUTINO E 06 AULAS NO PERÍODO VESPERTINO." },
+        { cod: "144494", disciplina: "612-CIE-Ciências", aulas: 12, obs: "CRE/MAFRA - MUNICÍPIO DE MONTE CASTELO - EEB PEDRO GONÇALVES RIBEIRO. 12 AULAS NA DISCIPLINA (612) CIÊNCIAS. SENDO 06 AULAS NO PERÍODO MATUTINO E 06 AULAS NO PERÍODO VESPERTINO." },
+        { cod: "144496", disciplina: "611-ERE-Ensino Religioso", aulas: 9, obs: "CRE MAFRA - MUNICÍPIO DE MONTE CASTELO - EEB PEDRO GONÇALVES RIBEIRO. 09 AULAS ENSINO RELIGIOSO (ANOS INICIAIS E ANOS FINAIS)- 04 AULAS MATUTINO - 05 AULAS VESPERTINO." },
+        { cod: "144499", disciplina: "5520-DMB-Pedagogia", aulas: 32, obs: "CRE MAFRA- MUNICÍPIO DE MONTE CASTELO- EEB PEDRO GONCALVES RIBEIRO - Turma: 4º ano matutino e 5º ano vespertino do Ensino Fundamental Anos Iniciais." },
+        { cod: "144501", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA- MUNICÍPIO DE MONTE CASTELO- EEB PEDRO GONCALVES RIBEIRO - Turma: 1º ano do Ensino Fundamental Anos Iniciais - vespertino." }
+      ]
+    },
+    {
+      nome: "EEB Santo Antônio",
+      codigo: "38938",
+      pesquisa: "38938-EEB SANTO ANTONIO",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144696", disciplina: "611-ERE-Ensino Religioso", aulas: 23, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 23 Aulas - 12 matutino e 11 vespertino Aulas Excedentes" },
+        { cod: "144728", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 14, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 14 Aulas - 14 matutino Aulas Vinculadas - Readaptação" },
+        { cod: "144732", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 19, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 19 Aulas - 19 vespertino Aulas Vinculadas - Readaptação" },
+        { cod: "144742", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 16 Aulas - 16 h/a vespertino Aulas Excedentes" },
+        { cod: "144745", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 16 Aulas - 16 h/a vespertino Aulas Excedentes" },
+        { cod: "144799", disciplina: "628-ATE-Arte", aulas: 25, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 25 Aulas - 12 aulas matutino 13 aulas vespertino Aulas Excedentes" },
+        { cod: "144825", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 32, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 32 Aulas - 16 aulas matutino 16 aulas vespertino Aulas vinculadas (Assessoria de Direção)" },
+        { cod: "144833", disciplina: "437-SOC-Sociologia", aulas: 22, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 22 Aulas - 12 aulas matutino 10 aulas vespertino Aulas Vinculadas (Gestor Escolar)" },
+        { cod: "144841", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 5, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 5 Aulas - 02 aulas matutino 03 aulas vespertino Aulas Excedentes" },
+        { cod: "144843", disciplina: "513-QUI-Química", aulas: 6, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 06 Aulas - 04 aulas matutino 02 aulas vespertino Aulas Excedentes" },
+        { cod: "144848", disciplina: "475-FIS-Física", aulas: 2, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 02 Aulas - 02 aulas matutino Aulas Excedentes" },
+        { cod: "144853", disciplina: "255-BIL-Biologia", aulas: 9, obs: "CRE Mafra - Município de Mafra - EEB Santo Antônio 09 Aulas - 03 aulas matutino 06 aulas vespertino Aulas Excedentes" }
+      ]
+    },
+    {
+      nome: "EEB São João Batista",
+      codigo: "40495",
+      pesquisa: "40495-EEB SAO JOAO BATISTA",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144692", disciplina: "612-CIE-Ciências", aulas: 12, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEBSÃO JOÃO BATISTA. AULAS NA DISCIPLINA (612) CIÊNCIAS." },
+        { cod: "144694", disciplina: "304-HIS-História", aulas: 12, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEBSÃO JOÃO BATISTA. AULAS NA DISCIPLINA (304) HISTÓRIA." },
+        { cod: "144695", disciplina: "611-ERE-Ensino Religioso", aulas: 9, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB SÃO JOÃO BATISTA. AULAS NA DISCIPLINA (611) ENSINO RELIGIOSO." },
+        { cod: "144715", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE/MAFRA/MUNICÍPIO/ ITAIÓPOLIS/EEB SÃO JOÃO BATISTA. AULAS NA DISCIPLINA (1) ENSINO FUNDAMENTAL-ANOS INICIAIS.VESPERTINO." }
+      ]
+    },
+    {
+      nome: "EEB Tenente Ary Rauen",
+      codigo: "38946",
+      pesquisa: "38946-EEB TENENTE ARY RAUEN",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144379", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 32, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. AULAS NA DISCIPLINA LÍNGUA PORTUGUESA 6 AULAS PERÍODO MATUTINO, 12 AULAS PERÍODO VESPERTINO E 14 AULAS PERÍODO NOTURNO - VAGA VINCULADA FUNÇÃO GRATIFICADA." },
+        { cod: "144395", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. AULAS NA DISCIPLINA LÍNGUA PORTUGUESA 14 AULAS PERÍODO MATUTINO E 2 AULAS PERÍODO VESPERTINO - VAGA VINCULADA FUNÇÃO GRATIFICADA." },
+        { cod: "144396", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 17, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. AULAS NA DISCIPLINA DE INGLÊS 6 AULAS PERÍODO MATUTINO, 6 AULAS PERÍODO VESPERTINO E 5 AULAS PERÍODO NOTURNO - VAGA VINCULADA FUNÇÃO GRATIFICADA." },
+        { cod: "144398", disciplina: "301-MAT-Matemática", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. AULAS NA DISCIPLINA DE MATEMÁTICA 4 AULAS PERÍODO MATUTINO." },
+        { cod: "144399", disciplina: "302-GEO-Geografia", aulas: 4, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 4 AULAS NA DISCIPLINA DE GEOGRAFIA PERÍODO MATUTINO." },
+        { cod: "144400", disciplina: "475-FIS-Física", aulas: 6, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 6 AULAS NA DISCIPLINA DE FÍSICA PERÍODO MATUTINO." },
+        { cod: "144401", disciplina: "628-ATE-Arte", aulas: 31, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 31 AULAS NA DISCIPLINA DE ARTE 14 AULAS PERÍODO MATUTINO E 17 AULAS PERÍODO VESPERTINO. VAGA VINCULADA - LICENÇA MATERNIDADE." },
+        { cod: "144402", disciplina: "628-ATE-Arte", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 3 AULAS NA DISCIPLINA DE ARTE PERÍODO NOTURNO. VAGA VINCULADA - LICENÇA MATERNIDADE" },
+        { cod: "144404", disciplina: "611-ERE-Ensino Religioso", aulas: 5, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 5 AULAS NA DISCIPLINA DE ENSINO RELIGIOSO 2 AULAS PERÍODO MATUTINO E 3 AULAS PERÍODO VESPERTINO." },
+        { cod: "144407", disciplina: "5520-DMB-Pedagogia", aulas: 16, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. AULAS NA DISCIPLINA DE (LLL) ENSINO FUNDAMENTAL ANOS INICIAIS PERÍODO MATUTINO." },
+        { cod: "144408", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 3, obs: "CRE MAFRA - MUNICÍPIO MAFRA - EEB TENENTE ARY RAUEN. 3 AULAS NA DISCIPLINA DE ESPANHOL PERÍODO NOTURNO." }
+      ]
+    },
+    {
+      nome: "EEB Valentin Gonçalves Ribeiro",
+      codigo: "41351",
+      pesquisa: "41351-EEB VALENTIN GONCALVES RIBEIRO",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144935", disciplina: "513-QUI-Química", aulas: 20, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 20 AULAS NA DISCIPLINA (513) QUÍMICA.(12 MAT E 8 VESP)" },
+        { cod: "144937", disciplina: "475-FIS-Física", aulas: 20, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 20 AULAS NA DISCIPLINA 475 - FÍSICA (12 MAT E 8 VESP)" },
+        { cod: "144941", disciplina: "437-SOC-Sociologia", aulas: 16, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 16 AULAS NA DISCIPLINA 437 SOCIOLOGIA (9 MAT E 7 VESP)" },
+        { cod: "144943", disciplina: "301-MAT-Matemática", aulas: 7, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 7 AULAS NA DISCIPLINA 301 MATEMATICA (2 MAT E 5 VESP)" },
+        { cod: "144946", disciplina: "304-HIS-História", aulas: 20, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO VAGA VINCULAFA FUNÇÃO GRATIFICADA COM 20 AULAS NA DISCIPLINA 304 HISTÓRIA (12 MAT E 8 VESP)" },
+        { cod: "144947", disciplina: "302-GEO-Geografia", aulas: 12, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO VAGA VINCULAFA FUNÇÃO GRATIFICADA COM 12 AULAS NA DISCIPLINA 302 GEOGRAFIA (6 MAT E 6 VESP)" },
+        { cod: "144981", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 17, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO VAGA VINCULAFA FUNÇÃO GRATIFICADA COM 17 AULAS NA DISCIPLINA - 319 INGLES (10 MATUTINO E 7 VESPERTINA)" },
+        { cod: "144999", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 2 AULAS NA DISCIPLINA 82 ADMINISTRAÇÃO DE MARKETING (2 MAT)" },
+        { cod: "145000", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 2 AULAS NA DISCIPLINA 651 LEGISLAÇÃO APLICADA (2 MAT)" },
+        { cod: "145001", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 2 AULAS NA DISCIPLINA 3792 COMPORTAMENTO DO CONSUMIDOR (2 MAT)" },
+        { cod: "145002", disciplina: "4553-GEN-Gestão e Negócios A", aulas: 2, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 2 AULAS NA DISCIPLINA 5384 DESIGN GRÁFICO (2 MAT)" },
+        { cod: "145006", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 9, obs: "CRE/MAFRA/MONTE CASTELO/EEB VALENTIN GONÇALVES RIBEIRO 9 AULAS NA DISCIPLINA 320 ESPANHOL (5 MAT E 4 VESP)" }
+      ]
+    },
+    {
+      nome: "EEB Virgílio Várzea",
+      codigo: "40479",
+      pesquisa: "40479-EEB VIRGILIO VARZEA",
+      municipio: "Mafra",
+      vagas: [
+        { cod: "144450", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 2, obs: "CRE MAFRA - Município de Itaiópolis. Vaga vinculada / Função Gratificada. Matutino: 02 aulas" },
+        { cod: "144451", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 30, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Vinculada / Função Gratificada. Matutino: 15 aulas; Vespertino: 05 aulas; Noturno: 10 aulas" },
+        { cod: "144455", disciplina: "202-POR-Língua Portuguesa", aulas: 20, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Matutino: 16 aulas; Vespertino: 04 aulas" },
+        { cod: "144457", disciplina: "628-ATE-Arte", aulas: 3, obs: "CRE MAFRA - Município de Itaiópolis. Aulas Excedentes. Vespertino: 3 aulas" },
+        { cod: "144461", disciplina: "611-ERE-Ensino Religioso", aulas: 10, obs: "CRE MADRA - Município de Itaiópolis. Vaga Excedente. Matutino: 05 aulas; Vespertino: 05 aulas" },
+        { cod: "144463", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 32, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Matutino: 13 aulas; Vespertino: 12 aulas; Noturno: 07 aulas" },
+        { cod: "144466", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 19, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Matutino: 13 aulas; Noturno: 06 aulas" },
+        { cod: "144468", disciplina: "319-LEI-Língua Estrangeira - Inglês", aulas: 12, obs: "CRE MAFRA - Mubicípio de Itaiópolis. Vaga Vinculada / Readaptação até 26/06/2027. Matutino: 06 aulas; Vespertino: 04 aulas; Noturno: 02 aulas" },
+        { cod: "144470", disciplina: "401-LPL-Língua Portuguesa e Literatura", aulas: 20, obs: "CRE MAFRA - Município de Itaiópolis. Vaga vinculada / Readaptação até 26/06/2026. Matutino: 05 aulas; Vespertino: 10 aulas; Noturno: 05 aulas" },
+        { cod: "144472", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 8, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Vinculada / Readaptação até 26/06/2026. Matutino: 03 aulas; Vespertino: 02 aulas; Noturno: 03 aulas Vaga Tipo Carga Horária Situação Disciplina / Atuação / Ensino Observação / Distribuição" },
+        { cod: "144473", disciplina: "320-LEE-Língua Estrangeira - Espanhol", aulas: 9, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Matutino: 05 aulas; Vespertino: 03 aulas; Noturno: 01 aula" },
+        { cod: "144474", disciplina: "628-ATE-Arte", aulas: 8, obs: "CRE MAFRA - Município de Itaiópolis. Vaga vinculada: Função Gratificada. Matutino: 8 aulas" },
+        { cod: "144477", disciplina: "612-CIE-Ciências", aulas: 3, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Matutino: 03 aulas" },
+        { cod: "144480", disciplina: "255-BIL-Biologia", aulas: 14, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Noturno: 14 aulas." },
+        { cod: "144484", disciplina: "255-BIL-Biologia", aulas: 18, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Vinculada. Matutino: 09 aulas; Vespertino: 09 aulas" },
+        { cod: "144490", disciplina: "302-GEO-Geografia", aulas: 27, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Vinculada / Readaptação até 15/03/2026. Matutino: 21 aulas; Vespertino: 06 aulas" },
+        { cod: "144495", disciplina: "513-QUI-Química", aulas: 4, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Excedente. Noturno: 04 aulas." },
+        { cod: "144497", disciplina: "513-QUI-Química", aulas: 32, obs: "CRE MAFRA - Município de Itaiópolis. Vaga vinculada / Função Gratificada. Matutino: 16 aulas; Vespertino: 10 aulas; Noturno: 06 aulas" },
+        { cod: "144498", disciplina: "301-MAT-Matemática", aulas: 32, obs: "CRE MAFRA - Município de Itaiópolis. Vaga Vinculada / Função Gratificada. Matutino: 16 aulas; Vespertino: 08 aulas; Noturno: 08 aulas Fonte: Cadastro de Vagas (SISGESC / SED-SC) — 40479 - EEB VIRGILIO VARZEA, Itaiópolis - SC." }
       ]
     }
   ];
 
   // Lista de escolas de lotação (para o select)
   var ESCOLAS_LOTACAO = [
+    "CEDUP Licurgo Aleixo Nora",
     "CEJA de Mafra",
-    "EEF Cristo Rei",
-    "EEB Dr. Francisco Izabel",
-    "EEB Jovino Lima",
+    "EEB Tenente Ary Rauen",
+    "EEB Manoel Ribeiro",
     "EEB Barão de Antonina",
-    "EEF Duque de Caxias",
-    "EEF Frei Caneca",
-    "EEF Prof. Balduíno Cardoso",
-    "EEF Prof. Leopoldo Jacobsen",
-    "EEF Prof.ª Maria Paula Feres",
-    "EEB Nilo Peçanha",
-    "EEB Prof. Tiradentes",
-    "Outra escola da CRE Mafra"
+    "EEB Prof. Maria Paula Feres",
+    "EEB Jovino Lima",
+    "EEB Dr. Francisco Izabel",
+    "EEB Santo Antônio",
+    "EEB Monteiro Lobato",
+    "EEB Prof. Gustavo Friedrich",
+    "EEB Hercílio Buch",
+    "EEF Cristo Rei",
+    "EEB Virgílio Várzea",
+    "EEB Odir Zanelatto",
+    "EEB São João Batista",
+    "EEB Antônio Blaskowski",
+    "EEB Paulo Cristiano Heyse",
+    "EEB Amandus Bauer",
+    "EEB Alinor Vieira Corte",
+    "EEB Manoel Estevão Furtado",
+    "EEB Irene Reva Zadorosny",
+    "EEB Valentin Gonçalves Ribeiro",
+    "EEB Pedro Gonçalves Ribeiro",
+    "EIEF Luzia Meiring Nunc Nfoonro",
+    "EEB Francisco Nicolau Fuck"
   ];
 
   // Jornada → aulas mínimas e complementares máximas
@@ -1485,10 +2135,14 @@
 
   function consultarVagas() {
     var nome = document.getElementById("fNome").value.trim();
+    var cpf = document.getElementById("fCpf").value.trim();
     var matricula = document.getElementById("fMatricula").value.trim();
     var situacao = document.getElementById("fSituacao").value;
     var jornada = document.getElementById("fJornada").value;
     var aulasAtuais = parseInt(document.getElementById("fAulasAtuais").value) || 0;
+    var aulasManha = document.getElementById("fAulasManha").value;
+    var aulasTarde = document.getElementById("fAulasTarde").value;
+    var aulasNoite = document.getElementById("fAulasNoite").value;
     var disciplina = document.getElementById("fDisciplina").value;
     var escola = document.getElementById("fEscola").value;
     var tempoEscola = document.getElementById("fTempoEscola").value;
@@ -1511,7 +2165,7 @@
     listaDiv.innerHTML = "";
 
     // Validar campos obrigatórios
-    if (!nome || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoEscola || !tempoRede || !telefone || !email) {
+    if (!nome || !cpf || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoEscola || !tempoRede || !telefone || !email || aulasManha === "" || aulasTarde === "" || aulasNoite === "") {
       res.style.display = "block";
       erro.style.display = "flex";
       erroTxt.innerHTML = "<strong>Preencha todos os campos obrigatórios</strong> antes de consultar.";
@@ -1580,14 +2234,61 @@
       html += '</div>';
       html += '<h4>' + item.escola.nome + '</h4>';
       html += '<p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:0.75rem;">' + item.escola.municipio + '</p>';
-      html += '<div class="table-wrapper"><table><thead><tr><th style="width:2.5rem;text-align:center;"></th><th>Vaga</th><th>Disciplina</th><th>Aulas</th><th>Turno/Dia</th><th>Observação</th></tr></thead><tbody>';
+      html += '<div class="table-wrapper"><table><thead><tr><th style="width:2.5rem;text-align:center;"></th><th>Vaga</th><th>Disciplina</th><th>Aulas</th><th>Observação</th></tr></thead><tbody>';
       item.vagas.forEach(function(v, vi) {
-        html += '<tr><td style="text-align:center;"><input type="checkbox" class="vaga-check" data-cod="' + v.cod + '" data-escola="' + item.escola.nome.replace(/"/g, '&quot;') + '" data-disciplina="' + v.disciplina.replace(/"/g, '&quot;') + '" data-aulas="' + v.aulas + '" data-turno="' + v.turno.replace(/"/g, '&quot;') + '" data-obs="' + v.obs.replace(/"/g, '&quot;') + '" style="width:1rem;height:1rem;accent-color:var(--green-600);cursor:pointer;"></td>';
-        html += '<td><strong>' + v.cod + '</strong></td><td style="font-size:0.78rem;">' + v.disciplina + '</td><td><strong>' + v.aulas + ' h/a</strong></td><td>' + v.turno + '</td><td style="font-size:0.78rem;">' + v.obs + '</td></tr>';
+        html += '<tr><td style="text-align:center;"><input type="checkbox" class="vaga-check" data-cod="' + v.cod + '" data-escola="' + item.escola.nome.replace(/"/g, '&quot;') + '" data-disciplina="' + v.disciplina.replace(/"/g, '&quot;') + '" data-aulas="' + v.aulas + '" data-obs="' + v.obs.replace(/"/g, '&quot;') + '" style="width:1rem;height:1rem;accent-color:var(--green-600);cursor:pointer;"></td>';
+        html += '<td><strong>' + v.cod + '</strong></td><td style="font-size:0.78rem;">' + v.disciplina + '</td><td><strong>' + v.aulas + ' h/a</strong></td><td style="font-size:0.78rem;">' + v.obs + '</td></tr>';
       });
       html += '</tbody></table></div>';
       card.innerHTML = html;
       listaDiv.appendChild(card);
+    });
+
+    // Contador de horas selecionadas
+    var contadorDiv = document.createElement("div");
+    contadorDiv.id = "contadorHoras";
+    contadorDiv.style.cssText = "margin-top:1rem;padding:0.75rem 1rem;background:var(--green-50);border:1px solid var(--green-100);border-radius:0.5rem;font-size:0.9rem;color:var(--green-800);text-align:center;";
+    contadorDiv.innerHTML = 'Aulas selecionadas: <strong>0</strong> de <strong>' + lim.maxCompl + ' h/a</strong> permitidas (jornada ' + jornada + 'h &mdash; LC 668/2015, Art. 22)';
+    listaDiv.appendChild(contadorDiv);
+
+    // Controlar seleção de checkboxes pelo limite
+    function atualizarSelecao() {
+      var checks = document.querySelectorAll(".vaga-check");
+      var totalSel = 0;
+      checks.forEach(function(c) {
+        if (c.checked) totalSel += parseInt(c.dataset.aulas);
+      });
+      var contador = document.getElementById("contadorHoras");
+      if (totalSel > lim.maxCompl) {
+        contador.style.background = "var(--red-50, #fef2f2)";
+        contador.style.borderColor = "var(--red-200, #fecaca)";
+        contador.style.color = "var(--red-700, #b91c1c)";
+        contador.innerHTML = '&#9888; Limite excedido: <strong>' + totalSel + ' h/a</strong> selecionadas. Máximo permitido: <strong>' + lim.maxCompl + ' h/a</strong> (jornada ' + jornada + 'h &mdash; LC 668/2015, Art. 22). Desmarque alguma vaga.';
+      } else {
+        contador.style.background = "var(--green-50)";
+        contador.style.borderColor = "var(--green-100)";
+        contador.style.color = "var(--green-800)";
+        contador.innerHTML = 'Aulas selecionadas: <strong>' + totalSel + '</strong> de <strong>' + lim.maxCompl + ' h/a</strong> permitidas (jornada ' + jornada + 'h &mdash; LC 668/2015, Art. 22)';
+      }
+      // Desabilitar checkboxes não marcados se próxima seleção ultrapassar limite
+      checks.forEach(function(c) {
+        if (!c.checked) {
+          var aulasVaga = parseInt(c.dataset.aulas);
+          if (totalSel + aulasVaga > lim.maxCompl) {
+            c.disabled = true;
+            c.closest("tr").style.opacity = "0.4";
+          } else {
+            c.disabled = false;
+            c.closest("tr").style.opacity = "1";
+          }
+        } else {
+          c.closest("tr").style.opacity = "1";
+        }
+      });
+    }
+
+    document.querySelectorAll(".vaga-check").forEach(function(c) {
+      c.addEventListener("change", atualizarSelecao);
     });
 
     // Botão de envio
@@ -1604,7 +2305,7 @@
   // ============================================================
   // URL DO GOOGLE APPS SCRIPT — cole aqui após implantar
   // ============================================================
-  var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyIbKafm9YRKSAQRHfZaAU1B2H0Jq3d6rdA35u1z7jD3bcRrL-XRP1Cwdr8ZxbXSEkEsQ/exec";
+  var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycby-PNzYbRX6jNEIu-ytkY6fs4vEZ5bR0UF4bxJWMjx-Uxgm_a2tSWM-LxPlJZXgL1cYNw/exec";
 
   function enviarSolicitacao() {
     // Honeypot: se preenchido, é bot
@@ -1613,6 +2314,15 @@
     var checks = document.querySelectorAll(".vaga-check:checked");
     if (checks.length === 0) {
       alert("Selecione ao menos uma vaga para enviar a solicitação.");
+      return;
+    }
+
+    var jornada = document.getElementById("fJornada").value;
+    var limEnvio = LIMITES[jornada];
+    var totalHoras = 0;
+    checks.forEach(function(c) { totalHoras += parseInt(c.dataset.aulas); });
+    if (totalHoras > limEnvio.maxCompl) {
+      alert("Limite excedido: você selecionou " + totalHoras + " h/a, mas o máximo para jornada de " + jornada + "h é " + limEnvio.maxCompl + " h/a (LC 668/2015, Art. 22). Desmarque alguma vaga.");
       return;
     }
 
@@ -1631,7 +2341,6 @@
         escolaVaga: c.dataset.escola,
         disciplinaVaga: c.dataset.disciplina,
         aulasVaga: c.dataset.aulas,
-        turnoVaga: c.dataset.turno,
         obsVaga: c.dataset.obs
       });
     });
@@ -1643,10 +2352,14 @@
 
     var dados = {
       nome: document.getElementById("fNome").value.trim(),
+      cpf: document.getElementById("fCpf").value.trim(),
       matricula: document.getElementById("fMatricula").value.trim(),
       situacao: document.getElementById("fSituacao").value,
       jornada: document.getElementById("fJornada").value,
       aulasAtuais: document.getElementById("fAulasAtuais").value,
+      aulasManha: document.getElementById("fAulasManha").value,
+      aulasTarde: document.getElementById("fAulasTarde").value,
+      aulasNoite: document.getElementById("fAulasNoite").value,
       disciplina: document.getElementById("fDisciplina").value,
       escola: document.getElementById("fEscola").value,
       tempoEscola: document.getElementById("fTempoEscola").value,
@@ -1663,7 +2376,7 @@
     fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
       mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
       body: JSON.stringify(dados)
     })
     .then(function() {
