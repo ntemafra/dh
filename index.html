@@ -663,6 +663,35 @@
       thead th, tbody td { padding: 0.6rem 0.75rem; }
     }
 
+    /* ===== FORM ===== */
+    .form-label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.3rem;
+    }
+    .form-input {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+      background: var(--white);
+      transition: border-color 0.2s;
+    }
+    .form-input:focus {
+      border-color: var(--green-600);
+      box-shadow: 0 0 0 3px rgba(0,133,62,0.1);
+    }
+    @media (max-width: 768px) {
+      #cardForm div[style*="grid-template-columns: 1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
     /* print */
     @media print {
       .nav, .top-bar, .footer { display: none; }
@@ -733,7 +762,7 @@
             <p>Professores efetivos que desejam ministrar aulas complementares em outra unidade escolar, preencha o formul&aacute;rio de solicita&ccedil;&atilde;o abaixo.</p>
           </div>
           <div class="buttons">
-            <a href="#" class="btn btn-white">Acessar Formul&aacute;rio</a>
+            <a href="#consulta" class="btn btn-white">Acessar Formul&aacute;rio</a>
             <a href="#orientacoes" class="btn btn-red">Ver Orienta&ccedil;&otilde;es</a>
           </div>
         </div>
@@ -745,6 +774,121 @@
           <span class="info-box-icon">&#9888;&#65039;</span>
           <div>
             <strong>Aten&ccedil;&atilde;o:</strong> Quando mais de um professor solicitar autoriza&ccedil;&atilde;o para complementar o n&uacute;mero de aulas em outra unidade escolar, ter&aacute; prioridade aquele que tiver <strong>mais tempo de servi&ccedil;o no Magist&eacute;rio P&uacute;blico Estadual</strong>. Em conformidade com a <strong>LC n&ordm; 668/2015</strong> e o <strong>Of&iacute;cio Circular N&ordm; 14/2026/SED</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- CONSULTA DE VAGAS -->
+      <section id="consulta">
+        <div class="section-title">
+          <div class="icon">&#128269;</div>
+          <h3>Consultar Vagas Dispon&iacute;veis</h3>
+        </div>
+        <p class="section-desc">Preencha seus dados abaixo para verificar sua elegibilidade e ver as vagas dispon&iacute;veis para aulas complementares.</p>
+
+        <div class="card" style="max-width:720px;" id="cardForm">
+          <div style="display:flex;flex-direction:column;gap:1.1rem;">
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div>
+                <label class="form-label">Nome completo *</label>
+                <input type="text" id="fNome" class="form-input" placeholder="Seu nome completo">
+              </div>
+              <div>
+                <label class="form-label">Matr&iacute;cula funcional *</label>
+                <input type="text" id="fMatricula" class="form-input" placeholder="N&uacute;mero da matr&iacute;cula">
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Situa&ccedil;&atilde;o funcional *</label>
+              <select id="fSituacao" class="form-input">
+                <option value="">Selecione...</option>
+                <option value="ativo">Efetivo &mdash; em atividade</option>
+                <option value="readaptado">Efetivo &mdash; readaptado</option>
+                <option value="licenca">Efetivo &mdash; em licen&ccedil;a/afastamento</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div>
+                <label class="form-label">Jornada de trabalho semanal *</label>
+                <select id="fJornada" class="form-input">
+                  <option value="">Selecione...</option>
+                  <option value="10">10 horas (8 aulas)</option>
+                  <option value="20">20 horas (16 aulas)</option>
+                  <option value="30">30 horas (24 aulas)</option>
+                  <option value="40">40 horas (32 aulas)</option>
+                </select>
+              </div>
+              <div>
+                <label class="form-label">Aulas que j&aacute; ministra na lota&ccedil;&atilde;o *</label>
+                <input type="number" id="fAulasAtuais" class="form-input" placeholder="Ex.: 16" min="0" max="40">
+              </div>
+            </div>
+
+            <div>
+              <label class="form-label">Disciplina de habilita&ccedil;&atilde;o (conforme SIGRH) *</label>
+              <select id="fDisciplina" class="form-input">
+                <option value="">Selecione sua disciplina...</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="form-label">Escola de lota&ccedil;&atilde;o *</label>
+              <select id="fEscola" class="form-input">
+                <option value="">Selecione sua escola...</option>
+              </select>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div>
+                <label class="form-label">Tempo de servi&ccedil;o na escola (anos) *</label>
+                <input type="number" id="fTempoEscola" class="form-input" placeholder="Ex.: 5" min="0" max="45">
+              </div>
+              <div>
+                <label class="form-label">Tempo de servi&ccedil;o na rede estadual (anos) *</label>
+                <input type="number" id="fTempoRede" class="form-input" placeholder="Ex.: 12" min="0" max="45">
+              </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+              <div>
+                <label class="form-label">Telefone *</label>
+                <input type="tel" id="fTelefone" class="form-input" placeholder="(47) 99999-0000">
+              </div>
+              <div>
+                <label class="form-label">E-mail *</label>
+                <input type="email" id="fEmail" class="form-input" placeholder="seuemail@exemplo.com">
+              </div>
+            </div>
+
+            <div style="padding-top:0.5rem;">
+              <button onclick="consultarVagas()" class="btn btn-green" style="width:100%;justify-content:center;padding:0.85rem;font-size:0.95rem;">&#128269; Consultar Vagas Dispon&iacute;veis</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESULTADO -->
+        <div id="resultado" style="display:none;margin-top:1.5rem;max-width:720px;">
+          <div id="msgErro" class="info-box" style="display:none;margin-bottom:1rem;">
+            <span class="info-box-icon">&#9888;&#65039;</span>
+            <div id="msgErroTexto"></div>
+          </div>
+
+          <div id="msgElegivel" style="display:none;">
+            <div class="info-box" style="background:var(--green-50);border-color:var(--green-100);border-left-color:var(--green-600);color:var(--green-800);margin-bottom:1rem;">
+              <span class="info-box-icon">&#9989;</span>
+              <div id="msgElegivelTexto"></div>
+            </div>
+
+            <h4 style="margin-bottom:1rem;color:var(--slate-800);">&#127979; Vagas dispon&iacute;veis na sua disciplina:</h4>
+            <div id="listaVagas" style="display:flex;flex-direction:column;gap:1rem;"></div>
+
+            <div id="semVagas" class="info-box" style="display:none;margin-top:1rem;">
+              <span class="info-box-icon">&#128533;</span>
+              <div>N&atilde;o foram encontradas vagas para a sua disciplina nas escolas cadastradas. Novas vagas poder&atilde;o ser adicionadas em breve. Entre em contato com o setor DH para mais informa&ccedil;&otilde;es.</div>
+            </div>
           </div>
         </div>
       </section>
@@ -1187,6 +1331,235 @@
       </div>
     </div>
   </footer>
+
+  <script>
+  // ============================================================
+  // DADOS DAS VAGAS — adicione novas escolas aqui
+  // ============================================================
+  var ESCOLAS = [
+    {
+      nome: "CEJA de Mafra",
+      codigo: "701521",
+      municipio: "Mafra",
+      vagas: [
+        { disciplina: "Linguagens", aulas: 7, turno: "Segunda-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Matemática", aulas: 6, turno: "Terça-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Ciências da Natureza", aulas: 6, turno: "Quarta-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Ciências Humanas", aulas: 6, turno: "Quinta-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Quinta-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Ciências da Natureza", aulas: 6, turno: "Terça-feira", obs: "Sede do CEJA - Ensino Médio" },
+        { disciplina: "Matemática", aulas: 6, turno: "Segunda-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Ciências Humanas", aulas: 6, turno: "Quarta-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Quinta-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Nivelamento do EJA", aulas: 16, turno: "Segunda e Terça", obs: "Sede do CEJA" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Terça-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Ciências", aulas: 6, turno: "Quinta-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Segunda-feira", obs: "Sede do CEJA - Ensino Fundamental" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Quarta-feira", obs: "UD Itaiópolis - Ensino Fundamental" },
+        { disciplina: "Ciências", aulas: 6, turno: "Quinta-feira", obs: "UD Itaiópolis - Ensino Fundamental" },
+        { disciplina: "Ciências", aulas: 6, turno: "Segunda-feira", obs: "UD Itaiópolis - Ensino Fundamental" },
+        { disciplina: "Matemática", aulas: 6, turno: "Terça-feira", obs: "UD Itaiópolis - Ensino Fundamental" },
+        { disciplina: "Linguagens", aulas: 7, turno: "Quinta-feira", obs: "UD Itaiópolis - Ensino Fundamental" },
+        { disciplina: "Matemática", aulas: 6, turno: "Segunda-feira", obs: "UD Papanduva - Ensino Fundamental" }
+      ]
+    },
+    {
+      nome: "EEF Cristo Rei",
+      codigo: "39179",
+      municipio: "Mafra",
+      vagas: [
+        { disciplina: "Língua Portuguesa", aulas: 16, turno: "Matutino", obs: "16 aulas excedentes" },
+        { disciplina: "Matemática", aulas: 16, turno: "Matutino", obs: "16 aulas excedentes" },
+        { disciplina: "História", aulas: 3, turno: "Matutino", obs: "3 aulas excedentes" },
+        { disciplina: "História", aulas: 9, turno: "Matutino", obs: "Vinculadas (readaptação) até 05/08/2027" },
+        { disciplina: "Geografia", aulas: 12, turno: "Matutino", obs: "12 aulas excedentes" },
+        { disciplina: "Educação Física", aulas: 24, turno: "Matutino/Vespertino", obs: "Vinculadas (readaptação)" },
+        { disciplina: "Inglês", aulas: 16, turno: "Matutino/Vespertino", obs: "16 aulas excedentes" },
+        { disciplina: "Arte", aulas: 8, turno: "Matutino/Vespertino", obs: "8 aulas excedentes" }
+      ]
+    },
+    {
+      nome: "EEB Dr. Francisco Izabel",
+      codigo: "39462",
+      municipio: "Mafra",
+      vagas: [
+        { disciplina: "Ciências", aulas: 12, turno: "Matutino/Vespertino", obs: "6 aulas matutino / 6 vespertino" },
+        { disciplina: "Biologia", aulas: 9, turno: "Matutino", obs: "9 aulas matutino" },
+        { disciplina: "Espanhol", aulas: 3, turno: "Matutino", obs: "3 aulas matutino" },
+        { disciplina: "Física", aulas: 6, turno: "Matutino", obs: "6 aulas matutino" },
+        { disciplina: "Química", aulas: 6, turno: "Matutino", obs: "6 aulas matutino" },
+        { disciplina: "Filosofia", aulas: 5, turno: "Matutino", obs: "5 aulas matutino" },
+        { disciplina: "Matemática", aulas: 12, turno: "Matutino/Vespertino", obs: "4 matutino / 8 vespertino" },
+        { disciplina: "História", aulas: 18, turno: "Matutino/Vespertino", obs: "10 excedentes mat. + 2 mat. vinc. + 6 vesp. vinc. (Licença Prêmio)" },
+        { disciplina: "Arte", aulas: 29, turno: "Matutino/Vespertino", obs: "Vinculadas a Função Gratificada (diretor)" }
+      ]
+    },
+    {
+      nome: "EEB Jovino Lima",
+      codigo: "39470",
+      municipio: "Mafra",
+      vagas: [
+        { disciplina: "Ciências", aulas: 15, turno: "Matutino/Vespertino", obs: "9 matutino EF + 6 vespertino EF" },
+        { disciplina: "Filosofia", aulas: 9, turno: "Matutino", obs: "EM Técnico e Regular" },
+        { disciplina: "Espanhol", aulas: 2, turno: "Matutino", obs: "EM Regular" },
+        { disciplina: "Química", aulas: 8, turno: "Matutino", obs: "EM Técnico e Regular" },
+        { disciplina: "Logística", aulas: 2, turno: "Matutino", obs: "Técnico em Logística - 1ª turma" },
+        { disciplina: "Administração", aulas: 2, turno: "Matutino", obs: "Técnico em Logística - 1ª turma" },
+        { disciplina: "Gestão de Transportes", aulas: 2, turno: "Matutino", obs: "Técnico em Logística - 2ª turma" },
+        { disciplina: "Administração da Produção", aulas: 3, turno: "Matutino", obs: "Técnico em Qualidade - 2ª turma" },
+        { disciplina: "Metrologia", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade - 2ª turma" },
+        { disciplina: "Normatização e Legislação da Qualidade", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade - 2ª turma" },
+        { disciplina: "Processos de Fabricação", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade - 2ª turma" },
+        { disciplina: "Metodologia Científica", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade - 3ª turma" },
+        { disciplina: "Custos da Qualidade", aulas: 2, turno: "Matutino", obs: "Técnico em Qualidade - 3ª turma" }
+      ]
+    }
+  ];
+
+  // Lista de escolas de lotação (para o select)
+  var ESCOLAS_LOTACAO = [
+    "CEJA de Mafra",
+    "EEF Cristo Rei",
+    "EEB Dr. Francisco Izabel",
+    "EEB Jovino Lima",
+    "EEB Barão de Antonina",
+    "EEF Duque de Caxias",
+    "EEF Frei Caneca",
+    "EEF Prof. Balduíno Cardoso",
+    "EEF Prof. Leopoldo Jacobsen",
+    "EEF Prof.ª Maria Paula Feres",
+    "EEB Nilo Peçanha",
+    "EEB Prof. Tiradentes",
+    "Outra escola da CRE Mafra"
+  ];
+
+  // Jornada → aulas mínimas e complementares máximas
+  var LIMITES = {
+    "10": { minAulas: 8, maxCompl: 2 },
+    "20": { minAulas: 16, maxCompl: 4 },
+    "30": { minAulas: 24, maxCompl: 6 },
+    "40": { minAulas: 32, maxCompl: 8 }
+  };
+
+  // Preencher selects ao carregar
+  (function init() {
+    var selDisc = document.getElementById("fDisciplina");
+    var discs = {};
+    ESCOLAS.forEach(function(e) {
+      e.vagas.forEach(function(v) { discs[v.disciplina] = true; });
+    });
+    Object.keys(discs).sort().forEach(function(d) {
+      var opt = document.createElement("option");
+      opt.value = d; opt.textContent = d;
+      selDisc.appendChild(opt);
+    });
+
+    var selEsc = document.getElementById("fEscola");
+    ESCOLAS_LOTACAO.forEach(function(e) {
+      var opt = document.createElement("option");
+      opt.value = e; opt.textContent = e;
+      selEsc.appendChild(opt);
+    });
+  })();
+
+  function consultarVagas() {
+    var nome = document.getElementById("fNome").value.trim();
+    var matricula = document.getElementById("fMatricula").value.trim();
+    var situacao = document.getElementById("fSituacao").value;
+    var jornada = document.getElementById("fJornada").value;
+    var aulasAtuais = parseInt(document.getElementById("fAulasAtuais").value) || 0;
+    var disciplina = document.getElementById("fDisciplina").value;
+    var escola = document.getElementById("fEscola").value;
+    var tempoEscola = document.getElementById("fTempoEscola").value;
+    var tempoRede = document.getElementById("fTempoRede").value;
+    var telefone = document.getElementById("fTelefone").value.trim();
+    var email = document.getElementById("fEmail").value.trim();
+
+    var res = document.getElementById("resultado");
+    var erro = document.getElementById("msgErro");
+    var erroTxt = document.getElementById("msgErroTexto");
+    var eleg = document.getElementById("msgElegivel");
+    var elegTxt = document.getElementById("msgElegivelTexto");
+    var listaDiv = document.getElementById("listaVagas");
+    var semVagas = document.getElementById("semVagas");
+
+    res.style.display = "none";
+    erro.style.display = "none";
+    eleg.style.display = "none";
+    semVagas.style.display = "none";
+    listaDiv.innerHTML = "";
+
+    // Validar campos obrigatórios
+    if (!nome || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoEscola || !tempoRede || !telefone || !email) {
+      res.style.display = "block";
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>Preencha todos os campos obrigatórios</strong> antes de consultar.";
+      return;
+    }
+
+    res.style.display = "block";
+
+    // Verificar situação funcional
+    if (situacao === "readaptado") {
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>Professor readaptado:</strong> conforme o Ofício Circular 14/2026 (item 12), o professor readaptado cumpre jornada apenas na unidade escolar de lotação, mesmo que complete aulas em outra unidade. Não é possível escolher aulas complementares em outra escola.";
+      return;
+    }
+    if (situacao === "licenca") {
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>Professor em licença/afastamento:</strong> não é possível solicitar aulas complementares durante o período de afastamento. Regularize sua situação funcional junto ao setor DH.";
+      return;
+    }
+
+    var lim = LIMITES[jornada];
+
+    // Verificar se já completou carga mínima
+    if (aulasAtuais < lim.minAulas) {
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>Carga mínima não atingida.</strong> Para jornada de " + jornada + "h, o mínimo é <strong>" + lim.minAulas + " aulas</strong> na escola de lotação. Você informou " + aulasAtuais + " aulas. Primeiro é necessário completar a carga mínima antes de solicitar aulas complementares (LC 668/2015, Art. 22).";
+      return;
+    }
+
+    // Buscar vagas na disciplina (excluindo escola de lotação)
+    var vagasEncontradas = [];
+    ESCOLAS.forEach(function(esc) {
+      if (esc.nome === escola) return; // não mostra a própria escola
+      var vagasEsc = esc.vagas.filter(function(v) {
+        return v.disciplina === disciplina;
+      });
+      if (vagasEsc.length > 0) {
+        vagasEncontradas.push({ escola: esc, vagas: vagasEsc });
+      }
+    });
+
+    eleg.style.display = "block";
+    elegTxt.innerHTML = "<strong>" + nome + "</strong>, você pode ministrar até <strong>" + lim.maxCompl + " aulas complementares</strong> (jornada " + jornada + "h). Disciplina: <strong>" + disciplina + "</strong>.";
+
+    if (vagasEncontradas.length === 0) {
+      semVagas.style.display = "flex";
+      return;
+    }
+
+    vagasEncontradas.forEach(function(item) {
+      var card = document.createElement("div");
+      card.className = "card";
+      var totalAulas = item.vagas.reduce(function(s, v) { return s + v.aulas; }, 0);
+      var html = '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">';
+      html += '<span class="tag tag-green">' + item.vagas.length + ' vaga(s) &mdash; ' + totalAulas + ' aulas</span>';
+      html += '<span style="font-size:0.75rem;color:var(--slate-400);">SISGESC ' + item.escola.codigo + '</span>';
+      html += '</div>';
+      html += '<h4>' + item.escola.nome + '</h4>';
+      html += '<p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:0.75rem;">' + item.escola.municipio + '</p>';
+      html += '<div class="table-wrapper"><table><thead><tr><th>Aulas</th><th>Turno/Dia</th><th>Observação</th></tr></thead><tbody>';
+      item.vagas.forEach(function(v) {
+        html += '<tr><td><strong>' + v.aulas + ' h/a</strong></td><td>' + v.turno + '</td><td>' + v.obs + '</td></tr>';
+      });
+      html += '</tbody></table></div>';
+      card.innerHTML = html;
+      listaDiv.appendChild(card);
+    });
+  }
+  </script>
 
 </body>
 </html>
