@@ -1558,17 +1558,17 @@
       var card = document.createElement("div");
       card.className = "card";
       var totalAulas = item.vagas.reduce(function(s, v) { return s + v.aulas; }, 0);
-      var html = '<label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;margin-bottom:0.75rem;">';
-      html += '<input type="checkbox" class="escola-check" value="' + item.escola.nome + '" style="width:1.1rem;height:1.1rem;accent-color:var(--green-600);">';
-      html += '<span style="flex:1;display:flex;justify-content:space-between;align-items:center;">';
+      var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">';
       html += '<span class="tag tag-green">' + item.vagas.length + ' vaga(s) &mdash; ' + totalAulas + ' aulas</span>';
       html += '<span style="font-size:0.75rem;color:var(--slate-400);">SISGESC ' + item.escola.codigo + '</span>';
-      html += '</span></label>';
+      html += '</div>';
       html += '<h4>' + item.escola.nome + '</h4>';
       html += '<p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:0.75rem;">' + item.escola.municipio + '</p>';
-      html += '<div class="table-wrapper"><table><thead><tr><th>Aulas</th><th>Turno/Dia</th><th>Observação</th></tr></thead><tbody>';
-      item.vagas.forEach(function(v) {
-        html += '<tr><td><strong>' + v.aulas + ' h/a</strong></td><td>' + v.turno + '</td><td>' + v.obs + '</td></tr>';
+      html += '<div class="table-wrapper"><table><thead><tr><th style="width:2.5rem;text-align:center;"></th><th>Aulas</th><th>Turno/Dia</th><th>Observação</th></tr></thead><tbody>';
+      item.vagas.forEach(function(v, vi) {
+        var val = item.escola.nome + ' | ' + v.aulas + ' h/a | ' + v.turno + ' | ' + v.obs;
+        html += '<tr><td style="text-align:center;"><input type="checkbox" class="vaga-check" value="' + val.replace(/"/g, '&quot;') + '" style="width:1rem;height:1rem;accent-color:var(--green-600);cursor:pointer;"></td>';
+        html += '<td><strong>' + v.aulas + ' h/a</strong></td><td>' + v.turno + '</td><td>' + v.obs + '</td></tr>';
       });
       html += '</tbody></table></div>';
       card.innerHTML = html;
@@ -1582,7 +1582,7 @@
     divBtn.id = "btnEnviar";
     divBtn.style.cssText = "margin-top:1.5rem;text-align:center;";
     divBtn.innerHTML = '<button onclick="enviarSolicitacao()" class="btn btn-red" style="width:100%;max-width:720px;justify-content:center;padding:1rem;font-size:1rem;">&#128232; Enviar Solicitação de Aulas Complementares</button>' +
-      '<p style="font-size:0.78rem;color:var(--slate-400);margin-top:0.5rem;">Selecione as escolas desejadas acima e clique para enviar sua solicitação ao setor DH.</p>';
+      '<p style="font-size:0.78rem;color:var(--slate-400);margin-top:0.5rem;">Marque as vagas desejadas acima e clique para enviar sua solicitação ao setor DH.</p>';
     listaDiv.parentNode.appendChild(divBtn);
   }
 
@@ -1595,9 +1595,9 @@
     // Honeypot: se preenchido, é bot
     if (document.getElementById("fWebsite").value) return;
 
-    var checks = document.querySelectorAll(".escola-check:checked");
+    var checks = document.querySelectorAll(".vaga-check:checked");
     if (checks.length === 0) {
-      alert("Selecione ao menos uma escola para enviar a solicitação.");
+      alert("Selecione ao menos uma vaga para enviar a solicitação.");
       return;
     }
 
@@ -1609,8 +1609,8 @@
       return;
     }
 
-    var escolasSel = [];
-    checks.forEach(function(c) { escolasSel.push(c.value); });
+    var vagasSel = [];
+    checks.forEach(function(c) { vagasSel.push(c.value); });
 
     if (!GOOGLE_SCRIPT_URL) {
       alert("Sistema de envio ainda não configurado. Entre em contato com o setor DH pelo telefone (47) 3647-0030.");
@@ -1629,7 +1629,7 @@
       tempoRede: document.getElementById("fTempoRede").value,
       telefone: document.getElementById("fTelefone").value.trim(),
       email: document.getElementById("fEmail").value.trim(),
-      escolasSelecionadas: escolasSel.join(", ")
+      vagasSelecionadas: vagasSel.join(" // ")
     };
 
     var btn = document.querySelector("#btnEnviar button");
