@@ -1540,14 +1540,16 @@
       return;
     }
 
-    vagasEncontradas.forEach(function(item) {
+    vagasEncontradas.forEach(function(item, idx) {
       var card = document.createElement("div");
       card.className = "card";
       var totalAulas = item.vagas.reduce(function(s, v) { return s + v.aulas; }, 0);
-      var html = '<div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.75rem;">';
+      var html = '<label style="display:flex;align-items:center;gap:0.6rem;cursor:pointer;margin-bottom:0.75rem;">';
+      html += '<input type="checkbox" class="escola-check" value="' + item.escola.nome + '" style="width:1.1rem;height:1.1rem;accent-color:var(--green-600);">';
+      html += '<span style="flex:1;display:flex;justify-content:space-between;align-items:center;">';
       html += '<span class="tag tag-green">' + item.vagas.length + ' vaga(s) &mdash; ' + totalAulas + ' aulas</span>';
       html += '<span style="font-size:0.75rem;color:var(--slate-400);">SISGESC ' + item.escola.codigo + '</span>';
-      html += '</div>';
+      html += '</span></label>';
       html += '<h4>' + item.escola.nome + '</h4>';
       html += '<p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:0.75rem;">' + item.escola.municipio + '</p>';
       html += '<div class="table-wrapper"><table><thead><tr><th>Aulas</th><th>Turno/Dia</th><th>Observação</th></tr></thead><tbody>';
@@ -1557,6 +1559,76 @@
       html += '</tbody></table></div>';
       card.innerHTML = html;
       listaDiv.appendChild(card);
+    });
+
+    // Botão de envio
+    var btnEnvio = document.getElementById("btnEnviar");
+    if (btnEnvio) btnEnvio.remove();
+    var divBtn = document.createElement("div");
+    divBtn.id = "btnEnviar";
+    divBtn.style.cssText = "margin-top:1.5rem;text-align:center;";
+    divBtn.innerHTML = '<button onclick="enviarSolicitacao()" class="btn btn-red" style="width:100%;max-width:720px;justify-content:center;padding:1rem;font-size:1rem;">&#128232; Enviar Solicitação de Aulas Complementares</button>' +
+      '<p style="font-size:0.78rem;color:var(--slate-400);margin-top:0.5rem;">Selecione as escolas desejadas acima e clique para enviar sua solicitação ao setor DH.</p>';
+    listaDiv.parentNode.appendChild(divBtn);
+  }
+
+  // ============================================================
+  // URL DO GOOGLE APPS SCRIPT — cole aqui após implantar
+  // ============================================================
+  var GOOGLE_SCRIPT_URL = "";
+
+  function enviarSolicitacao() {
+    var checks = document.querySelectorAll(".escola-check:checked");
+    if (checks.length === 0) {
+      alert("Selecione ao menos uma escola para enviar a solicitação.");
+      return;
+    }
+
+    var escolasSel = [];
+    checks.forEach(function(c) { escolasSel.push(c.value); });
+
+    if (!GOOGLE_SCRIPT_URL) {
+      alert("Sistema de envio ainda não configurado. Entre em contato com o setor DH pelo telefone (47) 3647-0030.");
+      return;
+    }
+
+    var dados = {
+      nome: document.getElementById("fNome").value.trim(),
+      matricula: document.getElementById("fMatricula").value.trim(),
+      situacao: document.getElementById("fSituacao").value,
+      jornada: document.getElementById("fJornada").value,
+      aulasAtuais: document.getElementById("fAulasAtuais").value,
+      disciplina: document.getElementById("fDisciplina").value,
+      escola: document.getElementById("fEscola").value,
+      tempoEscola: document.getElementById("fTempoEscola").value,
+      tempoRede: document.getElementById("fTempoRede").value,
+      telefone: document.getElementById("fTelefone").value.trim(),
+      email: document.getElementById("fEmail").value.trim(),
+      escolasSelecionadas: escolasSel.join(", ")
+    };
+
+    var btn = document.querySelector("#btnEnviar button");
+    btn.disabled = true;
+    btn.textContent = "Enviando...";
+
+    fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      body: JSON.stringify(dados)
+    })
+    .then(function(r) { return r.json(); })
+    .then(function(resp) {
+      if (resp.status === "ok") {
+        btn.style.background = "var(--green-600)";
+        btn.textContent = "✅ Solicitação enviada com sucesso!";
+        btn.disabled = true;
+      } else {
+        btn.disabled = false;
+        btn.textContent = "❌ Erro ao enviar. Tente novamente.";
+      }
+    })
+    .catch(function() {
+      btn.disabled = false;
+      btn.textContent = "❌ Erro de conexão. Tente novamente.";
     });
   }
   </script>
