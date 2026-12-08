@@ -1575,7 +1575,7 @@
   // ============================================================
   // URL DO GOOGLE APPS SCRIPT — cole aqui após implantar
   // ============================================================
-  var GOOGLE_SCRIPT_URL = "";
+  var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxpZf_0kgQdj6HnxLbSJ2wUmwFGXU-0LgzWqjLbcU1pZ0LZdadW3HKuUZ_Mz_Mkt03BoA/exec";
 
   function enviarSolicitacao() {
     var checks = document.querySelectorAll(".escola-check:checked");
@@ -1613,22 +1613,22 @@
 
     fetch(GOOGLE_SCRIPT_URL, {
       method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain" },
       body: JSON.stringify(dados)
     })
-    .then(function(r) { return r.json(); })
-    .then(function(resp) {
-      if (resp.status === "ok") {
-        btn.style.background = "var(--green-600)";
-        btn.textContent = "✅ Solicitação enviada com sucesso!";
-        btn.disabled = true;
-      } else {
-        btn.disabled = false;
-        btn.textContent = "❌ Erro ao enviar. Tente novamente.";
-      }
+    .then(function() {
+      btn.style.background = "var(--green-600)";
+      btn.innerHTML = "✅ Solicitação enviada com sucesso!";
+      btn.disabled = true;
+      var msg = document.createElement("p");
+      msg.style.cssText = "margin-top:0.75rem;padding:1rem;background:var(--green-50);border:1px solid var(--green-100);border-radius:0.5rem;color:var(--green-800);font-size:0.9rem;";
+      msg.innerHTML = "<strong>Seus dados foram registrados.</strong> O setor DH entrará em contato para confirmar a escolha. Em caso de dúvida, ligue para <strong>(47) 3647-0030</strong>.";
+      btn.parentNode.appendChild(msg);
     })
     .catch(function() {
       btn.disabled = false;
-      btn.textContent = "❌ Erro de conexão. Tente novamente.";
+      btn.innerHTML = "❌ Erro de conexão. Tente novamente.";
     });
   }
   </script>
