@@ -817,19 +817,29 @@
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
               <div>
-                <label class="form-label">Jornada de trabalho semanal *</label>
+                <label class="form-label">Carga hor&aacute;ria atual *</label>
                 <select id="fJornada" class="form-input">
                   <option value="">Selecione...</option>
-                  <option value="10">10 horas (8 aulas)</option>
-                  <option value="20">20 horas (16 aulas)</option>
-                  <option value="30">30 horas (24 aulas)</option>
-                  <option value="40">40 horas (32 aulas)</option>
+                  <option value="10">10h</option>
+                  <option value="20">20h</option>
+                  <option value="30">30h</option>
+                  <option value="40">40h</option>
                 </select>
               </div>
               <div>
                 <label class="form-label">N&uacute;mero de aulas na lota&ccedil;&atilde;o *</label>
                 <input type="number" id="fAulasAtuais" class="form-input" placeholder="Ex.: 16" min="0" max="40">
               </div>
+            </div>
+
+            <div id="divChDesejada" style="display:none;">
+              <label class="form-label">Carga hor&aacute;ria desejada *</label>
+              <select id="fChDesejada" class="form-input">
+                <option value="">Selecione...</option>
+                <option value="20">20h</option>
+                <option value="30">30h</option>
+                <option value="40">40h</option>
+              </select>
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem;">
@@ -861,15 +871,9 @@
               </select>
             </div>
 
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-              <div>
-                <label class="form-label">Tempo de servi&ccedil;o na escola (anos) *</label>
-                <input type="number" id="fTempoEscola" class="form-input" placeholder="Ex.: 5" min="0" max="45">
-              </div>
-              <div>
-                <label class="form-label">Tempo de servi&ccedil;o na rede estadual (anos) *</label>
-                <input type="number" id="fTempoRede" class="form-input" placeholder="Ex.: 12" min="0" max="45">
-              </div>
+            <div>
+              <label class="form-label">Tempo de servi&ccedil;o no Magist&eacute;rio P&uacute;blico Estadual (anos) *</label>
+              <input type="number" id="fTempoRede" class="form-input" placeholder="Ex.: 12" min="0" max="45">
             </div>
 
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
@@ -2163,6 +2167,12 @@
     });
   })();
 
+  document.getElementById("fSituacao").addEventListener("change", function() {
+    var div = document.getElementById("divChDesejada");
+    div.style.display = this.value === "ampliar" ? "block" : "none";
+    if (this.value !== "ampliar") document.getElementById("fChDesejada").value = "";
+  });
+
   function consultarVagas() {
     var nome = document.getElementById("fNome").value.trim();
     var cpf = document.getElementById("fCpf").value.trim();
@@ -2175,7 +2185,7 @@
     var aulasNoite = document.getElementById("fAulasNoite").value;
     var disciplina = document.getElementById("fDisciplina").value;
     var escola = document.getElementById("fEscola").value;
-    var tempoEscola = document.getElementById("fTempoEscola").value;
+    var chDesejada = document.getElementById("fChDesejada").value;
     var tempoRede = document.getElementById("fTempoRede").value;
     var telefone = document.getElementById("fTelefone").value.trim();
     var email = document.getElementById("fEmail").value.trim();
@@ -2195,10 +2205,26 @@
     listaDiv.innerHTML = "";
 
     // Validar campos obrigatórios
-    if (!nome || !cpf || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoEscola || !tempoRede || !telefone || !email || aulasManha === "" || aulasTarde === "" || aulasNoite === "") {
+    if (!nome || !cpf || !matricula || !situacao || !jornada || !disciplina || !escola || !tempoRede || !telefone || !email || aulasManha === "" || aulasTarde === "" || aulasNoite === "") {
       res.style.display = "block";
       erro.style.display = "flex";
       erroTxt.innerHTML = "<strong>Preencha todos os campos obrigatórios</strong> antes de consultar.";
+      return;
+    }
+
+    // Validar carga horária desejada para Ampliar
+    if (situacao === "ampliar" && !chDesejada) {
+      res.style.display = "block";
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>Selecione a carga hor&aacute;ria desejada</strong> para ampliar.";
+      document.getElementById("fChDesejada").focus();
+      return;
+    }
+    if (situacao === "ampliar" && parseInt(chDesejada) <= parseInt(jornada)) {
+      res.style.display = "block";
+      erro.style.display = "flex";
+      erroTxt.innerHTML = "<strong>A carga hor&aacute;ria desejada deve ser maior</strong> que a carga hor&aacute;ria atual (" + jornada + "h).";
+      document.getElementById("fChDesejada").focus();
       return;
     }
 
@@ -2334,13 +2360,13 @@
       matricula: document.getElementById("fMatricula").value.trim(),
       situacao: document.getElementById("fSituacao").value,
       jornada: document.getElementById("fJornada").value,
+      chDesejada: document.getElementById("fChDesejada").value || "",
       aulasAtuais: document.getElementById("fAulasAtuais").value,
       aulasManha: document.getElementById("fAulasManha").value,
       aulasTarde: document.getElementById("fAulasTarde").value,
       aulasNoite: document.getElementById("fAulasNoite").value,
       disciplina: document.getElementById("fDisciplina").value,
       escola: document.getElementById("fEscola").value,
-      tempoEscola: document.getElementById("fTempoEscola").value,
       tempoRede: document.getElementById("fTempoRede").value,
       telefone: document.getElementById("fTelefone").value.trim(),
       email: document.getElementById("fEmail").value.trim(),
