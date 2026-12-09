@@ -2319,10 +2319,12 @@
       html += '</div>';
       html += '<h4>' + item.escola.nome + '</h4>';
       html += '<p style="font-size:0.82rem;color:var(--slate-500);margin-bottom:0.75rem;">' + item.escola.municipio + '</p>';
-      html += '<div class="table-wrapper"><table><thead><tr><th style="width:2.5rem;text-align:center;"></th><th>Vaga</th><th>Disciplina</th><th>Aulas</th><th>Observação</th></tr></thead><tbody>';
+      html += '<div class="table-wrapper"><table><thead><tr><th style="width:2.5rem;text-align:center;"></th><th>Vaga</th><th>Disciplina</th><th>Aulas</th><th>Prioridade</th><th>Observação</th></tr></thead><tbody>';
       item.vagas.forEach(function(v, vi) {
         html += '<tr><td style="text-align:center;"><input type="checkbox" class="vaga-check" data-cod="' + v.cod + '" data-escola="' + item.escola.nome.replace(/"/g, '&quot;') + '" data-disciplina="' + v.disciplina.replace(/"/g, '&quot;') + '" data-aulas="' + v.aulas + '" data-obs="' + v.obs.replace(/"/g, '&quot;') + '" style="width:1rem;height:1rem;accent-color:var(--green-600);cursor:pointer;"></td>';
-        html += '<td><strong>' + v.cod + '</strong></td><td style="font-size:0.78rem;">' + v.disciplina + '</td><td><strong>' + v.aulas + ' h/a</strong></td><td style="font-size:0.78rem;">' + v.obs + '</td></tr>';
+        html += '<td><strong>' + v.cod + '</strong></td><td style="font-size:0.78rem;">' + v.disciplina + '</td><td><strong>' + v.aulas + ' h/a</strong></td>';
+        html += '<td style="text-align:center;"><select class="vaga-prioridade form-input" data-cod="' + v.cod + '" style="width:auto;min-width:3.5rem;padding:0.3rem 0.4rem;font-size:0.8rem;"><option value="">—</option><option value="1">1ª</option><option value="2">2ª</option><option value="3">3ª</option><option value="4">4ª</option></select></td>';
+        html += '<td style="font-size:0.78rem;">' + v.obs + '</td></tr>';
       });
       html += '</tbody></table></div>';
       card.innerHTML = html;
@@ -2387,12 +2389,14 @@
 
     var vagas = [];
     checks.forEach(function(c) {
+      var prioridadeSelect = document.querySelector('.vaga-prioridade[data-cod="' + c.dataset.cod + '"]');
       vagas.push({
         codigoVaga: c.dataset.cod,
         escolaVaga: c.dataset.escola,
         disciplinaVaga: c.dataset.disciplina,
         aulasVaga: c.dataset.aulas,
-        obsVaga: c.dataset.obs
+        obsVaga: c.dataset.obs,
+        prioridade: prioridadeSelect ? prioridadeSelect.value : ""
       });
     });
 
