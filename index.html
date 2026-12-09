@@ -2379,6 +2379,20 @@
       return;
     }
 
+    // Validar prioridade das vagas selecionadas
+    var semPrioridade = false;
+    checks.forEach(function(c) {
+      var prio = document.querySelector('.vaga-prioridade[data-cod="' + c.dataset.cod + '"]');
+      if (!prio || !prio.value) {
+        semPrioridade = true;
+        if (prio) prio.classList.add("campo-erro");
+      }
+    });
+    if (semPrioridade) {
+      alert("Selecione a prioridade para todas as vagas marcadas.");
+      return;
+    }
+
     // Validar matrícula (somente números, 5 a 10 dígitos)
     var matricula = document.getElementById("fMatricula").value.trim();
     if (!/^\d{5,10}$/.test(matricula)) {
