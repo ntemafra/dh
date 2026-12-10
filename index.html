@@ -708,9 +708,10 @@
 
     /* print */
     @media print {
-      .nav, .top-bar, .footer { display: none; }
+      .nav, .top-bar, .footer, .comprovante-acoes { display: none !important; }
       .hero { background: var(--green-700) !important; -webkit-print-color-adjust: exact; }
       .card, .staff-card, .contact-card { break-inside: avoid; }
+      #comprovante { border-color: #333 !important; }
     }
   </style>
 </head>
@@ -1775,15 +1776,15 @@
       vagas: [
         { cod: "144725", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
         { cod: "144727", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
-        { cod: "144729", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
-        { cod: "144730", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144729", disciplina: "4057-CNT-Ciências da Natureza e suas Tecnologias", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144730", disciplina: "2854-F54-Ciências Humanas", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
         { cod: "144731", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
-        { cod: "144734", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
+        { cod: "144734", disciplina: "4057-CNT-Ciências da Natureza e suas Tecnologias", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
         { cod: "144735", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
         { cod: "144740", disciplina: "5915-QP-Qualificação Profissional", aulas: 12, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS NA SEGUNDA E QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MÉDIO)." },
         { cod: "144748", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144749", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
-        { cod: "144750", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144750", disciplina: "2854-F54-Ciências Humanas", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144752", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144755", disciplina: "2907-G07-Nivelamento do EJA", aulas: 16, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 10 AULAS SEGUNDA E TERÇA. PLANEJAMENTO 5 AULAS NA QUINTA-FEIRA E 01 AULA NA SEXTA- FEIRA." },
         { cod: "144757", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA SEDE DO CEJA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
@@ -1799,16 +1800,16 @@
         { cod: "144774", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144775", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA UD DE ITAIOPOLIS - 05 AULAS NA QUINTA-FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144781", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
-        { cod: "144785", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144785", disciplina: "2854-F54-Ciências Humanas", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144787", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUINTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144788", disciplina: "255-BIL-Biologia", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA SEGUNDA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144790", disciplina: "301-MAT-Matemática", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA TERÇA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
-        { cod: "144795", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
+        { cod: "144795", disciplina: "2854-F54-Ciências Humanas", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD DE PAPANDUVA - 05 AULAS NA QUARTA-FEIRA / 01 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144797", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUARTA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144800", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUINTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144802", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA TERÇA E QUARTA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
         { cod: "144805", disciplina: "255-BIL-Biologia", aulas: 12, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E QUINTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO FUNDAMENTAL)." },
-        { cod: "144807", disciplina: "612-CIE-Ciências", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 5 AULAS NA QUINTA- FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." },
+        { cod: "144807", disciplina: "4057-CNT-Ciências da Natureza e suas Tecnologias", aulas: 6, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 5 AULAS NA QUINTA- FEIRA / 01 AULA DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." },
         { cod: "144810", disciplina: "41-LGG-Linguagens", aulas: 14, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 10 AULAS NA SEGUNDA E TERÇA- FEIRA / 04 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." },
         { cod: "144812", disciplina: "41-LGG-Linguagens", aulas: 7, obs: "CRE MAFRA - ATUAR NA UD PRESÍDIO REGIONAL - 05 AULAS NA QUARTA- FEIRA / 02 AULAS DE PLANEJAMENTO NA SEXTA-FEIRA ( ENSINO MEDIO)." }
       ]
@@ -2497,17 +2498,139 @@
     })
     .then(function() {
       btn.style.background = "var(--green-600)";
-      btn.innerHTML = "✅ Solicitação enviada com sucesso!";
+      btn.innerHTML = "&#9989; Solicitação enviada com sucesso!";
       btn.disabled = true;
-      var msg = document.createElement("p");
-      msg.style.cssText = "margin-top:0.75rem;padding:1rem;background:var(--green-50);border:1px solid var(--green-100);border-radius:0.5rem;color:var(--green-800);font-size:0.9rem;";
-      msg.innerHTML = "<strong>Sua intenção foi registrada, aguarde o resultado da escolha.</strong> Em caso de dúvida, ligue para <strong>3647-0034</strong>.";
-      btn.parentNode.appendChild(msg);
+      var msgSucesso = document.createElement("div");
+      msgSucesso.style.cssText = "margin-top:0.75rem;padding:1rem;background:var(--green-50);border:1px solid var(--green-100);border-radius:0.5rem;color:var(--green-800);font-size:0.9rem;text-align:center;";
+      msgSucesso.innerHTML = "<strong>Sua intenção foi registrada, aguarde o resultado da escolha.</strong><br>Em caso de dúvida, ligue para <strong>(47) 3647-0034</strong>.<br><br><span style='font-size:0.85rem;'>&#128071; Imprima ou salve o comprovante abaixo para seus registros.</span>";
+      btn.parentNode.appendChild(msgSucesso);
+      exibirComprovante(dados);
     })
     .catch(function() {
       btn.disabled = false;
       btn.innerHTML = "❌ Erro de conexão. Tente novamente.";
     });
+  }
+
+  function exibirComprovante(dados) {
+    var now = new Date();
+    var proto = now.getFullYear().toString() +
+      String(now.getMonth() + 1).padStart(2, "0") +
+      String(now.getDate()).padStart(2, "0") +
+      String(now.getHours()).padStart(2, "0") +
+      String(now.getMinutes()).padStart(2, "0") +
+      String(now.getSeconds()).padStart(2, "0") +
+      "-" + dados.matricula;
+
+    var dataHora = String(now.getDate()).padStart(2, "0") + "/" +
+      String(now.getMonth() + 1).padStart(2, "0") + "/" +
+      now.getFullYear() + " às " +
+      String(now.getHours()).padStart(2, "0") + ":" +
+      String(now.getMinutes()).padStart(2, "0");
+
+    var objLabel = {completar: "Completar carga horária", ampliar: "Ampliar carga horária", complementar: "Aulas complementares"};
+
+    var vagasHtml = "";
+    dados.vagas.forEach(function(v, i) {
+      vagasHtml += '<tr><td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;">' + (i + 1) + '</td>' +
+        '<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;"><strong>' + v.codigoVaga + '</strong></td>' +
+        '<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;">' + v.escolaVaga + '</td>' +
+        '<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;">' + v.disciplinaVaga + '</td>' +
+        '<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;text-align:center;">' + v.aulasVaga + ' h/a</td>' +
+        '<td style="padding:0.5rem 0.75rem;border-bottom:1px solid #e2e8f0;font-size:0.82rem;text-align:center;">' + v.prioridade + 'ª</td></tr>';
+    });
+
+    var html = '<div id="comprovante" style="background:#fff;border:2px solid var(--green-600);border-radius:1rem;overflow:hidden;margin-top:1.5rem;">' +
+
+      '<div style="background:var(--green-800);color:#fff;padding:1.25rem 1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">' +
+        '<div>' +
+          '<h3 style="font-size:1.1rem;font-weight:800;margin-bottom:0.15rem;">Comprovante de Solicitação</h3>' +
+          '<p style="font-size:0.8rem;opacity:0.85;">Escolha de Aulas em Outra Escola — Ano Letivo 2027</p>' +
+        '</div>' +
+        '<div style="text-align:right;">' +
+          '<div style="font-size:0.7rem;opacity:0.7;text-transform:uppercase;letter-spacing:0.05em;">Protocolo</div>' +
+          '<div style="font-size:1rem;font-weight:800;font-family:monospace;letter-spacing:0.05em;">' + proto + '</div>' +
+        '</div>' +
+      '</div>' +
+
+      '<div style="padding:1.5rem;">' +
+
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem 1.5rem;margin-bottom:1.25rem;">' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Nome</span><br><strong style="font-size:0.9rem;">' + dados.nome + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">CPF</span><br><strong style="font-size:0.9rem;">' + dados.cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, "$1.$2.$3-$4") + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Matrícula</span><br><strong style="font-size:0.9rem;">' + dados.matricula + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Escola de Lotação</span><br><strong style="font-size:0.9rem;">' + dados.escola + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Disciplina</span><br><strong style="font-size:0.9rem;">' + dados.disciplina + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Situação</span><br><strong style="font-size:0.9rem;">' + (objLabel[dados.situacao] || dados.situacao) + '</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Carga Horária Atual</span><br><strong style="font-size:0.9rem;">' + dados.jornada + 'h (' + dados.aulasAtuais + ' aulas na lotação)</strong></div>' +
+          '<div><span style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Tempo de Serviço</span><br><strong style="font-size:0.9rem;">' + dados.tempoRede + ' ano(s)</strong></div>' +
+        '</div>' +
+
+        '<hr style="border:none;height:1px;background:#e2e8f0;margin-bottom:1.25rem;">' +
+
+        '<h4 style="font-size:0.9rem;font-weight:800;color:#1e293b;margin-bottom:0.75rem;">Vagas Solicitadas</h4>' +
+        '<div style="overflow-x:auto;border:1px solid #e2e8f0;border-radius:0.5rem;">' +
+          '<table style="width:100%;border-collapse:collapse;">' +
+            '<thead><tr style="background:#f1f5f9;">' +
+              '<th style="padding:0.5rem 0.75rem;text-align:left;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">#</th>' +
+              '<th style="padding:0.5rem 0.75rem;text-align:left;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Vaga</th>' +
+              '<th style="padding:0.5rem 0.75rem;text-align:left;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Escola</th>' +
+              '<th style="padding:0.5rem 0.75rem;text-align:left;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Disciplina</th>' +
+              '<th style="padding:0.5rem 0.75rem;text-align:center;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Aulas</th>' +
+              '<th style="padding:0.5rem 0.75rem;text-align:center;font-size:0.72rem;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Prioridade</th>' +
+            '</tr></thead>' +
+            '<tbody>' + vagasHtml + '</tbody>' +
+          '</table>' +
+        '</div>' +
+
+        '<div style="margin-top:1.25rem;padding:0.75rem 1rem;background:#ecfdf5;border:1px solid #d1fae5;border-radius:0.5rem;display:flex;align-items:flex-start;gap:0.5rem;">' +
+          '<span style="font-size:1.1rem;">&#9989;</span>' +
+          '<div style="font-size:0.85rem;color:#065f46;">' +
+            '<strong>Solicitação registrada em ' + dataHora + '.</strong><br>' +
+            'Guarde este comprovante. O resultado será comunicado pelo telefone ou e-mail informado. Em caso de dúvida, ligue para <strong>(47) 3647-0034</strong>.' +
+          '</div>' +
+        '</div>' +
+
+        '<div style="margin-top:1.25rem;display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;" class="comprovante-acoes">' +
+          '<button onclick="imprimirComprovante()" class="btn btn-green" style="font-size:0.85rem;padding:0.6rem 1.25rem;">&#128424; Imprimir Comprovante</button>' +
+          '<button onclick="salvarComprovantePDF()" class="btn btn-outline" style="font-size:0.85rem;padding:0.6rem 1.25rem;">&#128190; Salvar como PDF</button>' +
+        '</div>' +
+
+        '<p style="text-align:center;font-size:0.75rem;color:#94a3b8;margin-top:1rem;">CRE Mafra — Coordenadoria Regional de Educação de Mafra | SED/SC</p>' +
+
+      '</div>' +
+    '</div>';
+
+    var btnDiv = document.getElementById("btnEnviar");
+    btnDiv.innerHTML = html;
+    btnDiv.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function imprimirComprovante() {
+    var comprovante = document.getElementById("comprovante");
+    var janela = window.open("", "_blank", "width=800,height=600");
+    janela.document.write('<!DOCTYPE html><html><head><title>Comprovante — CRE Mafra</title>');
+    janela.document.write('<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;margin:1rem;color:#1e293b;} table{border-collapse:collapse;width:100%;} .comprovante-acoes{display:none !important;} @media print{.comprovante-acoes{display:none !important;}}</style>');
+    janela.document.write('</head><body>');
+    janela.document.write(comprovante.outerHTML);
+    janela.document.write('</body></html>');
+    janela.document.close();
+    janela.focus();
+    setTimeout(function() { janela.print(); }, 400);
+  }
+
+  function salvarComprovantePDF() {
+    var comprovante = document.getElementById("comprovante");
+    var janela = window.open("", "_blank", "width=800,height=600");
+    janela.document.write('<!DOCTYPE html><html><head><title>Comprovante — CRE Mafra</title>');
+    janela.document.write('<style>body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;margin:1rem;color:#1e293b;} table{border-collapse:collapse;width:100%;} .comprovante-acoes{display:none !important;} @media print{.comprovante-acoes{display:none !important;}}</style>');
+    janela.document.write('</head><body>');
+    janela.document.write(comprovante.outerHTML);
+    janela.document.write('<p style="text-align:center;margin-top:1rem;font-size:0.85rem;color:#64748b;">Para salvar como PDF, selecione <strong>"Salvar como PDF"</strong> na opção de impressora.</p>');
+    janela.document.write('</body></html>');
+    janela.document.close();
+    janela.focus();
+    setTimeout(function() { janela.print(); }, 400);
   }
   </script>
 
