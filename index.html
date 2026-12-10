@@ -2335,10 +2335,9 @@
 
     var lim = LIMITES[jornada];
 
-    // Buscar vagas na disciplina (excluindo escola de lotação)
+    // Buscar vagas na disciplina (todas as escolas, incluindo a de lotação)
     var vagasEncontradas = [];
     ESCOLAS.forEach(function(esc) {
-      if (esc.nome === escola) return; // não mostra a própria escola
       var vagasEsc = esc.vagas.filter(function(v) {
         return v.disciplina === disciplina;
       });
