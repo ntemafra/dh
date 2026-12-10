@@ -799,6 +799,13 @@
           <div class="icon">&#128269;</div>
           <h3>Consultar Vagas Disponíveis</h3>
         </div>
+        <!-- AVISO DE PERÍODO (exibido fora do prazo) -->
+        <div id="formFechado" class="info-box">
+          <span class="info-box-icon">&#128197;</span>
+          <div>O <strong>Formulário de Intenção de Vagas</strong> estará disponível para preenchimento das <strong>13h do dia 10/12 às 13h do dia 14/12</strong>. Esta é uma oportunidade para os docentes efetivos em exercício que desejam completar, ampliar sua carga horária ou assumir aulas complementares em outra unidade escolar da região, conforme as normas e critérios previstos na <strong>LC nº 668/2015</strong>, na <strong>Lei nº 6.844/1986</strong> e no <strong>Ofício Circular nº 14/2026/SED</strong>.</div>
+        </div>
+
+        <div id="formAberto" style="display:none;">
         <p class="section-desc">Preencha seus dados abaixo para verificar sua elegibilidade e ver as vagas disponíveis em outra escola.</p>
 
         <div class="card" id="cardForm">
@@ -935,6 +942,7 @@
             </div>
           </div>
         </div>
+        </div><!-- /formAberto -->
       </section>
 
       <!-- ORIENTAÇÕES -->
@@ -1608,6 +1616,43 @@
 
   <script>
   // ============================================================
+  // PERÍODO DO FORMULÁRIO — 13h de 10/12/2026 às 13h de 14/12/2026 (horário de Brasília, UTC-3)
+  // ============================================================
+  var FORM_INICIO = Date.UTC(2026, 11, 10, 16, 0, 0); // 10/12/2026 13:00 BRT
+  var FORM_FIM    = Date.UTC(2026, 11, 14, 16, 0, 0); // 14/12/2026 13:00 BRT
+  // A hora vem do servidor do site (cabeçalho HTTP "Date"), não do relógio do computador.
+  var horaServidorDiff = null; // diferença (ms) entre a hora do servidor e o relógio local
+  function sincronizarHoraServidor() {
+    var t0 = Date.now();
+    return fetch(location.href.split('#')[0], { method: 'HEAD', cache: 'no-store' })
+      .then(function (r) {
+        var d = Date.parse(r.headers.get('Date'));
+        if (!isNaN(d)) {
+          var t1 = Date.now();
+          horaServidorDiff = d - (t0 + t1) / 2;
+        }
+      })
+      .catch(function () {});
+  }
+  function agoraServidor() {
+    return horaServidorDiff === null ? null : Date.now() + horaServidorDiff;
+  }
+  function formularioAberto() {
+    var agora = agoraServidor();
+    if (agora === null) return false; // sem hora confiável, mantém fechado
+    return agora >= FORM_INICIO && agora < FORM_FIM;
+  }
+  function atualizarPeriodoFormulario() {
+    var aberto = formularioAberto();
+    document.getElementById('formAberto').style.display = aberto ? '' : 'none';
+    document.getElementById('formFechado').style.display = aberto ? 'none' : '';
+  }
+  atualizarPeriodoFormulario();
+  sincronizarHoraServidor().then(atualizarPeriodoFormulario);
+  setInterval(atualizarPeriodoFormulario, 30000);
+  setInterval(function () { sincronizarHoraServidor().then(atualizarPeriodoFormulario); }, 5 * 60000);
+
+  // ============================================================
   // DADOS DAS VAGAS — adicione novas escolas aqui
   // ============================================================
   var ESCOLAS = [
@@ -2195,6 +2240,7 @@
   });
 
   function consultarVagas() {
+    if (!formularioAberto()) { atualizarPeriodoFormulario(); alert('O Formulário de Intenção de Vagas está disponível apenas das 13h do dia 10/12 às 13h do dia 14/12.'); return; }
     var nome = document.getElementById("fNome").value.trim();
     var cpf = document.getElementById("fCpf").value.trim();
     var matricula = document.getElementById("fMatricula").value.trim();
@@ -2370,6 +2416,7 @@
   var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxo5O9nGhK6M5x91isrzkTfzZ8kQaZfV6safV4QveLkBuTcqEbTUfwCmtB_RwhMS7hyuw/exec";
 
   function enviarSolicitacao() {
+    if (!formularioAberto()) { atualizarPeriodoFormulario(); alert('O Formulário de Intenção de Vagas está disponível apenas das 13h do dia 10/12 às 13h do dia 14/12.'); return; }
     // Honeypot: se preenchido, é bot
     if (document.getElementById("fWebsite").value) return;
 
