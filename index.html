@@ -803,10 +803,14 @@
         <!-- AVISO DE PERÍODO (exibido fora do prazo) -->
         <div id="formFechado" class="info-box">
           <span class="info-box-icon">&#128197;</span>
-          <div>O <strong>Formulário de Intenção de Vagas</strong> estará disponível para preenchimento das <strong>13h do dia 10/12 às 13h do dia 14/12</strong>. Esta é uma oportunidade para os docentes efetivos em exercício que desejam completar, ampliar sua carga horária ou assumir aulas complementares em outra unidade escolar da região, conforme as normas e critérios previstos na <strong>LC nº 668/2015</strong>, na <strong>Lei nº 6.844/1986</strong> e no <strong>Ofício Circular nº 14/2026/SED</strong>.</div>
+          <div>O <strong>Formulário de Intenção de Vagas</strong> estará disponível para preenchimento das <strong>13h do dia 10/12 às 15h do dia 14/12</strong>. Após esse horário, as inscrições serão encerradas definitivamente. Esta é uma oportunidade para os docentes efetivos em exercício que desejam completar, ampliar sua carga horária ou assumir aulas complementares em outra unidade escolar da região, conforme as normas e critérios previstos na <strong>LC nº 668/2015</strong>, na <strong>Lei nº 6.844/1986</strong> e no <strong>Ofício Circular nº 14/2026/SED</strong>.</div>
         </div>
 
         <div id="formAberto" style="display:none;">
+        <div class="info-box" style="background:#fef2f2;border-color:#fecaca;border-left-color:#c8102e;color:#991b1b;margin-bottom:1.25rem;">
+          <span class="info-box-icon">&#9200;</span>
+          <div><strong>Atenção:</strong> O formulário ficará aberto até as <strong>15h do dia 14/12</strong>. Após esse horário, as inscrições serão encerradas definitivamente.</div>
+        </div>
         <p class="section-desc">Preencha seus dados abaixo para verificar sua elegibilidade e ver as vagas disponíveis em outra escola.</p>
 
         <div class="card" id="cardForm">
@@ -1617,10 +1621,10 @@
 
   <script>
   // ============================================================
-  // PERÍODO DO FORMULÁRIO — 13h de 10/12/2026 às 13h de 14/12/2026 (horário de Brasília, UTC-3)
+  // PERÍODO DO FORMULÁRIO — 13h de 10/12/2026 às 15h de 14/12/2026 (horário de Brasília, UTC-3)
   // ============================================================
   var FORM_INICIO = Date.UTC(2026, 11, 10, 16, 0, 0); // 10/12/2026 13:00 BRT
-  var FORM_FIM    = Date.UTC(2026, 11, 14, 16, 0, 0); // 14/12/2026 13:00 BRT
+  var FORM_FIM    = Date.UTC(2026, 11, 14, 18, 0, 0); // 14/12/2026 15:00 BRT
   // A hora vem do servidor do site (cabeçalho HTTP "Date"), não do relógio do computador.
   var horaServidorDiff = null; // diferença (ms) entre a hora do servidor e o relógio local
   function sincronizarHoraServidor() {
