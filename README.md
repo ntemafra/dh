@@ -26,7 +26,16 @@ Quando mais de um professor solicitar a mesma vaga, tem prioridade aquele com **
 ## Estrutura do projeto
 
 ```
-index.html                  Pagina unica com todo o sistema (HTML + CSS + JS)
+index.html                  Pagina de inscricoes encerradas (redirecionamento principal)
+202614121501.html            Formulario completo de escolha de aulas
+css/
+  style.css                 Estilos do formulario principal
+  encerrado.css             Estilos das paginas de inscricoes encerradas
+js/
+  data.js                   Dados das escolas, vagas disponiveis e limites de carga horaria
+  app.js                    Logica da aplicacao (periodo, validacao, envio, comprovante)
+fim/
+  index.html                Pagina de inscricoes encerradas (copia na subpasta)
 docs/
   favicon-sc.png            Favicon do Estado de SC
   logo_cre_mafra.svg        Logo da CRE Mafra
@@ -41,10 +50,12 @@ docs/
 
 ### 1. Publicar o site
 
-O `index.html` e uma pagina estatica. Pode ser hospedado em qualquer servico:
+O projeto e composto por paginas estaticas (HTML, CSS, JS). Pode ser hospedado em qualquer servico:
 
 - **GitHub Pages** -- faca push do repositorio e ative nas configuracoes do repo (Settings > Pages > Branch: main)
 - **Qualquer servidor web** -- basta copiar todos os arquivos mantendo a estrutura de pastas
+
+> **Importante:** como o CSS e JavaScript estao em arquivos separados (`css/` e `js/`), mantenha a estrutura de diretórios ao publicar.
 
 ### 2. Criar a planilha no Google Sheets
 
@@ -212,7 +223,7 @@ function formatarPlanilha() {
 
 #### 3.5 Configurar a URL no site
 
-1. Abra o arquivo `index.html`
+1. Abra o arquivo `js/app.js`
 2. Procure a linha que contem `GOOGLE_SCRIPT_URL`:
 
 ```javascript
@@ -224,7 +235,7 @@ var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/.../exec";
 
 ### 4. Atualizar o quadro de vagas
 
-As vagas estao definidas diretamente no JavaScript do `index.html`, dentro do array `escolas`. Cada escola segue o formato:
+As vagas estao definidas no arquivo `js/data.js`, dentro do array `ESCOLAS`. Cada escola segue o formato:
 
 ```javascript
 {
@@ -238,19 +249,15 @@ As vagas estao definidas diretamente no JavaScript do `index.html`, dentro do ar
 }
 ```
 
-Para adicionar ou remover vagas, edite esse array diretamente no HTML.
+Para adicionar ou remover vagas, edite o array `ESCOLAS` no arquivo `js/data.js`. A lista de escolas de lotacao (`ESCOLAS_LOTACAO`) e os limites de carga horaria (`LIMITES`) tambem estao nesse arquivo.
 
 ### 5. Configurar o periodo do formulario
 
-O formulario so fica disponivel dentro de um periodo especifico. Para alterar as datas, procure a funcao `formularioAberto()` no JavaScript e ajuste os valores de `inicio` e `fim`:
+O formulario so fica disponivel dentro de um periodo especifico. Para alterar as datas, edite as constantes `FORM_INICIO` e `FORM_FIM` no inicio do arquivo `js/app.js`:
 
 ```javascript
-function formularioAberto() {
-  // ...
-  var inicio = new Date(2026, 11, 10, 13, 0, 0); // 10/12/2026 as 13h
-  var fim    = new Date(2026, 11, 14, 13, 0, 0);  // 14/12/2026 as 13h
-  // ...
-}
+var FORM_INICIO = Date.UTC(2026, 11, 10, 16, 0, 0); // 10/12/2026 13:00 BRT
+var FORM_FIM    = Date.UTC(2026, 11, 14, 18, 0, 0); // 14/12/2026 15:00 BRT
 ```
 
 > **Atencao:** em JavaScript, os meses sao indexados a partir de 0 (janeiro = 0, dezembro = 11).
@@ -263,6 +270,7 @@ function formularioAberto() {
 
 ## Tecnologias
 
-- HTML/CSS/JavaScript puro (pagina unica, sem dependencias)
+- HTML/CSS/JavaScript puro (sem frameworks ou dependencias externas)
+- CSS e JS separados em arquivos externos para melhor organizacao e manutencao
 - Google Apps Script (backend para recebimento dos dados)
 - Google Sheets (armazenamento das solicitacoes)
