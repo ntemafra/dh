@@ -117,9 +117,13 @@
 
         <!-- TABELA CONTEMPLADOS -->
         <h4 style="margin-bottom:1rem;color:var(--slate-800);">1. Professores Contemplados (67)</h4>
-        <div style="margin-bottom:1rem;">
-          <input type="text" id="buscaResultado" class="form-input" placeholder="Buscar por nome do professor ou escola..." oninput="filtrarResultado()" style="max-width:500px;">
-          <span id="contadorFiltro" style="display:none;font-size:0.82rem;color:var(--slate-500);margin-left:0.75rem;"></span>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-bottom:1rem;">
+          <select id="tipoBusca" class="form-input" style="width:auto;min-width:180px;" onchange="document.getElementById('buscaResultado').placeholder=this.value==='professor'?'Digite o nome do professor(a)...':'Digite o nome da escola...';filtrarResultado();">
+            <option value="professor">Buscar por Professor(a)</option>
+            <option value="escola">Buscar por Escola</option>
+          </select>
+          <input type="text" id="buscaResultado" class="form-input" placeholder="Digite o nome do professor(a)..." oninput="filtrarResultado()" style="flex:1;min-width:200px;max-width:400px;">
+          <span id="contadorFiltro" style="display:none;font-size:0.82rem;color:var(--slate-500);"></span>
         </div>
         <div class="table-wrapper" style="margin-bottom:2rem;">
           <table id="tabelaContemplados">
@@ -343,11 +347,14 @@
   <script>
   function filtrarResultado() {
     var termo = document.getElementById('buscaResultado').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var tipo = document.getElementById('tipoBusca').value;
+    var coluna = tipo === 'professor' ? 3 : 0;
     var tabela = document.getElementById('tabelaContemplados');
     var linhas = tabela.querySelectorAll('tbody tr');
     var visiveis = 0;
     linhas.forEach(function(tr) {
-      var texto = tr.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var celula = tr.cells[coluna];
+      var texto = celula ? celula.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '') : '';
       var mostra = texto.indexOf(termo) !== -1;
       tr.style.display = mostra ? '' : 'none';
       if (mostra) visiveis++;
