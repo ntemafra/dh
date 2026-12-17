@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gerador de Diplomas | CRE Mafra</title>
+<link rel="icon" type="image/png" href="../docs/favicon-sc.png" sizes="32x32">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root {
+  --green-900: #042816;
+  --green-800: #073d22;
+  --green-700: #0b5730;
+  --green-600: #00853e;
+  --green-500: #10a04d;
+  --green-100: #d1fae5;
+  --green-50: #ecfdf5;
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-300: #cbd5e1;
+  --slate-400: #94a3b8;
+  --slate-500: #64748b;
+  --slate-600: #475569;
+  --slate-700: #334155;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+  --white: #ffffff;
+  --bg: var(--slate-50);
+  --ink: var(--slate-800);
+  --mute: var(--slate-500);
+  --line: var(--slate-200);
+  --mist: var(--green-50);
+  --acc: var(--green-600);
+  --accInk: var(--green-700);
+  --warn: #fff3cd;
+  --warnInk: #7a5800;
+  --bad: #b42318;
+  --field: var(--white);
+}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Space Grotesk',-apple-system,BlinkMacSystemFont,sans-serif;font-weight:500;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--field);cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button.pri:hover{background:var(--green-700)}
+button.del{color:var(--bad)}
+input,select,textarea{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--field);font-size:16px}
+textarea{min-height:120px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.45}
+label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR (igual ao site principal) -->
+<style>
+.top-bar{background:var(--green-900);color:var(--green-100);font-size:.75rem;padding:.4rem 1rem}
+.top-bar-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.top-bar-left{display:flex;align-items:center;gap:.75rem}
+.top-bar-right{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.top-bar-right a{color:var(--green-100);transition:color .2s}
+.top-bar-right a:hover{color:#fff}
+@media(max-width:768px){.top-bar-inner{justify-content:center;text-align:center}.top-bar-right{display:none}}
+</style>
+<div class="top-bar">
+  <div class="top-bar-inner">
+    <div class="top-bar-left">
+      <span>&#127463;&#127479;</span>
+      <span><strong>ESTADO DE SANTA CATARINA</strong> — Secretaria de Estado da Educação (SED/SC)</span>
+    </div>
+    <div class="top-bar-right">
+      <a href="tel:+554736470011">&#128222; +55 47 3647-0011</a>
+      <a href="mailto:rhmafra@sed.sc.gov.br">&#9993; rhmafra@sed.sc.gov.br</a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER (similar ao site principal) -->
+<style>
+.site-header{background:var(--green-800);padding:1rem 1rem}
+.site-header-inner{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:1rem}
+.site-header-logo{width:48px;height:48px;flex-shrink:0}
+.site-header-logo img{width:100%;height:100%;object-fit:contain}
+.site-header-text h1{font-size:1.3rem;color:#fff;font-weight:700}
+.site-header-text p{font-size:.85rem;color:var(--green-100);margin:0}
+</style>
+<header class="site-header">
+  <div class="site-header-inner">
+    <div class="site-header-logo">
+      <img src="../docs/logo_cre_mafra.svg" alt="CRE Mafra">
+    </div>
+    <div class="site-header-text">
+      <h1>CRE MAFRA</h1>
+      <p>Coordenadoria Regional de Educação de Mafra</p>
+    </div>
+  </div>
+</header>
+
+<!-- APP HEADER -->
+<style>
+.app-header{background:var(--green-600);color:#fff}
+.app-header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;padding-top:28px;padding-bottom:24px}
+.app-header h2{font-size:clamp(28px,5vw,42px);font-weight:700;color:#fff}
+.app-header p{margin:6px 0 0;max-width:60ch;color:var(--green-50)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.app-header button{background:var(--green-900);color:var(--green-50);border-color:var(--green-900)}
+.app-header button:hover{background:var(--green-800)}
+.app-header button.light{background:transparent;color:#fff;border-color:#fff}
+.app-header select{width:auto;background:var(--green-50);color:var(--green-900);border-color:var(--green-900)}
+#msg{min-height:24px;font-size:14px;margin-top:8px;font-weight:500}
+</style>
+<div class="app-header">
+  <div class="wrap">
+    <div>
+      <h2>Gerador de Diplomas</h2>
+      <p>Preencha os concluintes, confira a página e gere um único PDF com frente e verso de todos. Funciona igual em qualquer computador, com Office, LibreOffice ou nenhum dos dois.</p>
+    </div>
+    <div>
+      <div class="acts">
+        <select id="modo" aria-label="O que gerar">
+          <option value="intercalado">Frente e verso (intercalados)</option>
+          <option value="frentes">Só as frentes</option>
+          <option value="versos">Só os versos</option>
+        </select>
+        <button id="gerar" class="pri" style="background:var(--green-900);color:var(--green-50);border-color:var(--green-900)">Gerar PDF</button>
+      </div>
+      <div id="msg" role="status"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<style>
+nav.tabs{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:0 14px;white-space:nowrap;color:var(--mute);font-weight:500}
+nav.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--acc)}
+section.tab{padding:24px 0 48px}
+section.tab[hidden]{display:none}
+</style>
+<nav class="tabs" aria-label="Seções">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-tab="alunos" aria-selected="true">Alunos</button>
+    <button role="tab" data-tab="textos" aria-selected="false">Textos do diploma</button>
+    <button role="tab" data-tab="ajuste" aria-selected="false">Ajuste de impressão</button>
+    <button role="tab" data-tab="ajuda" aria-selected="false">Como usar</button>
+  </div>
+</nav>
+
+<!-- TAB ALUNOS -->
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid var(--line);border-radius:12px;padding:20px;background:var(--white)}
+.card h2{font-size:22px;margin-bottom:14px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f2 .full{grid-column:1/-1}
+@media(max-width:520px){.f2{grid-template-columns:minmax(0,1fr)}}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+.err{color:var(--bad)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.pv{background:var(--mist);border-radius:12px;padding:16px}
+.pv .sw{display:flex;gap:4px;margin-bottom:10px}
+.pv .sw button{min-height:36px;font-size:14px}
+.pv .sw button[aria-pressed=true]{background:var(--green-900);color:var(--green-50);border-color:var(--green-900)}
+.pv svg{width:100%;height:auto;display:block;background:#fff;box-shadow:0 1px 3px #0003;border-radius:2px}
+.pv .cap{font-size:13px;color:var(--mute);margin-top:8px}
+</style>
+<main class="wrap">
+<section class="tab" id="tab-alunos">
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <h2 id="ftitle">Novo aluno</h2>
+      <div class="f2">
+        <div class="full"><label for="f-NOME">Nome completo</label><input id="f-NOME" required></div>
+        <div><label for="f-CPF">CPF</label><input id="f-CPF" inputmode="numeric" placeholder="000.000.000-00"><div class="hint" id="h-CPF"></div></div>
+        <div><label for="f-CODIGO">Código (verso)</label><input id="f-CODIGO" inputmode="numeric"></div>
+        <div><label for="f-DATA_NASCIMENTO">Data de nascimento</label><input id="f-DATA_NASCIMENTO" placeholder="28/08/1976"><div class="hint" id="h-DATA_NASCIMENTO"></div></div>
+        <div><label for="f-NATURALIDADE">Naturalidade (cidade/UF)</label><input id="f-NATURALIDADE" placeholder="FLORIANÓPOLIS/SC"></div>
+        <div><label for="f-NACIONALIDADE">Nacionalidade</label><select id="f-NACIONALIDADE"><option>brasileira</option><option>brasileiro</option></select></div>
+        <div><label for="f-NASCIDO_A">Concordância</label><select id="f-NASCIDO_A"><option>nascida</option><option>nascido</option></select></div>
+        <div><label for="f-ANO_CONCLUSAO">Ano de conclusão</label><input id="f-ANO_CONCLUSAO" inputmode="numeric"><div class="hint">Vazio = o ano padrão de "Textos do diploma".</div></div>
+        <div><label for="f-LOCAL_DATA_EMISSAO">Local e data de emissão</label><input id="f-LOCAL_DATA_EMISSAO"><div class="hint">Vazio = o padrão de "Textos do diploma".</div></div>
+        <div class="full"><label for="f-OBS">Observação interna (não sai no diploma)</label><input id="f-OBS"></div>
+      </div>
+      <div class="row">
+        <button type="submit" class="pri" id="salvar">Adicionar aluno</button>
+        <button type="button" id="novo">Limpar / novo</button>
+        <button type="button" id="excluir" class="del" hidden>Excluir</button>
+      </div>
+    </form>
+    <div class="pv">
+      <div class="sw" role="group" aria-label="Lado"><button type="button" data-lado="F" aria-pressed="true">Frente</button><button type="button" data-lado="V" aria-pressed="false">Verso</button></div>
+      <svg id="svg" role="img" aria-label="Pré-visualização do diploma"></svg>
+      <div class="cap" id="cap">Pré-visualização na posição em que sai impresso. O papel branco representa a folha inteira.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- LISTA -->
+<style>
+.list{padding-bottom:48px}
+.lh{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.lh h2{font-size:26px}
+.lh .acts button{min-height:40px}
+.search{max-width:280px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:500}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--mist)}
+tbody tr.sel{background:var(--mist);box-shadow:inset 4px 0 0 var(--acc)}
+td.ck{width:44px}td.nw{white-space:nowrap}td.ck input{width:22px;min-height:22px;height:22px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--warn);color:var(--warnInk);margin-top:2px}
+.tag.bad{background:transparent;color:var(--bad);border:1px solid currentColor}
+.empty{padding:32px;text-align:center;color:var(--mute);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<div class="wrap list" id="lista">
+  <div class="lh">
+    <h2 id="ltitle">Concluintes</h2>
+    <div class="acts">
+      <input class="search" id="busca" type="search" placeholder="Buscar nome ou CPF" aria-label="Buscar">
+      <button type="button" id="imp">Importar planilha</button>
+      <input type="file" id="arq" accept=".xlsx,.xls,.ods,.csv" hidden>
+      <button type="button" id="exp">Salvar planilha (.xlsx)</button>
+      <button type="button" id="limpar" class="del">Apagar lista</button>
+    </div>
+  </div>
+  <div class="scroll"><table class="stack"><thead><tr><th><input type="checkbox" id="todos" aria-label="Marcar todos" style="width:22px;min-height:22px;height:22px"></th><th>Nome</th><th>CPF</th><th>Código</th><th>Nascimento</th><th>Avisos</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="empty" id="vazio" hidden>Nenhum aluno ainda. Use o formulário acima ou "Importar planilha" (Excel, LibreOffice ou CSV).</div>
+  <p class="hint">Só os alunos marcados entram no PDF. Clique numa linha para editar e ver a página.</p>
+</div>
+
+<!-- TAB TEXTOS -->
+<style>
+.cfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.cfg{grid-template-columns:minmax(0,1fr)}}
+.cfg .card>div+div{margin-top:12px}
+.tot{font-size:14px;margin-top:8px}
+.tot b{color:var(--accInk)}
+</style>
+<div class="wrap"><section class="tab" id="tab-textos" hidden>
+  <div class="cfg">
+    <div class="card"><h2>Frente</h2>
+      <div><label for="c-diretor">Linha 1</label><input id="c-diretor"></div>
+      <div><label for="c-instituicao">Instituição e ato de autorização</label><input id="c-instituicao"></div>
+      <div><label for="c-endereco">Endereço</label><input id="c-endereco"></div>
+      <div><label for="c-habilitacao">Nível do curso</label><input id="c-habilitacao"></div>
+      <div><label for="c-curso">Curso (em destaque)</label><input id="c-curso"></div>
+      <div><label for="c-ano">Ano de conclusão padrão</label><input id="c-ano" inputmode="numeric"></div>
+      <div><label for="c-fundamentacao">Fundamentação legal (cada linha sai como está)</label><textarea id="c-fundamentacao"></textarea></div>
+      <div class="f2"><div><label for="c-cidadeEmissao">Cidade da emissão</label><input id="c-cidadeEmissao"></div><div><label for="c-dataEmissao">Data da emissão</label><input id="c-dataEmissao" type="date"></div></div>
+    </div>
+    <div class="card"><h2>Verso</h2>
+      <div><label for="c-instituicaoVerso">Instituição</label><input id="c-instituicaoVerso"></div>
+      <div><label for="c-cidadeVerso">Cidade</label><input id="c-cidadeVerso"></div>
+      <div><label for="c-cursoVerso">Curso</label><input id="c-cursoVerso"></div>
+      <div><label for="c-disciplinas">Disciplinas — uma por linha: NOME ; HORAS</label><textarea id="c-disciplinas" style="min-height:260px"></textarea></div>
+      <div><label for="c-estagios">Estágios — uma por linha: NOME ; HORAS</label><textarea id="c-estagios" style="min-height:70px"></textarea></div>
+      <div class="tot" id="tot"></div>
+    </div>
+  </div>
+  <div class="row"><button type="button" id="restaurar">Restaurar textos originais</button></div>
+</section>
+
+<!-- TAB AJUSTE -->
+<section class="tab" id="tab-ajuste" hidden>
+  <div class="cfg">
+    <div class="card"><h2>Deslocar a impressão</h2>
+      <p class="hint" style="margin-top:0">Se na folha de teste o texto saiu fora do lugar, meça a diferença com a régua e informe aqui. Positivo move para a direita / para baixo.</p>
+      <div class="f2">
+        <div><label for="c-ajFrenteX">Frente — horizontal (mm)</label><input id="c-ajFrenteX" type="number" step="0.5"></div>
+        <div><label for="c-ajFrenteY">Frente — vertical (mm)</label><input id="c-ajFrenteY" type="number" step="0.5"></div>
+        <div><label for="c-ajVersoX">Verso — horizontal (mm)</label><input id="c-ajVersoX" type="number" step="0.5"></div>
+        <div><label for="c-ajVersoY">Verso — vertical (mm)</label><input id="c-ajVersoY" type="number" step="0.5"></div>
+      </div>
+    </div>
+    <div class="card"><h2>Na hora de imprimir</h2>
+      <p style="margin-top:0">Abra o PDF e imprima em <b>tamanho real / 100%</b>, sem "ajustar à página". Faça antes uma folha de teste em papel comum e sobreponha ao diploma contra a luz.</p>
+      <p>Tamanho das páginas, igual aos arquivos antigos: frente 30,4 × 21,7 cm e verso A4 deitado (29,7 × 21 cm).</p>
+      <p>Com impressão frente e verso automática, use "Frente e verso (intercalados)". Sem ela, gere "Só as frentes", imprima, recoloque o maço e gere "Só os versos".</p>
+    </div>
+  </div>
+</section>
+
+<!-- TAB AJUDA -->
+<section class="tab" id="tab-ajuda" hidden>
+  <div class="card" style="max-width:780px">
+    <h2>Como usar</h2>
+    <ol style="padding-left:1.2em;margin-top:12px">
+      <li style="margin-bottom:8px">Cadastre os concluintes pelo formulário, ou clique em <b>Importar planilha</b>. A primeira linha da planilha deve ter os títulos: NOME, CPF, CODIGO, DATA_NASCIMENTO, NATURALIDADE, NACIONALIDADE, NASCIDO_A, ANO_CONCLUSAO, LOCAL_DATA_EMISSAO (a ordem não importa, e faltar coluna não tem problema).</li>
+      <li style="margin-bottom:8px">Datas podem ser digitadas como 28/08/1976; o diploma mostra "28 de agosto de 1976".</li>
+      <li style="margin-bottom:8px">Confira cada aluno na pré-visualização. Avisos em amarelo (CPF inválido, nome muito longo, campo vazio) aparecem na lista.</li>
+      <li style="margin-bottom:8px">Escolha o que gerar no topo e clique em <b>Gerar PDF</b>.</li>
+      <li style="margin-bottom:8px">Para guardar ou mandar para outra pessoa, use <b>Salvar planilha (.xlsx)</b>. Ela abre no Excel e no LibreOffice e pode ser importada de novo aqui.</li>
+    </ol>
+    <p class="hint" style="margin-top:16px">Os dados ficam só neste navegador, neste computador. Outra pessoa não vê sua lista; para passar adiante, salve a planilha.</p>
+  </div>
+</section></div>
+
+<!-- FOOTER -->
+<style>
+.site-footer{background:var(--green-900);color:var(--green-100);padding:1.5rem 1rem;text-align:center;font-size:.8rem;margin-top:2rem}
+.site-footer a{color:var(--green-100);text-decoration:underline}
+</style>
+<footer class="site-footer">
+  <p>CRE Mafra — Coordenadoria Regional de Educação de Mafra &bull; SED/SC</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+/* Gerador de diplomas (frente e verso) — posições medidas nos arquivos originais, em pontos (1/72 pol). */
+var DiplomaGen = (function () {
+  var MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var MM = 72 / 25.4;
+
+  function extenso(s) {
+    s = String(s == null ? '' : s).trim();
+    var m = s.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/);
+    if (!m) { m = s.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (m) m = [m[0], m[3], m[2], m[1]]; }
+    if (!m) return s;
+    var d = +m[1], mo = +m[2];
+    if (mo < 1 || mo > 12 || d < 1 || d > 31) return s;
+    return (d < 10 ? '0' + d : '' + d) + ' de ' + MESES[mo - 1] + ' de ' + m[3];
+  }
+
+  function fmtHoras(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function num(h) { var n = parseInt(String(h).replace(/\D/g, ''), 10); return isNaN(n) ? 0 : n; }
+
+  function linhas(doc, texto, largura) {
+    var out = [], atual = '';
+    String(texto).split(/\s+/).filter(Boolean).forEach(function (p) {
+      var t = atual ? atual + ' ' + p : p;
+      if (atual && doc.getTextWidth(t) > largura) { out.push(atual); atual = p; } else atual = t;
+    });
+    if (atual) out.push(atual);
+    return out;
+  }
+
+  var FRENTE = { w: 862.5, h: 616.5, cx: 406.1 };
+  var VERSO = { w: 841.89, h: 595.28 };
+
+  var OPS = null;
+  function txt(doc, s, x, y, estilo, tam, align, fonte) {
+    s = String(s == null ? '' : s);
+    if (OPS) OPS.push({ t: s, x: x, y: y, st: estilo, sz: tam, al: align || 'left', f: fonte || 'times' });
+    else {
+      doc.setFont(fonte || 'times', estilo);
+      doc.setFontSize(tam);
+      doc.text(s, x, y, align ? { align: align } : undefined);
+    }
+  }
+
+  function frente(doc, a, c) {
+    var ox = (+c.ajFrenteX || 0) * MM, oy = (+c.ajFrenteY || 0) * MM, cx = FRENTE.cx + ox;
+    txt(doc, c.diretor, cx, 228.5 + oy, 'italic', 14, 'center');
+    txt(doc, c.instituicao, cx, 248.4 + oy, 'bolditalic', 14, 'center');
+    txt(doc, c.endereco, cx, 261.7 + oy, 'italic', 10, 'center');
+    txt(doc, 'Confere a', cx, 279.6 + oy, 'italic', 14, 'center');
+    txt(doc, a.NOME, cx, 300.2 + oy, 'bolditalic', 16, 'center');
+
+    var nat = 'natural de ' + a.NATURALIDADE + ', ' + (a.NACIONALIDADE || 'brasileira') + ', ' +
+      (a.NASCIDO_A || 'nascida') + ' em ' + extenso(a.DATA_NASCIMENTO) + ', CPF ' + a.CPF +
+      ', o presente Certificado, por haver concluído o';
+    doc.setFont('times', 'italic'); doc.setFontSize(12);
+    var ls = linhas(doc, nat, 509.7);
+    ls.forEach(function (l, i) { txt(doc, l, 418.45 + ox, 314.9 + oy + i * 15.9, 'italic', 12, 'center'); });
+    var dy = oy + (ls.length - 2) * 15.9;
+
+    txt(doc, c.habilitacao, cx, 347.3 + dy, 'italic', 12, 'center');
+    txt(doc, c.curso, cx, 366.4 + dy, 'bolditalic', 16, 'center');
+    txt(doc, 'no ano de', cx, 384.7 + dy, 'italic', 14, 'center');
+    txt(doc, a.ANO_CONCLUSAO || c.ano, cx, 405.6 + dy, 'bolditalic', 16, 'center');
+    txt(doc, 'Fundamentação Legal:', cx, 420.4 + dy, 'italic', 11, 'center');
+    var fl = String(c.fundamentacao || '').split('\n');
+    fl.forEach(function (l, i) { txt(doc, l, 272.8 + ox, 432.4 + dy + i * 9.98, 'normal', 8, null, 'courier'); });
+    var ext = Math.max(0, fl.length - 5) * 9.98;
+    var local = a.LOCAL_DATA_EMISSAO || (c.cidadeEmissao + ', ' + extenso(c.dataEmissao));
+    txt(doc, local, 738.0 + ox, 492.9 + dy + ext, 'italic', 9, 'right');
+  }
+
+  function verso(doc, a, c) {
+    var ox = (+c.ajVersoX || 0) * MM, oy = (+c.ajVersoY || 0) * MM;
+    var cab = (a.CODIGO ? a.CODIGO + '   ' : '') + a.NOME + ' – CPF ' + a.CPF;
+    txt(doc, cab, 85.2 + ox, 38.0 + oy, 'bold', 12);
+    txt(doc, c.instituicaoVerso, 597.2 + ox, 48.3 + oy, 'bold', 12);
+    txt(doc, c.cursoVerso, 66.8 + ox, 87.4 + oy, 'bold', 12);
+    txt(doc, c.cidadeVerso, 597.0 + ox, 85.2 + oy, 'bold', 12);
+
+    var y = 191.0 + oy, step = 9.2, sub = 0, tot = 0;
+    var linha = function (nome, horas) {
+      txt(doc, nome, 88.7 + ox, y, 'bold', 8);
+      if (horas !== '') txt(doc, horas, 455.4 + ox, y, 'bold', 8, 'center');
+      y += step;
+    };
+    (c.disciplinas || []).forEach(function (d) { linha(d[0], d[1]); sub += num(d[1]); });
+    y += step; linha('SUBTOTAL', fmtHoras(sub)); y += step;
+    tot = sub;
+    (c.estagios || []).forEach(function (d) { linha(d[0], d[1]); tot += num(d[1]); });
+    var yt = y - step + 34.0;
+    txt(doc, 'TOTAL DA CARGA HORÁRIA DO CURSO', 147.4 + ox, yt, 'bold', 8);
+    txt(doc, fmtHoras(tot), 449.4 + ox, yt, 'bold', 8, 'center');
+  }
+
+  function gerar(jsPDF, alunos, c, modo) {
+    var doc = null;
+    var pag = function (lado) {
+      var f = lado === 'F' ? [FRENTE.w, FRENTE.h] : [VERSO.w, VERSO.h];
+      if (!doc) doc = new jsPDF({ unit: 'pt', format: f, orientation: 'landscape', compress: true });
+      else doc.addPage(f, 'landscape');
+    };
+    alunos.forEach(function (a) {
+      if (modo !== 'versos') { pag('F'); frente(doc, a, c); }
+      if (modo !== 'frentes') { pag('V'); verso(doc, a, c); }
+    });
+    return doc;
+  }
+
+  function ops(medidor, a, c, lado) {
+    OPS = [];
+    try { (lado === 'F' ? frente : verso)(medidor, a, c); return OPS; } finally { OPS = null; }
+  }
+
+  function larguraNome(medidor, nome) {
+    medidor.setFont('times', 'bolditalic'); medidor.setFontSize(16);
+    return medidor.getTextWidth(String(nome || ''));
+  }
+
+  return { gerar: gerar, ops: ops, extenso: extenso, fmtHoras: fmtHoras, larguraNome: larguraNome, FRENTE: FRENTE, VERSO: VERSO };
+})();
+if (typeof module !== 'undefined') module.exports = DiplomaGen;
+</script>
+<script>
+var CFG_PADRAO = {
+  diretor: 'O Diretor(a) do(a)',
+  instituicao: 'INSTITUTO ESTADUAL DE EDUCAÇÃO Autorizado pelo(a) Decreto nº155/1892.',
+  endereco: 'AV MAURO RAMOS, 275 - CENTRO - FLORIANÓPOLIS - SC. FONE (48)36642906 - CEP 88020301',
+  habilitacao: 'Curso de Ensino Médio - Magistério',
+  curso: 'MAGISTÉRIO-EDUCAÇÃO INFANTIL E ANOS INICIAIS',
+  ano: '2025',
+  fundamentacao: 'Lei de Diretrizes e Bases da Educação Nacional\nArt. 24, VII da Lei nº 9.394/96. Lei do Sistema\nEstadual nº 170/98 /Art. 36 alínea D da Lei Nº\n11741/08 e Art. 14 da Resolução CNE/CEB/Nº4/99\ne Parecer nº 316/1997',
+  cidadeEmissao: 'FLORIANÓPOLIS',
+  dataEmissao: '2025-12-19',
+  instituicaoVerso: 'INSTITUTO ESTADUAL DE EDUCAÇÃO',
+  cidadeVerso: 'FLORIANÓPOLIS',
+  cursoVerso: 'MAGISTÉRIO – EDUCAÇÃO INFANTIL E SÉRIES INICIAIS',
+  disciplinas: [['MATEMÁTICA','64'],['LÍNGUA PORTUGUESA E LITERATURA','64'],['EDUCAÇÃO E DIVERSIDADE','64'],['LIBRAS','64'],['POLÍTICAS PÚBLICAS LEGIS. NA ED. INF.','32'],['POLÍTICAS PÚBLICAS E LEGIS. ANOS INIC.','32'],['ESTUDOS INT. ENTRE FIL/SOC. DA ED.','128'],['HISTÓRIA DA EDUCAÇÃO','64'],['EDUCAÇÃO INCLUSIVA E ESPECIAL','64'],['EDUCAÇÃO, INF. E AS TEORIAS DE AP.','64'],['DIDÁTICA DA EDUCAÇÃO INFANTIL','64'],['LINGUAGENS: ESCUTA, FALA, PENS. E IMAG.','64'],['PENSAMENTO LÓGICO-MATEMÁTICO','64'],['ESTUDOS INTEG.: ESP., TEMPO E TRANSF.','64'],['CIÊNCIAS DA NATUREZA NA ED. INFANTIL','64'],['PSICOLOGIA DA EDUCAÇÃO','64'],['DIDÁTICA NOS ANOS INICIAIS','64'],['ALFABETIZAÇÃO E LETRAMENTO','64'],['METODOLOGIA DO ENSINO DE LÍNGUA PORT.','64'],['METODOLOGIA DE ENSINO DE MATEMÁTICA','64'],['METODOLOGIA ENSINO DE CIÊN. DA NAT.','64'],['METODOLOGIA DO ENSINO DE GEOGRAFIA','64'],['METODOLOGIA DO ENSINO DE HISTÓRIA','64'],['GESTÃO ESCOLAR','64'],['A DOCÊNCIA COMO PROJETO DE VIDA','64'],['LITERATURA INF. E A ARTE DE CONTAR HIST.','64'],['CULT. DIGITAL-TEC. EDUCACIONAIS','64'],['CULT. CORPORAL DE MOV., LUDI E CRIATIVIDADE','64']],
+  estagios: [['PESQ. DE CAMPO-ED. INFANTIL/ESTÁGIO','320'],['PESQ. DE CAMPO-ANOS INICIAIS/ESTÁGIO','320']],
+  ajFrenteX: 0, ajFrenteY: 0, ajVersoX: 0, ajVersoY: 0
+};
+if (typeof module !== 'undefined') module.exports = CFG_PADRAO;
+</script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const CAMPOS = ['NOME','CPF','CODIGO','DATA_NASCIMENTO','NATURALIDADE','NACIONALIDADE','NASCIDO_A','ANO_CONCLUSAO','LOCAL_DATA_EMISSAO','OBS'];
+const CFG_TXT = ['diretor','instituicao','endereco','habilitacao','curso','ano','fundamentacao','cidadeEmissao','dataEmissao','instituicaoVerso','cidadeVerso','cursoVerso','ajFrenteX','ajFrenteY','ajVersoX','ajVersoY'];
+const KEY = 'gerador-diplomas-v1';
+const clone = o => JSON.parse(JSON.stringify(o));
+let S = { alunos: [], cfg: clone(CFG_PADRAO), sel: -1, lado: 'F' };
+const medidor = new jspdf.jsPDF({ unit: 'pt' });
+
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const msg = (t, bad) => { const m = $('msg'); m.textContent = t; m.style.color = bad ? '#7a0b05' : ''; };
+
+function salvarLocal() { try { localStorage.setItem(KEY, JSON.stringify({ alunos: S.alunos, cfg: S.cfg })); } catch (e) {} }
+
+/* ---------- validações ---------- */
+function cpfOk(c) {
+  c = String(c || '').replace(/\D/g, '');
+  if (c.length !== 11 || /^(\d)\1+$/.test(c)) return false;
+  for (let t = 9; t < 11; t++) {
+    let s = 0; for (let i = 0; i < t; i++) s += +c[i] * (t + 1 - i);
+    if (((s * 10) % 11) % 10 !== +c[t]) return false;
+  }
+  return true;
+}
+function fmtCpf(c) { const d = String(c || '').replace(/\D/g, ''); return d.length === 11 ? d.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : String(c || '').trim(); }
+function avisos(a) {
+  const w = [];
+  if (!a.NOME) w.push(['Sem nome', 1]);
+  if (!cpfOk(a.CPF)) w.push([a.CPF ? 'CPF inválido' : 'Sem CPF', 1]);
+  if (!a.NATURALIDADE) w.push(['Sem naturalidade']);
+  else if (!a.NATURALIDADE.includes('/')) w.push(['Naturalidade sem UF']);
+  if (!a.DATA_NASCIMENTO) w.push(['Sem nascimento']);
+  else if (!/\d{1,2} de \S+ de \d{4}/.test(DiplomaGen.extenso(a.DATA_NASCIMENTO))) w.push(['Data em formato estranho']);
+  if (!a.CODIGO) w.push(['Sem código (verso)']);
+  if (DiplomaGen.larguraNome(medidor, a.NOME) > 560) w.push(['Nome muito longo']);
+  if (a.OBS) a.OBS.split(/;\s*/).forEach(t => { if (t && !w.some(x => x[0] === t)) w.push([t]); });
+  return w;
+}
+
+/* ---------- lista ---------- */
+function renderLista() {
+  const q = $('busca').value.trim().toLowerCase();
+  const rows = S.alunos.map((a, i) => [a, i]).filter(([a]) => !q || (a.NOME + ' ' + a.CPF).toLowerCase().includes(q));
+  $('tb').innerHTML = rows.map(([a, i]) => {
+    const w = avisos(a).map(([t, b]) => `<span class="tag${b ? ' bad' : ''}">${esc(t)}</span>`).join(' ');
+    return `<tr data-i="${i}" class="${i === S.sel ? 'sel' : ''}"><td class="ck"><input type="checkbox" data-ck="${i}" ${a._off ? '' : 'checked'} aria-label="Incluir no PDF"></td><td>${esc(a.NOME)}</td><td class="nw">${esc(a.CPF)}</td><td>${esc(a.CODIGO)}</td><td>${esc(a.DATA_NASCIMENTO)}</td><td>${w}</td></tr>`;
+  }).join('');
+  const n = S.alunos.length, m = S.alunos.filter(a => !a._off).length;
+  $('ltitle').textContent = n ? `Concluintes (${m} de ${n} marcados)` : 'Concluintes';
+  $('vazio').hidden = n > 0;
+  $('todos').checked = n > 0 && m === n;
+}
+$('tb').addEventListener('click', e => {
+  const ck = e.target.closest('[data-ck]');
+  if (ck) { S.alunos[+ck.dataset.ck]._off = !ck.checked; salvarLocal(); renderLista(); return; }
+  const tr = e.target.closest('tr[data-i]'); if (tr) selecionar(+tr.dataset.i, true);
+});
+$('todos').addEventListener('change', e => { S.alunos.forEach(a => a._off = !e.target.checked); salvarLocal(); renderLista(); });
+$('busca').addEventListener('input', renderLista);
+
+/* ---------- formulário ---------- */
+function lerForm() { const a = {}; CAMPOS.forEach(k => a[k] = $('f-' + k).value.trim()); a.CPF = fmtCpf(a.CPF); return a; }
+function encherForm(a) { CAMPOS.forEach(k => { const el = $('f-' + k); el.value = a[k] || (el.tagName === 'SELECT' ? el.options[0].value : ''); }); dicas(); }
+function selecionar(i, rolar) {
+  S.sel = i;
+  const editando = i >= 0;
+  encherForm(editando ? S.alunos[i] : {});
+  $('ftitle').textContent = editando ? 'Editar aluno' : 'Novo aluno';
+  $('salvar').textContent = editando ? 'Salvar alterações' : 'Adicionar aluno';
+  $('excluir').hidden = !editando;
+  renderLista(); preview();
+  if (rolar) $('form').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function dicas() {
+  $('h-CPF').textContent = $('f-CPF').value ? (cpfOk($('f-CPF').value) ? 'CPF válido' : 'CPF inválido — confira os números') : '';
+  $('h-CPF').className = 'hint' + ($('f-CPF').value && !cpfOk($('f-CPF').value) ? ' err' : '');
+  const d = $('f-DATA_NASCIMENTO').value.trim();
+  $('h-DATA_NASCIMENTO').textContent = d ? 'Sai como: ' + DiplomaGen.extenso(d) : '';
+}
+$('form').addEventListener('input', () => { dicas(); preview(); });
+$('form').addEventListener('change', () => preview());
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  const a = lerForm();
+  if (!a.NOME) { msg('Informe o nome.', true); return; }
+  if (S.sel >= 0) { a._off = S.alunos[S.sel]._off; S.alunos[S.sel] = a; msg('Alterações salvas.'); }
+  else { S.alunos.push(a); S.alunos.sort((x, y) => x.NOME.localeCompare(y.NOME, 'pt')); msg(a.NOME + ' adicionado(a).'); }
+  salvarLocal(); selecionar(-1);
+  $('f-NOME').focus();
+});
+$('novo').addEventListener('click', () => selecionar(-1));
+let confirmaExc = 0;
+$('excluir').addEventListener('click', () => {
+  if (Date.now() - confirmaExc > 4000) { confirmaExc = Date.now(); $('excluir').textContent = 'Clique de novo para excluir'; return; }
+  const n = S.alunos[S.sel].NOME; S.alunos.splice(S.sel, 1); salvarLocal(); $('excluir').textContent = 'Excluir'; selecionar(-1); msg(n + ' excluído(a).');
+});
+let confirmaLimpar = 0;
+$('limpar').addEventListener('click', () => {
+  if (!S.alunos.length) return;
+  if (Date.now() - confirmaLimpar > 4000) { confirmaLimpar = Date.now(); $('limpar').textContent = 'Clique de novo para apagar todos'; return; }
+  S.alunos = []; salvarLocal(); $('limpar').textContent = 'Apagar lista'; selecionar(-1); msg('Lista apagada.');
+});
+
+/* ---------- pré-visualização ---------- */
+function preview() {
+  const a = lerForm();
+  const vazio = !a.NOME;
+  const ex = { NOME: 'NOME DO ALUNO', CPF: '000.000.000-00', CODIGO: '0000000000', NATURALIDADE: 'CIDADE/UF', DATA_NASCIMENTO: '01/01/2000' };
+  if (vazio) Object.assign(a, ex, { NOME: a.NOME || ex.NOME });
+  else Object.keys(ex).forEach(k => { if (!a[k]) a[k] = '…'; });
+  const lado = S.lado, P = lado === 'F' ? DiplomaGen.FRENTE : DiplomaGen.VERSO;
+  const ops = DiplomaGen.ops(medidor, a, S.cfg, lado);
+  const svg = $('svg');
+  svg.setAttribute('viewBox', `0 0 ${P.w} ${P.h}`);
+  const fam = f => f === 'courier' ? "'Courier New',Courier,'Liberation Mono',monospace" : "'Times New Roman',Times,'Liberation Serif',serif";
+  svg.innerHTML = ops.map(o => {
+    const st = o.st || '';
+    const anchor = o.al === 'center' ? 'middle' : o.al === 'right' ? 'end' : 'start';
+    return `<text x="${o.x.toFixed(1)}" y="${o.y.toFixed(1)}" font-family="${fam(o.f)}" font-size="${o.sz}" ${/bold/.test(st) ? 'font-weight="bold"' : ''} ${/italic/.test(st) ? 'font-style="italic"' : ''} text-anchor="${anchor}" fill="${vazio ? '#8a8f96' : '#111'}" xml:space="preserve">${esc(o.t)}</text>`;
+  }).join('');
+  $('cap').textContent = vazio ? 'Exemplo com dados fictícios — preencha o formulário ou clique num aluno da lista.' : 'Pré-visualização na posição em que sai impresso. O papel branco representa a folha inteira.';
+}
+document.querySelectorAll('[data-lado]').forEach(b => b.addEventListener('click', () => {
+  S.lado = b.dataset.lado;
+  document.querySelectorAll('[data-lado]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  preview();
+}));
+
+/* ---------- textos / ajuste ---------- */
+const linhasParaLista = t => t.split('\n').map(l => l.trim()).filter(Boolean).map(l => { const m = l.match(/^(.*?)[;\t]\s*(\d[\d.]*)\s*$/); return m ? [m[1].trim(), m[2].replace(/\./g, '')] : [l, '']; });
+const listaParaLinhas = l => l.map(d => d[0] + ' ; ' + d[1]).join('\n');
+function encherCfg() {
+  CFG_TXT.forEach(k => $('c-' + k).value = S.cfg[k] ?? '');
+  $('c-disciplinas').value = listaParaLinhas(S.cfg.disciplinas);
+  $('c-estagios').value = listaParaLinhas(S.cfg.estagios);
+  totais();
+}
+function totais() {
+  const sum = l => l.reduce((s, d) => s + (parseInt(d[1], 10) || 0), 0);
+  const a = sum(S.cfg.disciplinas), b = sum(S.cfg.estagios);
+  $('tot').innerHTML = `${S.cfg.disciplinas.length} disciplinas · subtotal <b>${DiplomaGen.fmtHoras(a)}</b> h · total do curso <b>${DiplomaGen.fmtHoras(a + b)}</b> h (calculados sozinhos)`;
+}
+document.querySelectorAll('#tab-textos input,#tab-textos textarea,#tab-ajuste input').forEach(el => el.addEventListener('input', () => {
+  CFG_TXT.forEach(k => S.cfg[k] = $('c-' + k).value);
+  S.cfg.disciplinas = linhasParaLista($('c-disciplinas').value);
+  S.cfg.estagios = linhasParaLista($('c-estagios').value);
+  totais(); salvarLocal(); preview();
+}));
+$('restaurar').addEventListener('click', () => {
+  const aj = { ajFrenteX: S.cfg.ajFrenteX, ajFrenteY: S.cfg.ajFrenteY, ajVersoX: S.cfg.ajVersoX, ajVersoY: S.cfg.ajVersoY };
+  S.cfg = Object.assign(clone(CFG_PADRAO), aj); encherCfg(); salvarLocal(); preview(); msg('Textos restaurados.');
+});
+
+/* ---------- abas ---------- */
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  document.querySelectorAll('section.tab').forEach(s => s.hidden = s.id !== 'tab-' + b.dataset.tab);
+  $('lista').hidden = b.dataset.tab !== 'alunos';
+}));
+
+/* ---------- planilha ---------- */
+const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim().replace(/[^A-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+const ALIAS = { NOME: ['NOME', 'ALUNO', 'NOME_COMPLETO'], CPF: ['CPF'], CODIGO: ['CODIGO', 'COD', 'MATRICULA', 'CODIGO_ALUNO'], DATA_NASCIMENTO: ['DATA_NASCIMENTO', 'NASCIMENTO', 'DATA_DE_NASCIMENTO', 'DT_NASCIMENTO'], NATURALIDADE: ['NATURALIDADE', 'NATURAL_DE'], NACIONALIDADE: ['NACIONALIDADE'], NASCIDO_A: ['NASCIDO_A', 'NASCIDA', 'NASCIDO'], ANO_CONCLUSAO: ['ANO_CONCLUSAO', 'ANO', 'ANO_DE_CONCLUSAO'], LOCAL_DATA_EMISSAO: ['LOCAL_DATA_EMISSAO', 'LOCAL_E_DATA', 'EMISSAO'], OBS: ['OBS', 'OBSERVACAO', 'CONFERIR'] };
+$('imp').addEventListener('click', () => $('arq').click());
+$('arq').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const wb = XLSX.read(await f.arrayBuffer(), { cellDates: true });
+    const ws = wb.Sheets[wb.SheetNames.find(n => norm(n) === 'ALUNOS') || wb.SheetNames[0]];
+    const rows = XLSX.utils.sheet_to_json(ws, { defval: '', raw: false, dateNF: 'dd/mm/yyyy' });
+    const novos = rows.map(r => {
+      const a = {}, nr = {}; Object.keys(r).forEach(k => nr[norm(k)] = String(r[k]).trim());
+      CAMPOS.forEach(k => { const h = ALIAS[k].find(x => x in nr); a[k] = h ? nr[h] : ''; });
+      a.CPF = fmtCpf(a.CPF);
+      if (/^(f|fem)/i.test(a.NASCIDO_A)) a.NASCIDO_A = 'nascida'; else if (/^(m|masc)/i.test(a.NASCIDO_A)) a.NASCIDO_A = 'nascido';
+      if (a.NACIONALIDADE) a.NACIONALIDADE = a.NACIONALIDADE.toLowerCase();
+      if (a.NASCIDO_A) a.NASCIDO_A = a.NASCIDO_A.toLowerCase();
+      return a;
+    }).filter(a => a.NOME);
+    if (!novos.length) { msg('Não achei alunos nessa planilha. A primeira linha precisa ter os títulos (NOME, CPF…).', true); return; }
+    const porCpf = new Map(S.alunos.map((a, i) => [a.CPF.replace(/\D/g, ''), i]));
+    let add = 0, upd = 0;
+    novos.forEach(a => { const k = a.CPF.replace(/\D/g, ''); if (k && porCpf.has(k)) { S.alunos[porCpf.get(k)] = a; upd++; } else { S.alunos.push(a); add++; } });
+    S.alunos.sort((x, y) => x.NOME.localeCompare(y.NOME, 'pt'));
+    salvarLocal(); selecionar(-1);
+    msg(`${add} aluno(s) importado(s)` + (upd ? `, ${upd} atualizado(s) pelo CPF` : '') + '.');
+  } catch (err) { msg('Não consegui ler esse arquivo: ' + err.message, true); }
+});
+
+/* ---------- salvar arquivos ---------- */
+let dl = null;
+(async () => { try { if (window.claude?.use) dl = await window.claude.use('downloads'); } catch (e) {} })();
+async function baixar(nome, blob) {
+  if (dl) {
+    try { await dl.save({ filename: nome, data: blob }); msg(nome + ' salvo.'); }
+    catch (e) { msg(e?.code === 'declined' ? 'Download cancelado.' : 'Não foi possível salvar aqui (' + (e?.code || e) + '). Abra o arquivo .html desta ferramenta no computador.', e?.code !== 'declined'); }
+    return;
+  }
+  if (window.claude?.use) { msg('Este modo de visualização não permite baixar arquivos. Abra a ferramenta pelo link no claude.ai ou use o arquivo .html no computador.', true); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = nome; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); msg(nome + ' gerado.');
+}
+$('gerar').addEventListener('click', () => {
+  const lista = S.alunos.filter(a => !a._off);
+  if (!lista.length) { msg('Nenhum aluno marcado.', true); return; }
+  const ruins = lista.filter(a => avisos(a).some(w => w[1]));
+  const modo = $('modo').value;
+  const doc = DiplomaGen.gerar(jspdf.jsPDF, lista, S.cfg, modo);
+  const ano = S.cfg.ano || '';
+  baixar(`Diplomas_${ano}_${modo}.pdf`.replace(/_+/g, '_'), doc.output('blob'));
+  if (ruins.length) setTimeout(() => msg(`PDF com ${lista.length} aluno(s). Atenção: ${ruins.length} com nome ou CPF faltando/inválido.`, true), 50);
+});
+$('exp').addEventListener('click', () => {
+  const H = CAMPOS.filter(k => k !== 'OBS').concat('OBS');
+  const ws = XLSX.utils.aoa_to_sheet([H].concat(S.alunos.map(a => H.map(k => a[k] || ''))));
+  ws['!cols'] = H.map(k => ({ wch: k === 'NOME' ? 38 : k === 'LOCAL_DATA_EMISSAO' ? 36 : 18 }));
+  Object.keys(ws).forEach(c => { if (c[0] !== '!') ws[c].t = 's'; });
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Alunos');
+  const buf = XLSX.write(wb, { type: 'array', bookType: 'xlsx' });
+  baixar('Alunos_Diplomas.xlsx', new Blob([buf]));
+});
+
+/* ---------- início ---------- */
+function start(d) {
+  let saved = d && d.alunos ? d : null;
+  if (!saved) { try { saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (saved) { S.alunos = saved.alunos || []; S.cfg = Object.assign(clone(CFG_PADRAO), saved.cfg || {}); }
+  encherCfg(); selecionar(-1);
+  if (d && d.form) { CAMPOS.forEach(k => { if (d.form[k] != null) $('f-' + k).value = d.form[k]; }); dicas(); preview(); }
+}
+window.claude?.hot?.snapshot(() => ({ alunos: S.alunos, cfg: S.cfg, form: lerForm() }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
