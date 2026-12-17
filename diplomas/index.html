@@ -288,7 +288,7 @@ td.ck{width:44px}td.nw{white-space:nowrap}td.ck input{width:22px;min-height:22px
     </div>
     <div class="card"><h2>Na hora de imprimir</h2>
       <p style="margin-top:0">Abra o PDF e imprima em <b>tamanho real / 100%</b>, sem "ajustar à página". Faça antes uma folha de teste em papel comum e sobreponha ao diploma contra a luz.</p>
-      <p>Tamanho das páginas, igual aos arquivos antigos: frente 30,4 × 21,7 cm e verso A4 deitado (29,7 × 21 cm).</p>
+      <p>Tamanho das páginas: frente e verso iguais, 30,4 × 21,7 cm (paisagem).</p>
       <p>Com impressão frente e verso automática, use "Frente e verso (intercalados)". Sem ela, gere "Só as frentes", imprima, recoloque o maço e gere "Só os versos".</p>
     </div>
   </div>
@@ -373,7 +373,7 @@ var DiplomaGen = (function () {
   }
 
   var FRENTE = { w: 862.5, h: 616.5, cx: 406.1 };
-  var VERSO = { w: 841.89, h: 595.28 };
+  var VERSO = { w: 862.5, h: 616.5 };
 
   var OPS = null;
   function txt(doc, s, x, y, estilo, tam, align, fonte) {
