@@ -230,6 +230,7 @@ td.ck{width:44px}td.nw{white-space:nowrap}td.ck input{width:22px;min-height:22px
     <h2 id="ltitle">Concluintes</h2>
     <div class="acts">
       <input class="search" id="busca" type="search" placeholder="Buscar nome ou CPF" aria-label="Buscar">
+      <a href="Modelo_Alunos_Diplomas.xlsx" download class="btn-modelo" style="display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--acc);background:var(--green-50);color:var(--green-700);font-weight:500;font-size:14px;cursor:pointer;text-decoration:none">&#128196; Baixar modelo Excel</a>
       <button type="button" id="imp">Importar planilha</button>
       <input type="file" id="arq" accept=".xlsx,.xls,.ods,.csv" hidden>
       <button type="button" id="exp">Salvar planilha (.xlsx)</button>
@@ -298,7 +299,7 @@ td.ck{width:44px}td.nw{white-space:nowrap}td.ck input{width:22px;min-height:22px
   <div class="card" style="max-width:780px">
     <h2>Como usar</h2>
     <ol style="padding-left:1.2em;margin-top:12px">
-      <li style="margin-bottom:8px">Cadastre os concluintes pelo formulário, ou clique em <b>Importar planilha</b>. A primeira linha da planilha deve ter os títulos: NOME, CPF, CODIGO, DATA_NASCIMENTO, NATURALIDADE, NACIONALIDADE, NASCIDO_A, ANO_CONCLUSAO, LOCAL_DATA_EMISSAO (a ordem não importa, e faltar coluna não tem problema).</li>
+      <li style="margin-bottom:8px">Cadastre os concluintes pelo formulário, ou clique em <b>Importar planilha</b>. Use o <a href="Modelo_Alunos_Diplomas.xlsx" download style="color:var(--accInk);font-weight:600;text-decoration:underline">modelo Excel</a> como base — ele já tem os cabeçalhos corretos: NOME, CPF, CODIGO, DATA_NASCIMENTO, NATURALIDADE, NACIONALIDADE, NASCIDO_A, ANO_CONCLUSAO, LOCAL_DATA_EMISSAO (a ordem não importa, e faltar coluna não tem problema).</li>
       <li style="margin-bottom:8px">Datas podem ser digitadas como 28/08/1976; o diploma mostra "28 de agosto de 1976".</li>
       <li style="margin-bottom:8px">Confira cada aluno na pré-visualização. Avisos em amarelo (CPF inválido, nome muito longo, campo vazio) aparecem na lista.</li>
       <li style="margin-bottom:8px">Escolha o que gerar no topo e clique em <b>Gerar PDF</b>.</li>
