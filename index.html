@@ -117,8 +117,12 @@
 
         <!-- TABELA CONTEMPLADOS -->
         <h4 style="margin-bottom:1rem;color:var(--slate-800);">1. Professores Contemplados (67)</h4>
+        <div style="margin-bottom:1rem;">
+          <input type="text" id="buscaResultado" class="form-input" placeholder="Buscar por nome do professor ou escola..." oninput="filtrarResultado()" style="max-width:500px;">
+          <span id="contadorFiltro" style="display:none;font-size:0.82rem;color:var(--slate-500);margin-left:0.75rem;"></span>
+        </div>
         <div class="table-wrapper" style="margin-bottom:2rem;">
-          <table>
+          <table id="tabelaContemplados">
             <thead>
               <tr>
                 <th>Escola de Destino</th>
@@ -336,6 +340,27 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
+  <script>
+  function filtrarResultado() {
+    var termo = document.getElementById('buscaResultado').value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    var tabela = document.getElementById('tabelaContemplados');
+    var linhas = tabela.querySelectorAll('tbody tr');
+    var visiveis = 0;
+    linhas.forEach(function(tr) {
+      var texto = tr.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      var mostra = texto.indexOf(termo) !== -1;
+      tr.style.display = mostra ? '' : 'none';
+      if (mostra) visiveis++;
+    });
+    var contador = document.getElementById('contadorFiltro');
+    if (termo) {
+      contador.style.display = 'inline';
+      contador.textContent = visiveis + ' resultado' + (visiveis !== 1 ? 's' : '') + ' encontrado' + (visiveis !== 1 ? 's' : '');
+    } else {
+      contador.style.display = 'none';
+    }
+  }
+  </script>
 
 </body>
 </html>
