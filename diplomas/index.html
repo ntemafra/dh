@@ -309,9 +309,32 @@ td.ck{width:44px}td.nw{white-space:nowrap}td.ck input{width:22px;min-height:22px
   </div>
 </section></div>
 
+<!-- AVISO LGPD / PRIVACIDADE -->
+<style>
+.lgpd-notice{background:var(--green-50);border-top:3px solid var(--acc);padding:2rem 1rem;margin-top:2rem}
+.lgpd-notice .wrap{max-width:900px}
+.lgpd-notice h3{font-size:1.1rem;color:var(--green-800);margin-bottom:.75rem;display:flex;align-items:center;gap:8px}
+.lgpd-notice ul{list-style:none;padding:0;margin:0 0 1rem}
+.lgpd-notice li{padding:6px 0 6px 24px;position:relative;font-size:.9rem;color:var(--slate-700);line-height:1.5}
+.lgpd-notice li::before{content:"✓";position:absolute;left:0;color:var(--green-600);font-weight:bold}
+.lgpd-notice .note{font-size:.8rem;color:var(--slate-500);border-top:1px solid var(--slate-200);padding-top:.75rem;margin-top:.5rem;line-height:1.6}
+</style>
+<div class="lgpd-notice">
+  <div class="wrap">
+    <h3>&#128274; Privacidade e Proteção de Dados (LGPD)</h3>
+    <ul>
+      <li><strong>Nenhum dado é enviado ou armazenado em servidores.</strong> Todos os dados digitados ou importados permanecem exclusivamente no navegador do seu computador (localStorage).</li>
+      <li>O PDF é gerado localmente no seu navegador — nenhuma informação pessoal trafega pela internet.</li>
+      <li>Ao fechar o navegador ou limpar os dados de navegação, as informações são apagadas automaticamente.</li>
+      <li>Esta ferramenta não utiliza cookies de rastreamento, nem compartilha dados com terceiros.</li>
+    </ul>
+    <p class="note"><strong>Responsabilidade do usuário:</strong> Os dados pessoais dos alunos (nome, CPF, data de nascimento) são dados sensíveis protegidos pela Lei Geral de Proteção de Dados (Lei nº 13.709/2018). O usuário é responsável por garantir que o tratamento desses dados esteja em conformidade com a LGPD, incluindo a finalidade legítima de emissão de diplomas, o sigilo das informações e o descarte seguro dos arquivos gerados (planilhas e PDFs). Em caso de dúvidas, consulte o Encarregado de Proteção de Dados (DPO) da sua instituição.</p>
+  </div>
+</div>
+
 <!-- FOOTER -->
 <style>
-.site-footer{background:var(--green-900);color:var(--green-100);padding:1.5rem 1rem;text-align:center;font-size:.8rem;margin-top:2rem}
+.site-footer{background:var(--green-900);color:var(--green-100);padding:1.5rem 1rem;text-align:center;font-size:.8rem;margin-top:0}
 .site-footer a{color:var(--green-100);text-decoration:underline}
 </style>
 <footer class="site-footer">
