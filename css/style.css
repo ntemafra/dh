@@ -695,6 +695,18 @@ tbody td:last-child {
   }
 }
 
+/* ===== RESULTADO TABLE RESPONSIVE ===== */
+#resultado-escolha .table-wrapper {
+  -webkit-overflow-scrolling: touch;
+}
+#resultado-escolha tbody td {
+  white-space: normal;
+  min-width: 100px;
+}
+#resultado-escolha tbody td:first-child {
+  min-width: 180px;
+}
+
 /* ===== PRINT ===== */
 @media print {
   .nav, .top-bar, .footer, .comprovante-acoes { display: none !important; }
